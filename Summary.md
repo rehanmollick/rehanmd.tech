@@ -11,7 +11,7 @@ The single source of truth for this codebase. Read this first if you're picking 
 | # | Stop | Region |
 |---|---|---|
 | 1 | Dhaka, Bangladesh | Origin (born here) |
-| 2 | Tokyo, Japan | 1 year |
+| 2 | Tokyo, Japan | Lived here as a kid |
 | 3 | Queens, NYC | First US home |
 | 4 | Midland, Michigan | |
 | 5 | Tampa, Florida | |
