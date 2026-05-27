@@ -8,10 +8,9 @@ liveUrl: https://karmen-playground.vercel.app/
 repoUrl: https://github.com/rehanmollick/karmen-playground
 featured: true
 description: >-
-  Construction scheduling assistant with smart LLM integration. Demo built for
-  YC startup Karmen AI to showcase AI-powered project timeline parsing and
-  Monte Carlo risk analysis. The live demo's GPU backend is intentionally
-  scaled to zero to avoid 24/7 idle billing — message me to spin it back up.
+  Construction scheduling assistant with LLM-powered timeline parsing and
+  Monte Carlo risk analysis. Demo built for YC startup Karmen AI. The GPU
+  backend is scale-to-zero to avoid idle billing, so ping me to wake it up.
 tags:
   - ai
   - construction-tech
@@ -19,24 +18,15 @@ tags:
   - monte-carlo
 techStack:
   - name: Next.js (App Router)
-    reason: >-
-      Server components for secure API key handling and fast initial page
-      load. App Router gave clean separation between scheduling UI and API
-      routes.
+    reason: Server components hide the API keys. Clean split between UI and API routes.
   - name: FastAPI
-    reason: >-
-      Python backend for the Monte Carlo simulation engine. Async support
-      handles concurrent simulation requests without blocking.
+    reason: Python for the Monte Carlo sims. Async handles concurrent runs without blocking.
   - name: Gemini 2.5 Flash
-    reason: >-
-      Chosen over GPT-4 for cost efficiency and speed. Flash model handles
-      natural language schedule parsing at sub-second latency.
+    reason: Cheaper and faster than GPT-4 for parsing schedules in plain English.
   - name: TypeScript
-    reason: >-
-      Type safety across the frontend prevents runtime errors in the complex
-      scheduling state management.
+    reason: Catches bugs in the scheduling state machine before they ship.
   - name: Tailwind CSS
-    reason: Rapid UI iteration for the scheduling dashboard components.
+    reason: Fast iteration on the dashboard UI.
 slides:
   - { label: "karmen — hero screen" }
   - { label: "karmen — schedule view" }

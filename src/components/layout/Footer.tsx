@@ -4,6 +4,8 @@
 // Verbatim copy and stagger from prototype/index.html lines 1349–1365
 // + CSS lines 1124–1163 per .spec/13 §C.9 + §D.7.
 
+import { useState } from "react";
+
 const TITLE_CHARS: { char: string; isSpace: boolean }[] = [
   { char: "L", isSpace: false },
   { char: "E", isSpace: false },
@@ -44,6 +46,27 @@ const LINKS: { label: string; href: string }[] = [
 ];
 
 export default function Footer() {
+  const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    link: (typeof LINKS)[number],
+  ) => {
+    if (!link.href.startsWith("mailto:")) return;
+    e.preventDefault();
+    const email = link.href.replace("mailto:", "");
+    navigator.clipboard
+      .writeText(email)
+      .then(() => {
+        setCopiedLabel(link.label);
+        window.setTimeout(
+          () => setCopiedLabel((curr) => (curr === link.label ? null : curr)),
+          1500,
+        );
+      })
+      .catch(() => {});
+  };
+
   return (
     <footer
       id="contact"
@@ -136,30 +159,34 @@ export default function Footer() {
           flexWrap: "wrap",
         }}
       >
-        {LINKS.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            target={link.href.startsWith("http") ? "_blank" : undefined}
-            rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            style={{
-              fontSize: 11,
-              color: "var(--text-secondary)",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              textDecoration: "none",
-              transition: "color .15s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "var(--accent-light)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "var(--text-secondary)";
-            }}
-          >
-            {link.label}
-          </a>
-        ))}
+        {LINKS.map((link) => {
+          const isCopied = copiedLabel === link.label;
+          return (
+            <a
+              key={link.label}
+              href={link.href}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              onClick={(e) => handleLinkClick(e, link)}
+              style={{
+                fontSize: 11,
+                color: isCopied ? "var(--accent-light)" : "var(--text-secondary)",
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                transition: "color .15s",
+              }}
+              onMouseEnter={(e) => {
+                if (!isCopied) e.currentTarget.style.color = "var(--accent-light)";
+              }}
+              onMouseLeave={(e) => {
+                if (!isCopied) e.currentTarget.style.color = "var(--text-secondary)";
+              }}
+            >
+              {isCopied ? "✓ COPIED" : link.label}
+            </a>
+          );
+        })}
       </div>
 
       <div

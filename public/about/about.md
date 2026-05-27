@@ -1,65 +1,81 @@
 ---
 # About bulletin content. Drop photos in this folder and reference by filename
 # in the `photos` block below. The bulletin renders these on the about modal.
+#
+# To revise this file: edit aboutEdit.md (next to this one) and ask Claude to
+# "polish my about". Claude will clean up your dump and overwrite this file.
 
 eyebrow: PASSENGER PROFILE
 titleLine1: Md Rehan
 titleLine2: Mollick
-tagline: CS @ UT Austin. I build a lot, ship most of it, and break the rest on purpose.
+tagline: Computer Science @ UT Austin. Hook 'em 🤘🤘🤘
 
 bio: >-
-  Computer Science student at UT Austin. I spend most of my time building
-  things — full-stack web, AI tooling, the occasional smart contract. The
-  rest of the time I'm probably at the gym, in a pool, or losing at chess
-  to someone I shouldn't be losing to.
+  I'm fascinated by technology and its layers of abstraction: how something
+  so complex underneath ends up as something you can just open and use. But
+  I'm not all about tech. The other half of me lives off the keyboard,
+  talking to people, getting out there, and finding the real gaps worth
+  building for.
 
-afk: Climbing, swimming, gym, chess. Anything that gets me away from a keyboard for a couple hours.
+afk:
+  thesis: >-
+    Off the keyboard, I'm chasing novel experiences. New places, new
+    people, weird hours of the day. I'm most motivated when something
+    sits at the intersection of socializing and doing something I haven't
+    done before.
+  activities:
+    - Exploring the city
+    - The outdoors
+    - Meeting new people
+    - Gym
+    - Food
+    - Stupid TikToks
+    - Video games
+  gym: ""
 
-stack:
-  - Next.js
-  - TypeScript
-  - React
-  - Three.js
-  - Tailwind
-  - Postgres
-  - Solidity
-  - Python
-  - Vercel
-  - Framer Motion
+tech:
+  philosophy: >-
+    I adapt to the situation at hand. I pick the stack to fit the problem,
+    not the other way around. I'm just as happy wiring up a PC as I am
+    shipping an application. AI tooling stays in the loop as a force
+    multiplier, not a crutch.
+  shipped:
+    - Full-stack web apps
+    - RAG pipelines and AI tooling
+    - On-chain contracts
+    - Mobile apps
+    - A 3D portfolio (this site)
+
 
 # 4 sidebar widgets — each has a label + big text + optional small line.
 widgets:
   currentProject:
     label: ◉ CURRENTLY WORKING ON
-    big: "[ project name ]"
-    small: "[ short description · timeframe ]"
+    big: "Putting myself out there"
+    small: "New tech · New people · New things"
   nowPlaying:
     label: ♫ NOW PLAYING
-    big: "[ song · artist ]"
+    big: "Fashion Killa · A$AP Rocky"
     equalizerBars: 7
   obsessed:
     label: ★ CURRENTLY OBSESSED WITH
-    big: "[ a movie / show / topic / random thing ]"
-    small: "[ optional subtitle ]"
+    big: "Exploring"
+    small: "There's so much out there"
   win:
     label: ▣ RECENT WIN
-    big: "[ latest accomplishment ]"
-    small: "[ where / when ]"
+    big: "Got into YC Startup School"
+    small: "Plus a Claude Builder Hackathon win"
 
 # Photo strip — exactly 4 tiles. Set `src` to a filename in this folder
 # (e.g. `photo-01.jpg`); leave null for striped placeholder.
 photos:
-  - { src: null, caption: PHOTO · 01 }
-  - { src: null, caption: PHOTO · 02 }
-  - { src: null, caption: PHOTO · 03 }
-  - { src: null, caption: PHOTO · 04 }
+  - { src: one.png, caption: PHOTO · 01 }
+  - { src: two.png, caption: PHOTO · 02 }
+  - { src: 3.png, caption: PHOTO · 03 }
+  - { src: four.png, caption: PHOTO · 04 }
 
-factsLabel: ▸ FIELD NOTES
-facts:
-  - Born in Dhaka, raised on 7 zip codes
-  - Owns 4 keyboards, uses 1
-  - Tabs > spaces
-  - Last hackathon — too recent to count
+factsLabel: ""
+facts: []
 
 footer:
   left: POSTED · MARCH 2026 · DO NOT REMOVE

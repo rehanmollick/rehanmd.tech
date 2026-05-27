@@ -1,10 +1,11 @@
 // Server component — reads about content (frontmatter from public/about/about.md)
-// at build time and hands it to AboutClient which owns the modal state.
+// fresh per request and hands it to AboutClient which owns the modal state.
 
-import { DEFAULT_ABOUT } from "@/lib/about";
+import { getAboutConfig } from "@/lib/about";
 import AboutClient from "./AboutClient";
 
-export default function AboutSection() {
+export default async function AboutSection() {
+  const data = await getAboutConfig();
   return (
     <section
       id="about"
@@ -19,7 +20,7 @@ export default function AboutSection() {
           "radial-gradient(ellipse at center top, rgba(191,87,0,.05), transparent 60%), var(--page-outer)",
       }}
     >
-      <AboutClient data={DEFAULT_ABOUT} />
+      <AboutClient data={data} />
     </section>
   );
 }

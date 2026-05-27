@@ -121,11 +121,11 @@ export default function DispatchCard({ post, index, layout }: Props) {
         style={{
           fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif",
           fontWeight: 700,
-          fontSize: 19,
-          margin: "0 0 6px",
+          fontSize: 26,
+          margin: "0 0 8px",
           color: "#1a1208",
           letterSpacing: "0.01em",
-          lineHeight: 1.15,
+          lineHeight: 1.12,
         }}
       >
         {post.title}
@@ -133,11 +133,11 @@ export default function DispatchCard({ post, index, layout }: Props) {
       <div
         className="d-meta font-mono"
         style={{
-          fontSize: 10,
+          fontSize: 11,
           color: "#6a5a38",
-          letterSpacing: "0.1em",
+          letterSpacing: "0.12em",
           textTransform: "uppercase",
-          marginBottom: 10,
+          marginBottom: 14,
         }}
       >
         {formatDate(post.date)} · {post.readTime} MIN
@@ -145,15 +145,70 @@ export default function DispatchCard({ post, index, layout }: Props) {
       <div
         className="d-excerpt"
         style={{
-          fontSize: 13,
+          fontSize: 14,
           lineHeight: 1.5,
           color: "#3a3020",
           fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif",
           fontStyle: "italic",
+          marginBottom: 14,
         }}
       >
         {post.excerpt}
       </div>
+      {post.sections && post.sections.length > 0 && (
+        <div className="d-toc font-mono" style={{ marginTop: 4 }}>
+          <div
+            style={{
+              fontSize: 9,
+              color: "#6a5a38",
+              letterSpacing: "0.25em",
+              textTransform: "uppercase",
+              borderTop: "1px dashed rgba(106,90,56,.5)",
+              borderBottom: "1px dashed rgba(106,90,56,.5)",
+              padding: "5px 0",
+              marginBottom: 8,
+              textAlign: "center",
+            }}
+          >
+            In This Issue
+          </div>
+          <ul
+            style={{
+              margin: 0,
+              padding: 0,
+              listStyle: "none",
+              fontSize: 12,
+              color: "#3a3020",
+              lineHeight: 1.55,
+              fontFamily:
+                "var(--font-type), 'Special Elite', 'Courier New', monospace",
+            }}
+          >
+            {post.sections.map((s, idx) => (
+              <li
+                key={s}
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 8,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 9,
+                    color: "#6a5a38",
+                    minWidth: 18,
+                    letterSpacing: "0.1em",
+                  }}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <span
         className="d-stamp font-mono"
         style={{

@@ -7,11 +7,9 @@ context: HackTAMU 2026
 liveUrl: null
 repoUrl: https://github.com/rehanmollick/HackTamu26
 description: >-
-  Decentralized flight delay prediction markets on Solana. Traders stake SOL
-  on YES/NO outcomes using ML-powered disruption probability, targeting the
-  $33B annual flight delay problem. Airlines get free hyper-accurate
-  predictions from the crowd; passengers make better travel decisions; traders
-  profit from their research.
+  Decentralized flight-delay prediction markets on Solana. Traders stake SOL
+  on YES/NO outcomes using an ML disruption model. Targets the $33B annual
+  flight-delay problem.
 tags:
   - hackathon
   - web3
@@ -20,25 +18,15 @@ tags:
   - prediction-markets
 techStack:
   - name: Solana
-    reason: >-
-      Sub-second finality and near-zero fees make it viable for micro-stakes
-      prediction markets. Ethereum L1 fees would kill the UX for small bets.
+    reason: Cheap and fast. Ethereum fees would kill the UX for small bets.
   - name: TypeScript
-    reason: >-
-      Anchor framework for Solana programs uses TypeScript for the client
-      SDK. Consistent typing across frontend and blockchain interaction.
+    reason: Anchor's client SDK is TS. One language across the whole stack.
   - name: Next.js
-    reason: >-
-      Prediction market UI needed real-time updates with SSR for SEO on
-      market listing pages.
+    reason: SSR for market pages, fast updates for live odds.
   - name: Python
-    reason: >-
-      ML model for flight delay probability trained on historical FAA data.
-      scikit-learn served via a lightweight API.
+    reason: Trained the delay-probability model on FAA data. scikit-learn behind a small API.
   - name: Supabase
-    reason: >-
-      Off-chain market metadata and user portfolio state. Postgres with
-      real-time subscriptions for live odds updates.
+    reason: Postgres + realtime for live odds. Off-chain user state lives here.
 slides:
   - { label: "flightsense — market view" }
   - { label: "stake flow" }

@@ -131,17 +131,24 @@ export default function NewspaperReader({ post, index, total: _total }: Props) {
           className="back-link font-mono"
           href="/#dispatches"
           style={{
-            display: "inline-block",
-            marginTop: 30,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 10,
+            marginTop: 34,
+            padding: "6px 16px",
             fontSize: 12,
-            letterSpacing: "0.15em",
+            fontWeight: 700,
+            letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "var(--accent)",
-            borderBottom: "1px solid var(--accent)",
-            paddingBottom: 2,
+            color: "#050505",
+            background: "var(--accent)",
+            border: "2px solid #050505",
+            boxShadow: "3px 3px 0 #050505",
+            textDecoration: "none",
           }}
         >
-          ← Back to the dispatches wall
+          <span aria-hidden style={{ fontSize: 15, lineHeight: 1 }}>←</span>
+          Back to the dispatches wall
         </Link>
 
         <footer
@@ -190,8 +197,8 @@ const mdxComponents = {
       style={{
         fontFamily: "var(--font-serif), 'Playfair Display', serif",
         fontWeight: 900,
-        fontSize: 58,
-        lineHeight: 1.05,
+        fontSize: 48,
+        lineHeight: 1.08,
         margin: "14px 0 10px",
         textAlign: "center",
         color: "#0a0503",
@@ -276,5 +283,145 @@ const mdxComponents = {
       }}
       {...props}
     />
+  ),
+  hr: () => (
+    <div
+      aria-hidden
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 14,
+        margin: "30px 0 22px",
+        color: "var(--news-text)",
+        opacity: 0.5,
+      }}
+    >
+      <span style={{ flex: 1, height: 1, background: "currentColor" }} />
+      <span
+        style={{
+          fontFamily: "var(--font-serif), 'Playfair Display', serif",
+          fontSize: 18,
+          lineHeight: 1,
+        }}
+      >
+        ✦
+      </span>
+      <span style={{ flex: 1, height: 1, background: "currentColor" }} />
+    </div>
+  ),
+  FeatureHeading: ({ children }: { children?: React.ReactNode }) => (
+    <h2
+      style={{
+        fontFamily: "var(--font-serif), 'Playfair Display', serif",
+        fontWeight: 800,
+        fontSize: 32,
+        lineHeight: 1.15,
+        margin: "26px 0 10px",
+        color: "#0a0503",
+        letterSpacing: "-0.01em",
+        breakAfter: "avoid",
+      }}
+    >
+      {children}
+    </h2>
+  ),
+  Feature: ({
+    title,
+    eyebrow = "★  Featured  ★",
+    children,
+  }: {
+    title?: string;
+    eyebrow?: string;
+    children?: React.ReactNode;
+  }) => (
+    <section className="dispatch-feature">
+      <div
+        aria-hidden
+        className="font-mono"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          margin: "0 0 12px",
+          color: "#6a4020",
+          fontSize: 10,
+          fontWeight: 700,
+          letterSpacing: "0.4em",
+          textTransform: "uppercase",
+        }}
+      >
+        <span
+          style={{
+            flex: 1,
+            height: 1,
+            background: "currentColor",
+            opacity: 0.55,
+          }}
+        />
+        <span>{eyebrow}</span>
+        <span
+          style={{
+            flex: 1,
+            height: 1,
+            background: "currentColor",
+            opacity: 0.55,
+          }}
+        />
+      </div>
+      {title && (
+        <h2
+          style={{
+            fontFamily: "var(--font-serif), 'Playfair Display', serif",
+            fontWeight: 900,
+            fontStyle: "italic",
+            fontSize: 44,
+            lineHeight: 1.05,
+            margin: "0 0 6px",
+            color: "#0a0503",
+            textAlign: "center",
+            letterSpacing: "-0.01em",
+          }}
+        >
+          {title}
+        </h2>
+      )}
+      <div
+        aria-hidden
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 10,
+          margin: "0 0 18px",
+          color: "#6a4020",
+          opacity: 0.7,
+        }}
+      >
+        <span
+          style={{
+            width: 60,
+            height: 1,
+            background: "currentColor",
+          }}
+        />
+        <span
+          style={{
+            fontFamily: "var(--font-serif), 'Playfair Display', serif",
+            fontSize: 16,
+            lineHeight: 1,
+          }}
+        >
+          ✦
+        </span>
+        <span
+          style={{
+            width: 60,
+            height: 1,
+            background: "currentColor",
+          }}
+        />
+      </div>
+      <div className="dispatch-feature__body">{children}</div>
+    </section>
   ),
 };

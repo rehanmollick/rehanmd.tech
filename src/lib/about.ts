@@ -61,6 +61,20 @@ export interface AboutLink {
   href: string;
 }
 
+export interface UsaRouteStop {
+  step: number;
+  eyebrow: string;
+  name: string;
+  sub: string;
+  final?: boolean;
+}
+
+export interface UsaRoute {
+  headerTitle: string;
+  headerSub: string;
+  stops: UsaRouteStop[];
+}
+
 export interface AboutAtlas {
   eyebrow: string;
   title: string;
@@ -73,6 +87,7 @@ export interface AboutAtlas {
   pins: AtlasPin[];
   rope: RopeHop[];
   terminusPulse: { rValues: string; opacityValues: string; dur: string };
+  usaRoute: UsaRoute;
 }
 
 export interface AboutHeader {
@@ -87,14 +102,25 @@ export interface AboutFooter {
   right: string;
 }
 
+export interface AboutTech {
+  philosophy: string;
+  shipped: string[];
+}
+
+export interface AboutAfk {
+  thesis: string;
+  activities: string[];
+  gym: string;
+}
+
 export interface AboutConfig {
   eyebrow: string;
   titleLine1: string;
   titleLine2: string;
   tagline: string;
   bio: string;
-  stack: string[];
-  afk: string;
+  tech: AboutTech;
+  afk: AboutAfk;
   widgets: {
     currentProject: AboutWidget;
     nowPlaying: AboutWidget;
@@ -118,34 +144,44 @@ const ATLAS: AboutAtlas = {
   title: "From there to here.",
   headerBullet: "RM",
   headerTitle: "REHAN ATLAS",
-  headerRight: "EFFECTIVE 2000 — PRESENT · ONE-WAY · 8,500 MI",
+  headerRight: "EFFECTIVE 2007 · PRESENT · ONE-WAY · 8,500 MI",
   stampTL: ["REHAN ATLAS · ED. 2026", "≈ 8,500 MI · 4 COUNTRIES"],
-  stampBR: ["26 YEARS · 1 PASSENGER", "EQUIRECTANGULAR PROJECTION"],
+  stampBR: ["19 YEARS · 1 PASSENGER", "EQUIRECTANGULAR PROJECTION"],
   legend: [
     { kind: "rope", label: "RED ROPE = ROUTE" },
     { kind: "pin", label: "STOP" },
     { kind: "terminus", label: "TERMINUS ★ AUSTIN" },
   ],
+  // World-map shows only the country-level journey: Origin (Dhaka), Layover
+  // (Tokyo), Terminus (Austin/USA). The 6 US-internal stops live in the
+  // separate `usaRoute` section below the map.
   pins: [
-    { step: 1, name: "DHAKA", sub: "BANGLADESH", svgX: 751, svgY: 184, leftPct: 75.1, topPct: 36.8, anchor: "b", radius: 7 },
-    { step: 2, name: "TOKYO", sub: "JAPAN · LAYOVER", svgX: 888, svgY: 151, leftPct: 88.8, topPct: 30.2, anchor: "b", radius: 7 },
-    { step: 3, name: "QUEENS, NYC", sub: "NEW YORK · LANDING", svgX: 295, svgY: 137, leftPct: 29.5, topPct: 27.4, anchor: "t", radius: 7 },
-    { step: 4, name: "MIDLAND", sub: "MICHIGAN", svgX: 266, svgY: 129, leftPct: 26.6, topPct: 25.8, anchor: "l", radius: 6 },
-    { step: 5, name: "TAMPA", sub: "FLORIDA", svgX: 271, svgY: 172, leftPct: 27.1, topPct: 34.4, anchor: "r", radius: 6 },
-    { step: 6, name: "GREAT BEND", sub: "KANSAS", svgX: 226, svgY: 143, leftPct: 22.6, topPct: 28.6, anchor: "l", radius: 6 },
-    { step: 7, name: "DALLAS", sub: "TEXAS · DETOUR", svgX: 231, svgY: 159, leftPct: 23.1, topPct: 31.8, anchor: "l", radius: 6 },
-    { step: 8, name: "AUSTIN", sub: "TX · 78712 · HOME", svgX: 229, svgY: 166, leftPct: 22.9, topPct: 33.2, anchor: "b", radius: 9, final: true, label: "08 ★" },
+    { step: 1, name: "DHAKA", sub: "ORIGIN · BANGLADESH", svgX: 751, svgY: 184, leftPct: 75.1, topPct: 36.8, anchor: "b", radius: 7 },
+    { step: 2, name: "TOKYO", sub: "JAPAN · 1 YEAR", svgX: 888, svgY: 151, leftPct: 88.8, topPct: 30.2, anchor: "b", radius: 7 },
+    { step: 8, name: "AUSTIN, TEXAS", sub: "USA · HOME", svgX: 229, svgY: 166, leftPct: 22.9, topPct: 33.2, anchor: "b", radius: 9, final: true, label: "★ TERMINUS" },
   ],
+  // Dhaka → Tokyo direct curve. Tokyo → Austin crosses the antimeridian via a
+  // low Pacific arc that stays in the equatorial ocean (not the Arctic).
   rope: [
     { from: 1, to: 2, d: "M 751 184 Q 825 130 888 151" },
-    { from: 2, to: 3, segments: [{ d: "M 888 151 Q 940 80 990 90" }, { d: "M 10 90 Q 100 60 295 137" }] },
-    { from: 3, to: 4, d: "M 295 137 Q 280 120 266 129" },
-    { from: 4, to: 5, d: "M 266 129 Q 285 150 271 172" },
-    { from: 5, to: 6, d: "M 271 172 Q 240 175 226 143" },
-    { from: 6, to: 7, d: "M 226 143 Q 232 152 231 159" },
-    { from: 7, to: 8, d: "M 231 159 L 229 166" },
+    { from: 2, to: 8, segments: [
+      { d: "M 888 151 Q 970 220 990 280" },
+      { d: "M 10 280 Q 80 250 229 166" },
+    ] },
   ],
   terminusPulse: { rValues: "20;30;20", opacityValues: ".55;0;.55", dur: "2.4s" },
+  usaRoute: {
+    headerTitle: "USA · THE ROUTE",
+    headerSub: "STOPS 03 – 08 · 6 CITIES",
+    stops: [
+      { step: 3, eyebrow: "03", name: "QUEENS, NYC", sub: "NEW YORK · LANDING" },
+      { step: 4, eyebrow: "04", name: "MIDLAND",     sub: "MICHIGAN" },
+      { step: 5, eyebrow: "05", name: "TAMPA",       sub: "FLORIDA" },
+      { step: 6, eyebrow: "06", name: "GREAT BEND",  sub: "KANSAS" },
+      { step: 7, eyebrow: "07", name: "DALLAS",      sub: "TEXAS · DETOUR" },
+      { step: 8, eyebrow: "★ 08", name: "AUSTIN",    sub: "TX · 78712 · HOME", final: true },
+    ],
+  },
 };
 
 interface PhotoFrontmatter {
@@ -159,6 +195,39 @@ function readFrontmatter(): Record<string, unknown> {
   return matter(raw).data;
 }
 
+function parseTech(input: unknown): AboutTech {
+  if (input && typeof input === "object" && !Array.isArray(input)) {
+    const t = input as { philosophy?: unknown; shipped?: unknown };
+    return {
+      philosophy: String(t.philosophy || ""),
+      shipped: Array.isArray(t.shipped) ? (t.shipped as string[]) : [],
+    };
+  }
+  if (typeof input === "string") {
+    return { philosophy: input, shipped: [] };
+  }
+  return { philosophy: "", shipped: [] };
+}
+
+function parseAfk(input: unknown): AboutAfk {
+  if (input && typeof input === "object" && !Array.isArray(input)) {
+    const a = input as {
+      thesis?: unknown;
+      activities?: unknown;
+      gym?: unknown;
+    };
+    return {
+      thesis: String(a.thesis || ""),
+      activities: Array.isArray(a.activities) ? (a.activities as string[]) : [],
+      gym: String(a.gym || ""),
+    };
+  }
+  if (typeof input === "string") {
+    return { thesis: input, activities: [], gym: "" };
+  }
+  return { thesis: "", activities: [], gym: "" };
+}
+
 function buildConfig(): AboutConfig {
   const fm = readFrontmatter() as Record<string, unknown>;
   const photosIn = (fm.photos as PhotoFrontmatter[]) || [];
@@ -169,8 +238,8 @@ function buildConfig(): AboutConfig {
     titleLine2: String(fm.titleLine2 || "Mollick"),
     tagline: String(fm.tagline || ""),
     bio: String(fm.bio || ""),
-    stack: (fm.stack as string[]) || [],
-    afk: String(fm.afk || ""),
+    tech: parseTech(fm.tech),
+    afk: parseAfk(fm.afk),
     widgets: (fm.widgets as AboutConfig["widgets"]) || {
       currentProject: { label: "◉ CURRENTLY WORKING ON", big: "" },
       nowPlaying: { label: "♫ NOW PLAYING", big: "", equalizerBars: 7 },
@@ -199,9 +268,11 @@ function buildConfig(): AboutConfig {
   };
 }
 
-// Eagerly built at module init — same fs file read pattern as projects.ts.
-export const DEFAULT_ABOUT: AboutConfig = buildConfig();
-
+// Read fresh from disk on each call. Cheap (single small file) and means
+// edits to public/about/about.md show up without a dev-server restart.
 export async function getAboutConfig(): Promise<AboutConfig> {
-  return DEFAULT_ABOUT;
+  return buildConfig();
 }
+
+// Back-compat export for anything still importing the constant.
+export const DEFAULT_ABOUT: AboutConfig = buildConfig();

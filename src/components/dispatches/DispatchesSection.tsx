@@ -242,6 +242,7 @@ export default function DispatchesSection({ posts }: Props) {
                     />
                   );
                 })}
+                {wi === 0 && <ReadThisCallout />}
               </div>
             </div>
           ))}
@@ -332,6 +333,78 @@ function ComingSoonTile({
   );
 }
 
+// Sticky-note annotation pointing at the first dispatch card. Sits inside the
+// first wall's pinboard only — slides out when the user navigates to wall 2+.
+// Sticky-note annotation sitting at the lower-right of the first dispatch card.
+// Arrow points up-and-left from the placard back to the card. Sits inside the
+// first wall only.
+function ReadThisCallout() {
+  return (
+    <div
+      aria-hidden
+      style={{
+        position: "absolute",
+        top: "38%",
+        left: "27%",
+        zIndex: 20,
+        pointerEvents: "none",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        gap: 0,
+        transform: "rotate(4deg)",
+      }}
+    >
+      {/* Hand-drawn swooping arrow from the placard up to the dispatch card,
+          with a loop-de-loop in the middle */}
+      <svg
+        width="90"
+        height="90"
+        viewBox="0 0 90 90"
+        style={{ filter: "drop-shadow(2px 3px 0 rgba(0,0,0,.45))", marginLeft: 6 }}
+      >
+        <path
+          d="M 78 82 Q 70 60 52 48 A 7 7 0 1 1 51 47 Q 32 28 12 10"
+          stroke="#bf5700"
+          strokeWidth="3.5"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 12 10 L 24 12 M 12 10 L 14 22"
+          stroke="#bf5700"
+          strokeWidth="3.5"
+          fill="none"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <div
+        className="font-mono"
+        style={{
+          padding: "7px 14px 8px",
+          background: "#bf5700",
+          color: "#fff5e0",
+          fontSize: 12,
+          fontWeight: "bold",
+          letterSpacing: "0.26em",
+          textTransform: "uppercase",
+          border: "2px solid #1a0f05",
+          boxShadow:
+            "3px 3px 0 #1a0f05, 0 8px 18px rgba(0,0,0,.45)",
+          textShadow: "1px 1px 0 rgba(0,0,0,.4)",
+          whiteSpace: "nowrap",
+          transform: "rotate(-8deg)",
+          transformOrigin: "left center",
+        }}
+      >
+        Read this too!
+      </div>
+    </div>
+  );
+}
+
 function WallMapDecoration() {
   return (
     <div
@@ -412,9 +485,13 @@ function organicLayout(n: number) {
     const baseY = 4 + cell.r * 32;
     const jx = (seed(i * 2) - 0.5) * 6;
     const jy = (seed(i * 2 + 1) - 0.5) * 5;
-    const w = 220 + Math.round(seed(i * 3) * 60);
-    const h = 180 + Math.round(seed(i * 4) * 50);
-    const tilt = (seed(i * 5) - 0.5) * 14;
+    const w = 320 + Math.round(seed(i * 3) * 60);
+    const h = 250 + Math.round(seed(i * 4) * 55);
+    // Force every card to have a visible, distinct tilt — minimum 3° magnitude,
+    // sign alternates by index so adjacent cards lean opposite ways.
+    const raw = seed(i * 5 + 1) - 0.5;
+    const sign = i % 2 === 0 ? 1 : -1;
+    const tilt = sign * (3 + Math.abs(raw) * 12);
     positions.push({ x: baseX + jx, y: baseY + jy, w, h, tilt, z: i + 1 });
   }
   return positions;

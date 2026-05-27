@@ -90,7 +90,6 @@ export default function StationPlaque({
             <span style={{ color: "var(--accent-light)", fontWeight: 700 }}>
               STATION {stationNum}
             </span>
-            <span>ORANGE LINE</span>
             <span style={{ color: "var(--text-secondary)" }}>
               {project.dateDisplay}
             </span>

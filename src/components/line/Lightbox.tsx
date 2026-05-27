@@ -3,7 +3,8 @@
 // Fullscreen project media carousel. Backdrop + bolted-orange frame.
 // ←/→/Esc/backdrop close per .spec/13 §C.6 + §E.4.
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ProjectSlide } from "@/lib/projects";
 
 interface Props {
@@ -24,6 +25,11 @@ export default function Lightbox({
   onClose,
 }: Props) {
   const total = slides.length || 1;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -41,9 +47,9 @@ export default function Lightbox({
     };
   }, [open, index, total, onClose, onChangeIndex]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  return createPortal(
     <div
       className="lightbox open"
       onClick={(e) => {
@@ -162,17 +168,57 @@ export default function Lightbox({
               dir="prev"
               onClick={() => onChangeIndex((index - 1 + total) % total)}
             />
-            <span
-              className="lightbox-counter font-pixel"
-              aria-live="polite"
+            <div
               style={{
-                fontSize: 18,
-                color: "var(--accent-light)",
-                letterSpacing: "0.1em",
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
               }}
             >
-              {index + 1} / {total}
-            </span>
+              <div
+                role="tablist"
+                aria-label="Slides"
+                style={{ display: "flex", alignItems: "center", gap: 8 }}
+              >
+                {slides.map((_, i) => {
+                  const active = i === index;
+                  return (
+                    <button
+                      key={i}
+                      role="tab"
+                      aria-selected={active}
+                      aria-label={`Slide ${i + 1}`}
+                      onClick={() => onChangeIndex(i)}
+                      style={{
+                        width: active ? 26 : 10,
+                        height: 10,
+                        borderRadius: 5,
+                        border: `1px solid ${active ? "var(--accent)" : "var(--accent-dim)"}`,
+                        background: active ? "var(--accent)" : "transparent",
+                        cursor: "pointer",
+                        padding: 0,
+                        transition: "width .25s ease, background .25s ease, border-color .25s ease",
+                      }}
+                    />
+                  );
+                })}
+              </div>
+              <span
+                className="lightbox-counter font-mono"
+                aria-live="polite"
+                style={{
+                  fontSize: 12,
+                  fontWeight: 600,
+                  color: "var(--accent-light)",
+                  letterSpacing: "0.25em",
+                  textTransform: "uppercase",
+                  minWidth: 56,
+                  textAlign: "center",
+                }}
+              >
+                {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </span>
+            </div>
             <Arrow
               dir="next"
               onClick={() => onChangeIndex((index + 1) % total)}
@@ -180,7 +226,8 @@ export default function Lightbox({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

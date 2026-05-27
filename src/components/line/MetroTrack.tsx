@@ -345,7 +345,6 @@ export default function MetroTrack({ projects }: Props) {
                   <StationMarker
                     side={layout.side}
                     stationName={project.stationName || project.title}
-                    dateDisplay={project.dateDisplay}
                   />
                   <span aria-hidden />
                 </>
@@ -355,7 +354,6 @@ export default function MetroTrack({ projects }: Props) {
                   <StationMarker
                     side={layout.side}
                     stationName={project.stationName || project.title}
-                    dateDisplay={project.dateDisplay}
                   />
                   <CardSlot side="right" shift={layout.shift}>
                     <StationPlaque

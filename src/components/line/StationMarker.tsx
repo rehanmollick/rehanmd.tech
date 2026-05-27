@@ -1,17 +1,15 @@
 "use client";
 
-// Station marker — node dot + station-sign plate + small dateDisplay caption.
+// Station marker — node dot + station-sign plate.
 // Marker hangs in the center column of a `.station` row, with the sign placed
-// on the OPPOSITE side from the card slot. Verbatim from prototype/app.js:161–169
-// and CSS lines 442–479 per .spec/13 §C.5.
+// on the OPPOSITE side from the card slot.
 
 interface Props {
   side: "left" | "right";
   stationName: string;
-  dateDisplay: string;
 }
 
-export default function StationMarker({ side, stationName, dateDisplay }: Props) {
+export default function StationMarker({ side, stationName }: Props) {
   // Card on the LEFT → sign on the RIGHT of the line, and vice versa.
   const signOnRight = side === "left";
   return (
@@ -90,21 +88,6 @@ export default function StationMarker({ side, stationName, dateDisplay }: Props)
           >
             {stationName}
           </div>
-        </div>
-
-        <div
-          className="sign-date font-mono"
-          style={{
-            position: "absolute",
-            top: "calc(50% + 28px)",
-            [signOnRight ? "left" : "right"]: "calc(100% + 12px)",
-            fontSize: 10,
-            color: "var(--text-muted)",
-            letterSpacing: "0.15em",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {dateDisplay}
         </div>
       </div>
     </div>

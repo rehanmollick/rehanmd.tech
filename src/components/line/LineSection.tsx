@@ -7,7 +7,6 @@
 
 import type { Project } from "@/lib/projects";
 import LineHeading from "./LineHeading";
-import LineLegend from "./LineLegend";
 import ArrivalsBoard from "./ArrivalsBoard";
 import MetroTrack from "./MetroTrack";
 
@@ -40,7 +39,6 @@ export default function LineSection({ projects }: { projects: Project[] }) {
 
       <LineHeading stationCount={projects.length} />
       <ArrivalsBoard />
-      <LineLegend />
       <MetroTrack projects={projects} />
     </section>
   );

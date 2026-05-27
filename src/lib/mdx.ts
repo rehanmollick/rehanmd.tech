@@ -19,6 +19,7 @@ export interface BlogPostMeta {
   tags: string[];
   excerpt: string;
   readTime: number;
+  sections?: string[];
 }
 
 export interface BlogPost extends BlogPostMeta {
@@ -37,6 +38,7 @@ function metaFromFrontmatter(slug: string, data: Record<string, unknown>): BlogP
     tags: (data.tags as string[]) || [],
     excerpt: String(data.excerpt || ""),
     readTime: typeof data.readTime === "number" ? data.readTime : 2,
+    sections: Array.isArray(data.sections) ? (data.sections as string[]) : undefined,
   };
 }
 

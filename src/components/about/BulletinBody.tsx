@@ -6,7 +6,7 @@
 
 import type { AboutConfig } from "@/lib/about";
 import BulletinSidebar from "./BulletinSidebar";
-import BulletinWorldMap from "./BulletinWorldMap";
+import BulletinAtlas from "./BulletinAtlas";
 import BulletinPhotoStrip from "./BulletinPhotoStrip";
 import BulletinFacts from "./BulletinFacts";
 import BulletinFooter from "./BulletinFooter";
@@ -97,48 +97,30 @@ export default function BulletinBody({ data }: { data: AboutConfig }) {
           <p>{data.bio}</p>
         </Section>
 
-        <Section title="The Stack">
-          <div
-            className="ap-stack"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 6,
-              marginTop: 8,
-            }}
-          >
-            {data.stack.map((s) => (
-              <span
-                key={s}
-                className="font-mono"
-                style={{
-                  fontSize: 10,
-                  letterSpacing: "0.15em",
-                  color: "#7a3a05",
-                  background: "rgba(191,87,0,.08)",
-                  border: "1px solid rgba(122,58,5,.3)",
-                  padding: "3px 8px",
-                  textTransform: "uppercase",
-                }}
-              >
-                {s}
-              </span>
-            ))}
-          </div>
+        <Section title="How I Build">
+          {data.tech.philosophy && <p>{data.tech.philosophy}</p>}
         </Section>
 
         <Section title="AFK">
-          <p>{data.afk}</p>
+          {data.afk.thesis && <p style={{ margin: 0 }}>{data.afk.thesis}</p>}
+
+          {data.afk.gym && (
+            <p style={{ margin: "14px 0 0" }}>{data.afk.gym}</p>
+          )}
         </Section>
       </div>
 
       <BulletinSidebar widgets={data.widgets} />
 
-      <BulletinWorldMap atlas={data.atlas} />
+      <div style={{ gridColumn: "1 / -1", marginLeft: -30, marginRight: -30 }}>
+        <BulletinAtlas />
+      </div>
 
       <BulletinPhotoStrip photos={data.photos} />
 
-      <BulletinFacts label={data.factsLabel} items={data.facts} />
+      {data.facts.length > 0 && (
+        <BulletinFacts label={data.factsLabel} items={data.facts} />
+      )}
 
       <BulletinFooter footer={data.footer} />
     </div>

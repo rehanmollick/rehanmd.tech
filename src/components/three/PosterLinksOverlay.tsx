@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
 
 /**
  * Wall-poster popup. Per Rehan: "literally just a text box with contact info."
@@ -65,7 +65,8 @@ export default function PosterLinksOverlay({
         </p>
 
         <div className="border-t border-white/5 pt-4 space-y-2 font-mono text-xs">
-          <ContactRow label="Email" value="rehanmollick07@utexas.edu" href="mailto:rehanmollick07@utexas.edu" />
+          <ContactRow label="Main Email" value="rehanmollick07@gmail.com" href="mailto:rehanmollick07@gmail.com" />
+          <ContactRow label="School Email" value="rehanmollick07@utexas.edu" href="mailto:rehanmollick07@utexas.edu" />
           <ContactRow label="GitHub" value="github.com/rehanmollick" href="https://github.com/rehanmollick" />
           <ContactRow label="LinkedIn" value="linkedin.com/in/rehanmollick" href="https://www.linkedin.com/in/rehanmollick/" />
         </div>
@@ -79,15 +80,37 @@ export default function PosterLinksOverlay({
 }
 
 function ContactRow({ label, value, href }: { label: string; value: string; href: string }) {
+  const isMailto = href.startsWith("mailto:");
+  const [copied, setCopied] = useState(false);
+
+  const handleClick = (e: React.MouseEvent) => {
+    if (!isMailto) return;
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard
+      .writeText(value)
+      .then(() => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1500);
+      })
+      .catch(() => {});
+  };
+
   return (
     <a
       href={href}
-      target={href.startsWith("mailto:") ? undefined : "_blank"}
+      target={isMailto ? undefined : "_blank"}
       rel="noopener noreferrer"
+      onClick={handleClick}
       className="flex items-baseline gap-3 hover:text-accent-light transition-colors"
     >
       <span className="text-accent shrink-0">{label}</span>
       <span className="text-text-muted break-all">{value}</span>
+      {copied && (
+        <span className="text-accent-light text-[10px] uppercase tracking-widest shrink-0">
+          ✓ Copied
+        </span>
+      )}
     </a>
   );
 }

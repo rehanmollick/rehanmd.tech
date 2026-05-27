@@ -22,15 +22,11 @@ export default function BulletinSidebar({ widgets }: { widgets: Widgets }) {
         <Equalizer bars={widgets.nowPlaying.equalizerBars ?? 7} />
       </Widget>
       <Widget
-        label={widgets.obsessed.label}
-        big={widgets.obsessed.big}
-        small={widgets.obsessed.small}
-      />
-      <Widget
         label={widgets.win.label}
         big={widgets.win.big}
         small={widgets.win.small}
       />
+      <YcTicketStub />
     </aside>
   );
 }
@@ -135,6 +131,57 @@ function Equalizer({ bars }: { bars: number }) {
           }}
         />
       ))}
+    </div>
+  );
+}
+
+// YC Startup School 2026 ticket stub — a standalone artifact pinned to the
+// modal surface below the RECENT WIN widget (not inside it). The amber tape
+// reuses the styling from EnvelopePoster.
+function YcTicketStub() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        paddingTop: 4,
+      }}
+    >
+      <div
+        style={{
+          position: "relative",
+          width: 220,
+          transform: "rotate(-3deg)",
+        }}
+      >
+        <span
+          aria-hidden
+          style={{
+            position: "absolute",
+            top: -10,
+            left: "50%",
+            width: 78,
+            height: 20,
+            background: "rgba(220,200,140,.62)",
+            border: "1px dashed rgba(80,60,30,.35)",
+            boxShadow: "0 2px 4px rgba(0,0,0,.18)",
+            transform: "translateX(-55%) rotate(-7deg)",
+            zIndex: 2,
+          }}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/about/yc-ticket.png"
+          alt="YC Startup School 2026 ticket"
+          style={{
+            display: "block",
+            width: "100%",
+            height: "auto",
+            boxShadow:
+              "0 6px 14px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.3)",
+          }}
+        />
+      </div>
     </div>
   );
 }

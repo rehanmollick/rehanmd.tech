@@ -7,13 +7,10 @@ context: null
 liveUrl: null
 repoUrl: https://github.com/rehanmollick/Mp3-Player
 description: >-
-  Native Android audio player built in React Native that demonstrates
-  cross-language bridging between TypeScript and Java via React Native's
-  Native Modules API. The point isn't the audio player — it's the bridge.
-  A custom Java module annotated with @ReactMethod exposes Android's
-  MediaPlayer API to the JS layer through Promises, with a typed TypeScript
-  wrapper on the other side. Built without Expo Go so the native module
-  pattern actually applies.
+  Native Android audio player that demonstrates TypeScript-to-Java bridging
+  via React Native's Native Modules API. The audio player is the excuse;
+  the bridge is the point. Built bare-workflow (no Expo) so the native
+  module pattern actually applies.
 tags:
   - mobile
   - android
@@ -21,25 +18,14 @@ tags:
   - native-bridge
   - internship
 techStack:
-  - name: React Native (bare workflow, no Expo)
-    reason: >-
-      Bare workflow needed because Expo Go doesn't expose custom native
-      modules. The whole point of the project was talking to Android-native
-      APIs that the JS layer can't reach on its own.
+  - name: React Native (bare, no Expo)
+    reason: Expo Go blocks custom native modules. The whole project needed them.
   - name: Java (Android)
-    reason: >-
-      Custom AudioPlayerModule with @ReactMethod-annotated methods that
-      React Native discovers and exposes to JS. Backed by Android's native
-      MediaPlayer API.
+    reason: Wraps Android's MediaPlayer in a custom React Native module.
   - name: TypeScript
-    reason: >-
-      Type-safe wrapper around the bridge so the JS side never has to think
-      about Java's calling conventions or promise resolution paths.
+    reason: Type-safe wrapper so JS never has to think about Java's calling conventions.
   - name: React Native Native Modules API
-    reason: >-
-      The actual bridge. @ReactMethod + Promise on the Java side plus
-      NativeModules import on the JS side. Module registration via
-      AudioPlayerPackage so RN can find it at runtime.
+    reason: The actual JS ↔ Java bridge. @ReactMethod on Java, NativeModules on JS.
 slides:
   - { label: "mp3 — playback ui" }
   - { label: "native bridge architecture" }

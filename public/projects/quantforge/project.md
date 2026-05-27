@@ -7,13 +7,10 @@ context: Momentum Genesis Yconic Buildathon — April 2026
 liveUrl: https://frontend-gamma-ten-23.vercel.app
 repoUrl: https://github.com/rehanmollick/mgyBuildathon
 description: >-
-  Trading strategy stress-testing platform. Describe a strategy in plain
-  English, a six-agent AI pipeline parses it into executable Python, imagines
-  200 synthetic market histories with a financial foundation model, runs the
-  strategy across all of them, and tells you whether your edge is real or just
-  survivorship bias. Dashboard surfaces return / drawdown / Sharpe
-  distributions, probability of ruin, overfitting percentile, and a narrated
-  AI verdict.
+  Trading strategy stress-tester. Describe a strategy in plain English; a
+  six-agent AI pipeline parses it, imagines 200 synthetic market histories,
+  and tells you whether your edge is real or just survivorship bias.
+  Dashboard surfaces return, drawdown, Sharpe, and a narrated AI verdict.
 tags:
   - hackathon
   - ai
@@ -22,29 +19,15 @@ tags:
   - buildathon
 techStack:
   - name: Six-agent AI pipeline (Claude)
-    reason: >-
-      Strategy Architect parses English → Python; Market Imaginer generates
-      synthetic histories; Backtester runs pure compute; Analyst writes the
-      verdict. Specialized agents > one giant prompt.
+    reason: One agent per stage (parse, generate, backtest, analyze). Beats one giant prompt.
   - name: GBM + Kronos market generators
-    reason: >-
-      Two interchangeable foundation models for synthetic price paths.
-      Swappable behind a typed interface so the pipeline stays generator-
-      agnostic.
+    reason: Two swappable models for synthetic price paths. Pipeline stays generator-agnostic.
   - name: FastAPI + Python (mypy strict)
-    reason: >-
-      Strict-typed backend with a real pytest suite (≥80% coverage). Quant
-      math demands type safety.
+    reason: Strict types and 80%+ test coverage. Quant math needs to be right.
   - name: Next.js + TypeScript (strict)
-    reason: >-
-      Frontend with the live "Forge → Parse → Imagine → Test → Analyze"
-      pipeline visualization. Strict TS so the API contract can't drift
-      between Python and JS.
+    reason: Live pipeline visualization. Strict TS so the Python ↔ JS contract can't drift.
   - name: Web Speech API / VibeVoice-1.5B
-    reason: >-
-      Browser-native TTS for the narrated verdict in demo mode; streams real
-      VibeVoice audio when a backend is attached. The pitch works even when
-      the Colab GPU is asleep.
+    reason: Browser TTS for the narrated verdict. Works even when the Colab GPU is asleep.
 slides:
   - { label: "quantforge — strategy input" }
   - { label: "synthetic histories fan" }

@@ -80,18 +80,26 @@ export default function EnvelopePoster({ onOpen }: Props) {
         WHO IS THIS GUY?
       </div>
 
-      <div
-        className="font-mono"
-        style={{
-          fontSize: "12px",
-          letterSpacing: "0.1em",
-          color: "#3a2510",
-          textAlign: "center",
-          lineHeight: 1.5,
-          marginTop: "6px",
-        }}
-      >
-        Tap to read the full bulletin.
+      <div style={{ textAlign: "center", marginTop: "10px" }}>
+        <div
+          className="font-mono"
+          style={{
+            display: "inline-block",
+            padding: "6px 20px 7px",
+            background: "#bf5700",
+            color: "#fff5e0",
+            fontSize: "13px",
+            fontWeight: "bold",
+            letterSpacing: "0.28em",
+            textTransform: "uppercase",
+            border: "2px solid #1a0f05",
+            boxShadow:
+              "4px 4px 0 #1a0f05, 4px 4px 0 1px rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.25)",
+            textShadow: "1px 1px 0 rgba(0,0,0,.4)",
+          }}
+        >
+          TAP TO READ
+        </div>
       </div>
 
       <div
@@ -114,7 +122,7 @@ export default function EnvelopePoster({ onOpen }: Props) {
           lineHeight: 1.8,
         }}
       >
-        FILE NO. <strong style={{ color: "#1a0f05" }}>RM·26·001</strong>
+        FILE NO. <strong style={{ color: "#1a0f05" }}>RM·05·31·07</strong>
         <br />
         ISSUED — <strong style={{ color: "#1a0f05" }}>AUSTIN, TX</strong>
         <br />

@@ -280,6 +280,36 @@ button {
 }
 
 /* ============================================================
+   Featured dispatch section — newspaper-style call-out box
+   ============================================================ */
+
+.dispatch-feature {
+  position: relative;
+  margin: 36px -8px 30px;
+  padding: 30px 34px 26px;
+  background:
+    radial-gradient(ellipse at top, rgba(255, 220, 150, 0.18), transparent 60%),
+    linear-gradient(180deg, #f4ead0 0%, #ecdebb 100%);
+  border-top: 3px double var(--news-text);
+  border-bottom: 3px double var(--news-text);
+  box-shadow:
+    inset 0 0 0 1px rgba(106, 64, 32, 0.25),
+    0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.dispatch-feature::before,
+.dispatch-feature::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  height: 1px;
+  background: rgba(26, 20, 8, 0.4);
+}
+.dispatch-feature::before { top: 9px; }
+.dispatch-feature::after  { bottom: 9px; }
+
+/* ============================================================
    Reduced motion — disable all the prototype's continuous loops
    ============================================================ */
 
