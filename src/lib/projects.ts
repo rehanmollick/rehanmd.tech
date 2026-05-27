@@ -42,8 +42,6 @@ export interface Project {
   featured?: boolean;
 }
 
-export type TechItem = TechStackEntry;
-
 // Frontmatter authors use shorthand; the reader normalizes into ProjectSlide.
 type SlideInput =
   | string // → { type: "image", src, alt: "" }
@@ -140,6 +138,3 @@ export function getAllProjects(): Project[] {
 export function getProjectById(id: string): Project | null {
   return parseProjectFile(id);
 }
-
-/** Empty array — prototype's BRANCHES = []. The metro track has no abandoned/dead branches. */
-export const BRANCHES: never[] = [];

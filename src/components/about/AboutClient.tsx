@@ -1,8 +1,8 @@
 "use client";
 
 // Client wrapper for the about section — owns the modal open/close state.
-// The parent <AboutSection> is a server component that reads DEFAULT_ABOUT
-// from the filesystem and passes it down here as a prop.
+// The parent <AboutSection> is a server component that calls getAboutConfig()
+// from the filesystem and passes the result down here as a prop.
 
 import { useState } from "react";
 import type { AboutConfig } from "@/lib/about";

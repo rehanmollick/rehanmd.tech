@@ -25,7 +25,7 @@ public/
 
 ## Read this first
 
-**[summary.md](./summary.md)** — full handover doc. Architecture, file tree, where to edit what, intentional placeholders, the prompt to give Claude Code when you want to add new content.
+**[Summary.md](./Summary.md)** — single source of truth: architecture, file tree, content workflows, the design system, hard rules for AI assistants working on the codebase.
 
 ## License
 
