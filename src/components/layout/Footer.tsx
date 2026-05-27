@@ -199,7 +199,7 @@ export default function Footer() {
         }}
       >
         © 2026 MD REHAN MOLLICK · BUILT WITH NEXT.JS, REACT THREE FIBER,
-        TYPESCRIPT, FRAMER MOTION
+        TYPESCRIPT
       </div>
     </footer>
   );

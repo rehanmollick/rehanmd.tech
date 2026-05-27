@@ -23,7 +23,9 @@ Contact: `rehanmollick07@gmail.com` (main), `rehanmollick07@utexas.edu` (school)
 
 ## 2. What this site is
 
-A personal portfolio targeting recruiters, hackathon judges, indie founders, and the broader CS community. It's a 3D-heavy, immersive, hand-crafted site that reads like a vintage atlas crossed with a metro transit map. The bet is that a memorable, opinionated portfolio differentiates more than a generic Next.js template would. Live at **https://rehanmd.tech** (deployed via Vercel — see `.vercel/`).
+A personal portfolio targeting recruiters, hackathon judges, indie founders, and the broader CS community. It's a 3D-heavy, immersive, hand-crafted site that reads like a vintage atlas crossed with a metro transit map. The bet is that a memorable, opinionated portfolio differentiates more than a generic Next.js template would.
+
+**Deployment status:** linked to a Vercel project (`.vercel/project.json` has the IDs — projectId `prj_6BNNzj4cyaD8A9raL0okMViy7HmL`, projectName `rehanmd-tech`) but the latest code on `main` may not be live yet, and the **`rehanmd.tech` domain is not yet pointed at the project**. See section 9 below.
 
 ## 3. The aesthetic
 
@@ -167,17 +169,25 @@ This is the most-iterated section. Final shape:
 | About modal | Done. New `BulletinAtlas` (real coastline + state borders, route with chevrons), 4 portrait photos, YC ticket stub. Currently-obsessed / shipped / free-time chip rows removed. |
 | Footer | Done. Bouncing title, 4 contact links, emails copy to clipboard. |
 
-## 9. What still needs work
+## 9. What still needs work (ship checklist)
 
-**Before deploying:**
-- **Image optimization**. The 4 portrait photos + YC ticket total ~26 MB. Should be converted to WebP and downsized — could cut to under 3 MB without visible loss. The about modal currently has a hard-load cost.
-- **Add real images to project cards**. Most `project.md` files reference placeholder slides. Drop real screenshots / videos into each `public/projects/<id>/` and update the frontmatter `slides:` array.
-- **Verify all dispatch links + dates** in `building-rehanmd-tech/dispatch.mdx`.
+**Must do before going live:**
 
-**Nice-to-haves:**
-- The atlas pin labels were hand-tuned in the design handoff. If you add a 9th stop, you'll need to add a pin in `BulletinAtlas.tsx` + Q-Bezier control points + a label `left/top%` (hand-eye, not algorithmic).
-- The about modal has a hardcoded `atlas` constant in `BulletinAtlas.tsx` — to change the route's wording or stops, edit the component directly (the `STOPS`-equivalent inline arrays). No frontmatter pipeline for that data.
-- `aboutEdit.md` workflow: user edits `aboutEdit.md` as a freeform dump pad, then says "polish my about" — the assistant cleans it and overwrites `about.md`. There's no automated sync.
+1. **Image optimization.** The 4 portrait photos + YC ticket in `public/about/` total ~26 MB raw PNG. Convert to WebP (and downsize the largest ones) — could cut to under 3 MB without visible loss. The about modal currently has a hard-load cost on slow connections. Easiest path: use `cwebp` (`brew install webp`) or a Node script with `sharp`.
+
+2. **Add real images / videos to project cards.** Most `public/projects/<id>/project.md` files reference placeholder slides. Drop real screenshots / videos into each project folder and update the frontmatter `slides:` array. See an existing project's frontmatter for the slide shape.
+
+3. **Verify the one dispatch.** `public/dispatches/building-rehanmd-tech/dispatch.mdx` is the only published dispatch. Read it end-to-end and confirm the date, sections list, and links are all current.
+
+4. **Deploy the latest build to Vercel.** The project is already linked (see `.vercel/project.json`) but the most recent commits may not be deployed. The next chat session will have a Vercel MCP server attached — use that to deploy. Alternatively `vercel --prod` from the CLI works.
+
+5. **Hook up the `rehanmd.tech` domain.** Add the domain to the Vercel project, then point the DNS at Vercel (A record `76.76.21.21` for the apex, or CNAME `cname.vercel-dns.com` for `www`). Vercel will issue the TLS cert automatically. Verify by hitting `https://rehanmd.tech` and confirming the latest build serves.
+
+**Nice-to-haves (post-launch):**
+- Atlas pin labels were hand-tuned in the design handoff. If you add a 9th stop, you'll need to add a pin in `BulletinAtlas.tsx` + Q-Bezier control points + a label `left/top%` (hand-eye, not algorithmic).
+- The `BulletinAtlas` data (stops, routes, header copy) is hardcoded inside the component. To change the route's wording or add a stop, edit `BulletinAtlas.tsx` directly. No frontmatter pipeline for that data.
+- `aboutEdit.md` workflow: user edits `aboutEdit.md` as a freeform dump pad, then says "polish my about" — the assistant cleans it and overwrites `about.md`. There's no automated sync, this is a manual workflow.
+- Add more dispatches. The wall is built for 9 per page with pagination; you have 1.
 
 ## 10. Hard rules (apply to every AI assistant working here)
 
@@ -215,10 +225,15 @@ These are codified preferences. Treat them as non-negotiable.
 
 ## 12. Deploy
 
-Deployed via **Vercel** (the `.vercel/` directory holds the project link). Pushing to `main` on GitHub triggers a production deploy automatically.
+**Hosting:** Vercel. The project is already linked (`.vercel/project.json` holds the IDs). Once the GitHub repo is hooked up via the Vercel dashboard, pushes to `main` will auto-deploy. Right now you may need to do a one-time `vercel link` confirmation + a manual `vercel --prod` to push the first build, OR use the Vercel MCP server available in the next chat session.
 
-Local dev: `npm install && npm run dev` → http://localhost:3000.
-Type-check: `npx tsc --noEmit`.
+**Domain:** `rehanmd.tech` is not yet pointed at the Vercel project. To finish:
+1. In the Vercel dashboard for `rehanmd-tech`, add the domain `rehanmd.tech` (and optionally `www.rehanmd.tech`).
+2. Update DNS at the registrar: A record `@` → `76.76.21.21` (Vercel's IP), CNAME `www` → `cname.vercel-dns.com`.
+3. Wait for the cert to issue (usually under a minute). Confirm at https://rehanmd.tech.
+
+**Local dev:** `npm install && npm run dev` → http://localhost:3000.
+**Type-check:** `npx tsc --noEmit` (never `npm run build` while dev is up — they share `.next/`).
 
 ## 13. Recently completed cleanup pass
 
