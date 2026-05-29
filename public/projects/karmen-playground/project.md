@@ -28,7 +28,7 @@ techStack:
   - name: Tailwind CSS
     reason: Fast iteration on the dashboard UI.
 slides:
-  - { label: "karmen — hero screen" }
-  - { label: "karmen — schedule view" }
-  - { label: "karmen — monte-carlo risk" }
+  - { src: hero.webp, alt: "Karmen Sample Demo — hero screen with CPM chart and project picker" }
+  - { src: schedule.webp, alt: "Schedule builder — Gantt timeline with AI chat assistant docked alongside" }
+  - { src: risk.webp, alt: "Risk analysis — Monte Carlo finish-date estimates (P50 / P80 / P95) and per-task risk drivers" }
 ---
