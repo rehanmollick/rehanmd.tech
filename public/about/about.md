@@ -69,10 +69,10 @@ widgets:
 # Photo strip — exactly 4 tiles. Set `src` to a filename in this folder
 # (e.g. `photo-01.jpg`); leave null for striped placeholder.
 photos:
-  - { src: one.png, caption: PHOTO · 01 }
-  - { src: two.png, caption: PHOTO · 02 }
-  - { src: 3.png, caption: PHOTO · 03 }
-  - { src: four.png, caption: PHOTO · 04 }
+  - { src: one.webp, caption: PHOTO · 01 }
+  - { src: two.webp, caption: PHOTO · 02 }
+  - { src: 3.webp, caption: PHOTO · 03 }
+  - { src: four.webp, caption: PHOTO · 04 }
 
 factsLabel: ""
 facts: []

@@ -171,7 +171,7 @@ function YcTicketStub() {
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/about/yc-ticket.png"
+          src="/about/yc-ticket.webp"
           alt="YC Startup School 2026 ticket"
           style={{
             display: "block",
