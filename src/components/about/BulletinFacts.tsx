@@ -1,7 +1,7 @@
 "use client";
 
 // Facts strip — label + 4 inline list items, dark band.
-// Verbatim from prototype/index.html lines 1622–1631 per .spec/13 §C.3.
+// Verbatim from the original prototype
 
 export default function BulletinFacts({
   label,

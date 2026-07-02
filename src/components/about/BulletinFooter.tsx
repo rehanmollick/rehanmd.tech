@@ -1,7 +1,7 @@
 "use client";
 
 // Bulletin footer — POSTED text, VERIFIED stamp circle, station signature.
-// Verbatim from prototype/index.html lines 1632–1638 per .spec/13 §C.3.
+// Verbatim from the original prototype
 
 import type { AboutFooter } from "@/lib/about";
 

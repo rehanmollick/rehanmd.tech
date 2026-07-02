@@ -3,9 +3,7 @@
 /* ============================================================
    rehanmd.tech — global tokens
    ============================================================
-   Source of truth: .spec/13-prototype-literal-extracts.md §B
-   Prototype values (lines 11–32 of prototype/index.html) win
-   over .spec/01-design-system.md when they differ.
+   Palette + tokens carried over verbatim from the original prototype.
    ============================================================ */
 
 :root {
@@ -128,14 +126,8 @@ button {
 }
 
 /* ============================================================
-   Keyframes — extracted verbatim from .spec §D
+   Keyframes — extracted verbatim from the original design spec
    ============================================================ */
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 @keyframes flicker {
   0%,
@@ -207,7 +199,9 @@ button {
   }
 }
 
-@keyframes pulse {
+/* Named stationPulse (not `pulse`) so it can't shadow Tailwind's
+   animate-pulse keyframes used by SceneLoader. */
+@keyframes stationPulse {
   0%,
   100% {
     transform: scale(1);
@@ -216,12 +210,6 @@ button {
   50% {
     transform: scale(0.7);
     opacity: 0.6;
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 

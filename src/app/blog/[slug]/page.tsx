@@ -1,5 +1,5 @@
 // /blog/[slug] — newspaper reader for one MDX dispatch.
-// No R3F train Canvas mounted here per .spec/03-train-scene-rules.md.
+// No R3F train Canvas mounted here.
 
 import { notFound } from "next/navigation";
 import Nav from "@/components/layout/Nav";
@@ -13,6 +13,10 @@ interface Props {
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }
+
+// Content only changes via commit + redeploy — unknown slugs 404 statically
+// instead of hitting the filesystem at request time.
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;

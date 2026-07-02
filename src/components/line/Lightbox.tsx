@@ -1,7 +1,7 @@
 "use client";
 
 // Fullscreen project media carousel. Backdrop + bolted-orange frame.
-// ←/→/Esc/backdrop close per .spec/13 §C.6 + §E.4.
+// ←/→/Esc/backdrop close
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";

@@ -1,8 +1,7 @@
 "use client";
 
 // Wheatpaste poster trigger that opens the bulletin modal.
-// Visual + copy verbatim from prototype/index.html lines 1219–1245
-// per .spec/13-prototype-literal-extracts.md §C.2.
+// Visual + copy verbatim from the original prototype.
 //
 // NOTE: the prototype does NOT have a sealed-envelope-with-flap variant
 // (per user confirmation). This is a single flat poster.

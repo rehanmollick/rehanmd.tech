@@ -2,7 +2,7 @@
 
 // Metro track — alternating-column station list with a single SVG line drawn
 // dynamically across the station nodes. Algorithm + per-station layout
-// extracted verbatim from prototype/app.js:132–282 per .spec/13 §C.5 + §E.22.
+// extracted verbatim from the original prototype
 
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";

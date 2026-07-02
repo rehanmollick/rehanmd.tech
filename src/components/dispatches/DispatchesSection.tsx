@@ -2,7 +2,7 @@
 
 // Dispatches section — paginated brick-wall corkboard with up to 9 cards per wall.
 // Layout, organic-jitter algorithm, and pagination wiring extracted verbatim from
-// prototype/app.js lines 36–130 + index.html lines 1248–1288 per .spec/13 §C.4.
+// the original prototype.
 
 import { useMemo, useState } from "react";
 import type { BlogPostMeta } from "@/lib/mdx";
@@ -463,7 +463,7 @@ function WallMapDecoration() {
   );
 }
 
-// organicLayout — verbatim from prototype/app.js:89-107.
+// organicLayout — verbatim from the original prototype.
 // Deterministic seed via Math.sin(i * 73.13) gives reproducible jitter per index.
 function organicLayout(n: number) {
   const cells: { r: number; c: number }[] = [];

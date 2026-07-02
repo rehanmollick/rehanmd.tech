@@ -9,7 +9,7 @@ import Footer from "@/components/layout/Footer";
 import { getAllPosts } from "@/lib/mdx";
 import { getAllProjects } from "@/lib/projects";
 
-// Page composition follows .spec/03-train-scene-rules.md:
+// Page composition follows the original design spec:
 // - <div className="train-stage"> is sticky at the top of the viewport.
 //   It contains the R3F Canvas + three HTML overlays (marquee, panel, cue).
 // - <main className="below-train"> scrolls over the sticky train, with an

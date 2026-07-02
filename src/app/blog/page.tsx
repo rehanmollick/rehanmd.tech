@@ -1,5 +1,5 @@
 // /blog — full-page newsstand wall. No R3F Canvas mounted on this route
-// (per .spec/03-train-scene-rules.md). Re-uses the homepage DispatchesSection
+// (per the original design spec). Re-uses the homepage DispatchesSection
 // for visual consistency.
 
 import Nav from "@/components/layout/Nav";

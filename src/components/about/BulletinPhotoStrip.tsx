@@ -1,7 +1,7 @@
 "use client";
 
 // Photo strip — 4 polaroid tiles. Striped placeholders when src is null.
-// Per .spec/13 §C.3 + prototype CSS lines 834–838 (rotations per nth-child).
+// Rotations per nth-child from the original prototype CSS.
 
 import type { AboutPhoto } from "@/lib/about";
 

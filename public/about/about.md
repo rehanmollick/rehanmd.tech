@@ -2,8 +2,8 @@
 # About bulletin content. Drop photos in this folder and reference by filename
 # in the `photos` block below. The bulletin renders these on the about modal.
 #
-# To revise this file: edit aboutEdit.md (next to this one) and ask Claude to
-# "polish my about". Claude will clean up your dump and overwrite this file.
+# To revise this file: edit aboutEdit.md (repo root, not web-served) and ask
+# Claude to "polish my about". Claude will clean it up and overwrite this file.
 
 eyebrow: PASSENGER PROFILE
 titleLine1: Md Rehan

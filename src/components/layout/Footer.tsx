@@ -1,8 +1,7 @@
 "use client";
 
 // Footer — bouncing LET'S DO IT. + sub + 4 contact links + credit row.
-// Verbatim copy and stagger from prototype/index.html lines 1349–1365
-// + CSS lines 1124–1163 per .spec/13 §C.9 + §D.7.
+// Verbatim copy and stagger from the original prototype.
 
 import { useState } from "react";
 
@@ -21,7 +20,7 @@ const TITLE_CHARS: { char: string; isSpace: boolean }[] = [
   { char: ".", isSpace: false },
 ];
 
-// :nth-child stagger from prototype CSS lines 1134–1143
+// :nth-child stagger from the original prototype CSS
 // (skipping :nth-child(6) and :nth-child(9) which are spaces)
 const STAGGER_S: Record<number, number> = {
   1: 0,

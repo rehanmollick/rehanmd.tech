@@ -1,29 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Enable React strict mode for better dev experience
   reactStrictMode: true,
 
-  // Allow images from external domains (for project screenshots and Vercel Blob uploads)
+  // No next/image usage anywhere — disable the optimizer so /_next/image
+  // can't be abused as an open remote-image proxy on Vercel.
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-      {
-        protocol: "https",
-        hostname: "*.public.blob.vercel-storage.com",
-      },
-    ],
-  },
-
-  // Webpack config for Three.js GLSL shader imports (if needed later)
-  webpack: (config) => {
-    config.module.rules.push({
-      test: /\.(glsl|vs|fs|vert|frag)$/,
-      type: "asset/source",
-    });
-    return config;
+    unoptimized: true,
   },
 
   // Suppress Three.js SSR warnings

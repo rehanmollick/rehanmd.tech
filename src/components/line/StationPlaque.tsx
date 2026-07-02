@@ -1,8 +1,7 @@
 "use client";
 
 // Bolted plaque card hung off each station marker.
-// Verbatim layout + content template from prototype/app.js:287–383
-// + CSS lines 497–637 per .spec/13 §C.6.
+// Verbatim layout + content template from the original prototype.
 
 import { useState } from "react";
 import type { Project } from "@/lib/projects";

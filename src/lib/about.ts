@@ -3,8 +3,9 @@
 //   public/about/about.md          (frontmatter — bio, widgets, facts, photos)
 //   public/about/<image files>     (referenced from `photos:` by filename)
 //
-// Workflow: edit public/about/aboutEdit.md as a freeform dump pad, then ask
-// "polish my about" — the assistant cleans the dump and rewrites about.md.
+// Workflow: edit aboutEdit.md (repo root — kept out of public/ so it never
+// ships to the live site) as a freeform dump pad, then ask "polish my about" —
+// the assistant cleans the dump and rewrites about.md.
 
 import fs from "fs";
 import path from "path";

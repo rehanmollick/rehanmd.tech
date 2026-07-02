@@ -150,8 +150,3 @@ export function getAllProjects(): Project[] {
 
   return projects;
 }
-
-/** Single project lookup by id. */
-export function getProjectById(id: string): Project | null {
-  return parseProjectFile(id);
-}

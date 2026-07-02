@@ -1,7 +1,7 @@
 "use client";
 
-// Origin / Upcoming terminus markers. Verbatim from prototype/index.html
-// lines 1325–1344 + CSS lines 482–495 per .spec/13 §C.5.
+// Origin / Upcoming terminus markers. Verbatim from the original prototype
+// lines 1325–1344 + its CSS
 
 interface Props {
   variant: "origin" | "upcoming";
@@ -76,7 +76,7 @@ export default function Terminus({ variant, label, sub }: Props) {
               inset: 8,
               borderRadius: "50%",
               background: "var(--accent)",
-              animation: "pulse 2s infinite",
+              animation: "stationPulse 2s infinite",
               display: "block",
             }}
           />

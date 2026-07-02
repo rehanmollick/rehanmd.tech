@@ -1,8 +1,7 @@
 "use client";
 
 // Black arrivals board with 4 hardcoded rows + ticking clock.
-// Verbatim copy from prototype/index.html lines 1300–1311 + clock from app.js:14–16.
-// .spec/13 §C.5 + §E.19.
+// Verbatim copy and clock behavior from the original prototype.
 
 import { useEffect, useState } from "react";
 

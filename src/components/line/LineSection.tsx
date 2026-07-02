@@ -2,8 +2,7 @@
 
 // The Line — outer section frame with steam-vent atmosphere + tunnel washes.
 // Composes heading, arrivals board, legend, and metro track.
-// Layout extracted from prototype/index.html lines 1290–1346 + CSS lines 309–332
-// per .spec/13 §C.5.
+// Layout extracted from the original prototype.
 
 import type { Project } from "@/lib/projects";
 import LineHeading from "./LineHeading";

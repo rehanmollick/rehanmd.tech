@@ -1,7 +1,7 @@
 "use client";
 
 // Line section heading: h2 + subtitle + LIVE badge.
-// Verbatim from prototype/index.html lines 1294–1298 per .spec/13 §C.5.
+// Verbatim from the original prototype
 
 interface Props {
   stationCount: number;

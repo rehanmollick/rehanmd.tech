@@ -1,5 +1,4 @@
-// Inline GitHub mark, currentColor — copied verbatim from prototype/app.js:318
-// per .spec/13 §F asset table.
+// Inline GitHub mark, currentColor — copied verbatim from the original prototype.
 
 interface Props {
   size?: number;

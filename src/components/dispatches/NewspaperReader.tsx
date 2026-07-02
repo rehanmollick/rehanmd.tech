@@ -1,7 +1,6 @@
 // Newspaper-style reader for a single dispatch.
 // Server component — uses next-mdx-remote/rsc to render MDX content.
-// Visual layout extracted verbatim from prototype/index.html lines 894–992
-// + app.js:419–443 per .spec/13 §C.8.
+// Visual layout extracted verbatim from the original prototype.
 
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -189,7 +188,7 @@ function formatLongDate(iso: string): string {
 }
 
 // MDX components — render headings, paragraphs, code, etc. with the prototype's
-// reader CSS rules (see prototype/index.html lines 938–992 per .spec/13 §C.8).
+// reader CSS rules (see the original prototype).
 const mdxComponents = {
   h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1

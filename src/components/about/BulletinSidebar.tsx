@@ -1,7 +1,7 @@
 "use client";
 
 // Sidebar of 4 widgets: CURRENTLY WORKING ON, NOW PLAYING, OBSESSED, RECENT WIN.
-// Verbatim layout + copy from prototype/index.html lines 1444–1471 per .spec/13 §C.3.
+// Verbatim layout + copy from the original prototype
 
 import type { AboutConfig } from "@/lib/about";
 
@@ -107,7 +107,7 @@ function Widget({
 }
 
 function Equalizer({ bars }: { bars: number }) {
-  // Stagger from .spec §D.6 — 7 bars at 0/.15/.3/.45/.6/.75/.9s
+  // Stagger from the original design spec — 7 bars at 0/.15/.3/.45/.6/.75/.9s
   const delays = [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9];
   return (
     <div

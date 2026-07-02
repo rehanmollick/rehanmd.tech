@@ -1,8 +1,7 @@
 "use client";
 
 // Modal shell for the about bulletin. Backdrop + container + close handlers.
-// Animations + class names verbatim from prototype/index.html lines 681–845
-// per .spec/13 §C.3 + §D.14 + §E.2.
+// Animations + class names verbatim from the original prototype.
 
 import { useEffect } from "react";
 import type { AboutConfig } from "@/lib/about";

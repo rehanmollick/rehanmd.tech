@@ -25,7 +25,7 @@ Contact: `rehanmollick07@gmail.com` (main), `rehanmollick07@utexas.edu` (school)
 
 A personal portfolio targeting recruiters, hackathon judges, indie founders, and the broader CS community. It's a 3D-heavy, immersive, hand-crafted site that reads like a vintage atlas crossed with a metro transit map. The bet is that a memorable, opinionated portfolio differentiates more than a generic Next.js template would.
 
-**Deployment status:** linked to a Vercel project (`.vercel/project.json` has the IDs — projectId `prj_6BNNzj4cyaD8A9raL0okMViy7HmL`, projectName `rehanmd-tech`) but the latest code on `main` may not be live yet, and the **`rehanmd.tech` domain is not yet pointed at the project**. See section 9 below.
+**Deployment status:** linked to a Vercel project (IDs live in the gitignored `.vercel/project.json`) but the latest code on `main` may not be live yet, and the **`rehanmd.tech` domain is not yet pointed at the project**. See section 9 below.
 
 ## 3. The aesthetic
 
@@ -116,10 +116,11 @@ src/
   styles/
     globals.css                      Design tokens + all custom CSS
 
+aboutEdit.md                         User's freeform draft pad, repo root — NOT in public/ (see workflow)
+
 public/
   about/
     about.md                         Bulletin frontmatter (bio, widgets, etc.)
-    aboutEdit.md                     User's freeform draft pad (see workflow)
     one.png two.png 3.png four.png   Portrait photos (referenced from about.md)
     yc-ticket.png                    YC Startup School ticket stub
   projects/<id>/project.md           Each project's frontmatter + slides
@@ -205,7 +206,7 @@ These are codified preferences. Treat them as non-negotiable.
 ## 11. Common edit workflows
 
 **To change about-modal copy:**
-- Open `public/about/aboutEdit.md`, edit freely (typos, em dashes, run-ons all fine — it's a dump pad)
+- Open `aboutEdit.md` (repo root — deliberately outside `public/` so it never ships), edit freely (typos, em dashes, run-ons all fine — it's a dump pad)
 - Tell the assistant "polish my about"
 - The assistant cleans it (strips em dashes, tightens voice) and overwrites `public/about/about.md`
 - The site reads fresh from disk on each request — no rebuild needed in dev

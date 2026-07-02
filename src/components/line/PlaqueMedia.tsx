@@ -3,7 +3,7 @@
 // Plaque media carousel — 16:9 ratio, dots, prev/next on hover, count badge,
 // autoplay (5s) gated by IntersectionObserver. Click anywhere on the media
 // (except controls) opens the lightbox at the current index.
-// Verbatim from prototype/app.js:287–376 per .spec/13 §C.6 + §E.21.
+// Verbatim from the original prototype
 
 import { useEffect, useRef, useState } from "react";
 import type { ProjectSlide } from "@/lib/projects";

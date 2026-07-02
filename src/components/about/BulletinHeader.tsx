@@ -1,7 +1,7 @@
 "use client";
 
 // Bulletin header bar — chip + transit-authority text + close button.
-// Verbatim copy from prototype/index.html lines 1407–1413 per .spec/13 §C.3.
+// Verbatim copy from the original prototype
 
 import type { AboutConfig } from "@/lib/about";
 

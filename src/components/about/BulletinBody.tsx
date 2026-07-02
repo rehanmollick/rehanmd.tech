@@ -2,7 +2,7 @@
 
 // Bulletin body grid — hero (eyebrow+title+tagline), main column (About/Stack/AFK),
 // sidebar widgets, atlas section, photo strip, facts strip, footer.
-// Layout from prototype/index.html lines 1415–1644 per .spec/13 §C.3.
+// Layout from the original prototype
 
 import type { AboutConfig } from "@/lib/about";
 import BulletinSidebar from "./BulletinSidebar";

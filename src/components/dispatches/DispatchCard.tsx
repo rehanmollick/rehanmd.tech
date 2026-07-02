@@ -1,7 +1,7 @@
 "use client";
 
 // Cream pin-up dispatch card. Visual + content template extracted from
-// prototype/index.html lines 244–296 + prototype/app.js lines 65–73.
+// the original prototype.
 // Variant colors cycle [default, variant-b, variant-c, variant-d] per index.
 
 import Link from "next/link";
