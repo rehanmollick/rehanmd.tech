@@ -368,17 +368,19 @@ function SideWall({ side }: { side: "left" | "right" }) {
   const sign = side === "right" ? 1 : -1;
   const wallX = sign * (CAR_WIDTH / 2 - WALL / 2);
   const wallMat = useMemo(() => stdMat(C_WALL, 0.82, 0.22), []);
-  const features = side === "right"
-    ? [
-        ...RIGHT_WINDOWS.map(({ z, width }) => ({ z, width: width + 0.18 })),
-        { z: POSTER_SIDE_FILL_Z, width: POSTER_SIDE_FILL_W + 0.04 },
-        ...DOOR_ZS.map((z) => ({ z, width: DOOR_W + 0.2 })),
-      ]
-    : [
-        ...LEFT_WINDOWS.map(({ z, width }) => ({ z, width: width + 0.18 })),
-        ...DOOR_ZS.map((z) => ({ z, width: DOOR_W + 0.2 })),
-      ];
-  const spans = useMemo(() => buildSpans(features), [features]);
+  const spans = useMemo(() => {
+    const features = side === "right"
+      ? [
+          ...RIGHT_WINDOWS.map(({ z, width }) => ({ z, width: width + 0.18 })),
+          { z: POSTER_SIDE_FILL_Z, width: POSTER_SIDE_FILL_W + 0.04 },
+          ...DOOR_ZS.map((z) => ({ z, width: DOOR_W + 0.2 })),
+        ]
+      : [
+          ...LEFT_WINDOWS.map(({ z, width }) => ({ z, width: width + 0.18 })),
+          ...DOOR_ZS.map((z) => ({ z, width: DOOR_W + 0.2 })),
+        ];
+    return buildSpans(features);
+  }, [side]);
 
   return (
     <group>
@@ -444,10 +446,8 @@ function CeilingDetails() {
  * metal seat divider armrests between positions.
  */
 function Seats() {
-  const seatColor = new THREE.Color("#353b44");
-  const accentColor = new THREE.Color("#252a31");
-  const sMat = useMemo(() => stdMat(seatColor, 0.88, 0.04), []);
-  const accentMat = useMemo(() => stdMat(accentColor, 0.84, 0.05), []);
+  const sMat = useMemo(() => stdMat(new THREE.Color("#353b44"), 0.88, 0.04), []);
+  const accentMat = useMemo(() => stdMat(new THREE.Color("#252a31"), 0.84, 0.05), []);
   const supportMat = useMemo(() => stdMat(new THREE.Color("#1a1a1a"), 0.9, 0.1), []);
 
   const dHalf = DOOR_W / 2 + 0.2;
@@ -631,11 +631,13 @@ function PolesAndBars() {
 }
 
 /** Recessed double sliding doors on both sides, positioned between windows */
+const DOOR_PANEL_W = (DOOR_W - DOOR_GAP) / 2;
+
 function Doors() {
   const dMat = useMemo(() => stdMat(C_DOOR, 0.75, 0.35), []);
   const gMat = useMemo(() => stdMat(C_GASKET, 0.95, 0.0), []);
-  const pw = (DOOR_W - DOOR_GAP) / 2;
-  const pGeo = useMemo(() => new THREE.BoxGeometry(WALL - 0.02, DOOR_H, pw), []);
+  const pw = DOOR_PANEL_W;
+  const pGeo = useMemo(() => new THREE.BoxGeometry(WALL - 0.02, DOOR_H, pw), [pw]);
   const gGeo = useMemo(() => new THREE.BoxGeometry(WALL + 0.01, DOOR_H, DOOR_GAP + 0.01), []);
 
   const els: React.JSX.Element[] = [];
