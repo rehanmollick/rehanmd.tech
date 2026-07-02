@@ -62,9 +62,13 @@ export function getAllPosts(): BlogPostMeta[] {
     })
     .filter((p): p is BlogPostMeta => p !== null);
 
-  return posts.sort(
-    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
-  );
+  // NaN-safe: an invalid date sorts as epoch (pins to top like "First Post")
+  // instead of making the comparator unspecified.
+  const safeTime = (s: string) => {
+    const n = Date.parse(s);
+    return Number.isNaN(n) ? 0 : n;
+  };
+  return posts.sort((a, b) => safeTime(a.date) - safeTime(b.date));
 }
 
 /** Single dispatch (frontmatter + MDX body). */

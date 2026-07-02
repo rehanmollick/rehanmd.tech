@@ -58,10 +58,17 @@ export default function PlaqueMedia({ slides, onOpenLightbox }: Props) {
     setProgress(0);
   };
 
+  // Ignore activations that came from the nested nav arrows / dot buttons.
+  const isControl = (t: HTMLElement) =>
+    Boolean(t.closest("[data-nav]")) || t.classList.contains("dot");
+
   return (
     <div
       ref={wrapRef}
       className="plaque-media"
+      role="button"
+      tabIndex={0}
+      aria-label="View media fullscreen"
       style={{
         marginTop: 14,
         position: "relative",
@@ -72,8 +79,13 @@ export default function PlaqueMedia({ slides, onOpenLightbox }: Props) {
         cursor: "zoom-in",
       }}
       onClick={(e) => {
-        const t = e.target as HTMLElement;
-        if (t.closest("[data-nav]") || t.classList.contains("dot")) return;
+        if (isControl(e.target as HTMLElement)) return;
+        onOpenLightbox(index);
+      }}
+      onKeyDown={(e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (isControl(e.target as HTMLElement)) return;
+        e.preventDefault();
         onOpenLightbox(index);
       }}
     >
@@ -221,6 +233,7 @@ function Slide({ slide }: { slide: ProjectSlide }) {
       className="slide"
       src={slide.src}
       poster={slide.poster}
+      autoPlay
       muted
       playsInline
       loop

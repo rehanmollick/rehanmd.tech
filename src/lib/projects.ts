@@ -130,6 +130,13 @@ function parseProjectFile(id: string): Project | null {
   };
 }
 
+// NaN from a missing/typo'd date would make the sort comparator unspecified
+// and silently scramble the whole Line — invalid dates sink deterministically.
+function safeTime(s: string): number {
+  const n = Date.parse(s);
+  return Number.isNaN(n) ? 0 : n;
+}
+
 /** All projects, sorted newest-first by ISO `date`. Featured project floats to top. */
 export function getAllProjects(): Project[] {
   if (!fs.existsSync(PROJECTS_DIR)) return [];
@@ -145,7 +152,7 @@ export function getAllProjects(): Project[] {
   projects.sort((a, b) => {
     if (a.featured && !b.featured) return -1;
     if (!a.featured && b.featured) return 1;
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
+    return safeTime(b.date) - safeTime(a.date);
   });
 
   return projects;

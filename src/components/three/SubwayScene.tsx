@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import TrainInterior from "./TrainInterior";
@@ -26,6 +26,15 @@ function TunnelLightSpill() {
   const rightTargetRef = useRef<THREE.Object3D>(null);
   const leftLightRef = useRef<THREE.SpotLight>(null);
   const leftTargetRef = useRef<THREE.Object3D>(null);
+
+  // Wire spotlight targets after mount — a `target={ref.current}` prop is null
+  // on first render and never re-evaluates, leaving the lights aimed at origin.
+  useEffect(() => {
+    if (rightLightRef.current && rightTargetRef.current)
+      rightLightRef.current.target = rightTargetRef.current;
+    if (leftLightRef.current && leftTargetRef.current)
+      leftLightRef.current.target = leftTargetRef.current;
+  }, []);
 
   useFrame((state) => {
     if (!rightLightRef.current || !rightTargetRef.current || !leftLightRef.current || !leftTargetRef.current) return;
@@ -63,7 +72,6 @@ function TunnelLightSpill() {
         shadow-mapSize-width={512}
         shadow-mapSize-height={512}
         shadow-bias={-0.0008}
-        target={rightTargetRef.current ?? undefined}
       />
 
       <object3D ref={leftTargetRef} position={[-1.7, 1.35, -7.2]} />
@@ -79,7 +87,6 @@ function TunnelLightSpill() {
         shadow-mapSize-width={512}
         shadow-mapSize-height={512}
         shadow-bias={-0.0008}
-        target={leftTargetRef.current ?? undefined}
       />
     </>
   );
@@ -203,9 +210,29 @@ function Scene() {
 }
 
 export default function SubwayScene() {
+  // The sticky train-stage never leaves the viewport geometrically — it gets
+  // covered by <main class="below-train"> scrolling over it. Pause the whole
+  // render loop (5-pass postprocessing, shadow maps, tunnel loops) whenever
+  // main's top edge crosses the viewport top, i.e. the hero is fully hidden.
+  const [covered, setCovered] = useState(false);
+
+  useEffect(() => {
+    const main = document.querySelector(".below-train");
+    if (!main) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setCovered(entry.isIntersecting),
+      // Shrink the observation root to a zero-height line at the viewport
+      // top — `main` intersects it exactly while it spans that line.
+      { rootMargin: "0px 0px -100% 0px" },
+    );
+    io.observe(main);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div className="canvas-container">
       <Canvas
+        frameloop={covered ? "never" : "always"}
         shadows
         gl={{
           antialias: false,

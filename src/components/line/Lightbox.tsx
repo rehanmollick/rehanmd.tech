@@ -3,7 +3,7 @@
 // Fullscreen project media carousel. Backdrop + bolted-orange frame.
 // ←/→/Esc/backdrop close
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ProjectSlide } from "@/lib/projects";
 
@@ -26,10 +26,41 @@ export default function Lightbox({
 }: Props) {
   const total = slides.length || 1;
   const [mounted, setMounted] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Move focus into the dialog on open, restore it on close, and keep Tab
+  // cycling inside the frame while open.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+    const trapTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !frameRef.current) return;
+      const focusables = frameRef.current.querySelectorAll<HTMLElement>(
+        "button, [tabindex]:not([tabindex='-1'])",
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", trapTab);
+    return () => {
+      document.removeEventListener("keydown", trapTab);
+      prev?.focus();
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -52,6 +83,9 @@ export default function Lightbox({
   return createPortal(
     <div
       className="lightbox open"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} media`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -69,6 +103,7 @@ export default function Lightbox({
       }}
     >
       <div
+        ref={frameRef}
         className="lightbox-frame"
         style={{
           position: "relative",
@@ -108,6 +143,7 @@ export default function Lightbox({
           >
             <span>{title.toUpperCase()}</span>
             <button
+              ref={closeBtnRef}
               className="close-btn"
               onClick={onClose}
               aria-label="Close"

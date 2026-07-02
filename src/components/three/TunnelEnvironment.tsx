@@ -43,8 +43,8 @@ const RIB_SPACING = 15;
 const RIB_DEPTH = 0.3;
 const RIB_INSET = 0.15; // how far ribs protrude inward from walls
 
-/** Scroll speed in units per frame (~0.6 at 60 fps ≈ 36 units/sec) */
-const SCROLL_SPEED = 0.6;
+/** Scroll speed in units per second (delta-scaled — same speed at any Hz) */
+const SCROLL_SPEED = 36;
 
 // --- Pre-allocated colors ---
 const COLOR_TUNNEL = new THREE.Color("#0d0d0d");
@@ -179,10 +179,11 @@ function TunnelSegment({ index }: { index: number }) {
   // to avoid floating-point drift over long sessions.
   const offsetRef = useRef(0);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (!groupRef.current) return;
 
-    offsetRef.current += SCROLL_SPEED;
+    // Clamp delta so a paused/hidden tab doesn't teleport segments on resume.
+    offsetRef.current += SCROLL_SPEED * Math.min(delta, 0.1);
 
     // Effective position with wrapping.
     // When a segment scrolls far enough behind the camera (positive Z),

@@ -11,7 +11,6 @@ import * as THREE from "three";
 // ============================================
 
 const CAR_WIDTH = 4;
-const WALL = 0.15;
 
 // Between windows, centered vertically between seat-top and ticker
 const POSTER_X = CAR_WIDTH / 2 - 0.19;

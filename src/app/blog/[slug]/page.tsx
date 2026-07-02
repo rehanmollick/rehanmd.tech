@@ -40,7 +40,7 @@ export default async function DispatchPage({ params }: Props) {
   return (
     <>
       <Nav />
-      <NewspaperReader post={post} index={index} total={all.length} />
+      <NewspaperReader post={post} index={index} />
     </>
   );
 }

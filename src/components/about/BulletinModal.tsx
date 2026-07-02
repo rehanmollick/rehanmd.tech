@@ -15,17 +15,23 @@ interface Props {
 }
 
 export default function BulletinModal({ open, onClose, data }: Props) {
-  // Esc to close + body scroll lock while open
+  // Esc to close + body scroll lock while open. Also move focus into the
+  // dialog on open and hand it back to the opener on close.
   useEffect(() => {
     if (!open) return;
+    const prev = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    document
+      .querySelector<HTMLElement>(".about-modal .ap-close, .about-modal button")
+      ?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      prev?.focus();
     };
   }, [open, onClose]);
 

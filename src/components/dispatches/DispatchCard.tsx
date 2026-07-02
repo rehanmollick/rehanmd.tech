@@ -233,7 +233,14 @@ export default function DispatchCard({ post, index, layout }: Props) {
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
+  // timeZone: UTC — date-only ISO strings parse as UTC midnight, so local-TZ
+  // formatting would show the previous day for US visitors (and mismatch SSR).
   return d
-    .toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
+    .toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    })
     .toUpperCase();
 }

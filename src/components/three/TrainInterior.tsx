@@ -57,7 +57,6 @@ const DOOR_ZS = [-CAR_LENGTH / 4, CAR_LENGTH / 4];
 // --- Colors (allocated once) ---
 const C_WALL = new THREE.Color("#2a2a2a");
 const C_FLOOR = new THREE.Color("#1e1e1e");
-const C_SEAT = new THREE.Color("#252525");
 const C_POLE = new THREE.Color("#4a4a4a");
 const C_LIGHT = new THREE.Color("#F0E8DD");
 const C_FRAME = new THREE.Color("#222222");
@@ -66,16 +65,11 @@ const C_GASKET = new THREE.Color("#0a0a0a");
 const C_PANEL = new THREE.Color("#1c1c1c");
 const C_CONDUIT = new THREE.Color("#1e1e1e");
 const C_VENT = new THREE.Color("#151515");
-const C_EMERG = new THREE.Color("#CC0000");
-const C_GLASS = new THREE.Color("#1a2a3a");
 const C_RUBBER = new THREE.Color("#0e0e0e");
-const C_KICK = new THREE.Color("#2a2a2a");
-const C_HEATER = new THREE.Color("#1a1a1a");
 const C_MAP_BG = new THREE.Color("#e8e4d8");
 const C_MAP_FRAME = new THREE.Color("#3a3a3a");
 const C_DOOR_GLASS = new THREE.Color("#1e2e3e");
 const C_HANDRAIL = new THREE.Color("#555555");
-const C_FLOOR_STRIPE = new THREE.Color("#BF5700");
 
 // --- Material factory helpers ---
 const stdMat = (c: THREE.Color, r: number, m: number, opts?: Partial<THREE.MeshStandardMaterialParameters>) =>
@@ -762,56 +756,7 @@ function WallPanelSeams() {
   return <group>{seams}</group>;
 }
 
-/** Stainless steel kick plates under seats — protects wall from shoe scuffs */
-function KickPlates() {
-  const mat = useMemo(() => stdMat(C_KICK, 0.4, 0.6), []);
-  const dHalf = DOOR_W / 2 + 0.2;
-  const segs: [number, number][] = [
-    [-CAR_LENGTH / 2 + 0.3, DOOR_ZS[0] - dHalf],
-    [DOOR_ZS[0] + dHalf, DOOR_ZS[1] - dHalf],
-    [DOOR_ZS[1] + dHalf, CAR_LENGTH / 2 - 0.3],
-  ];
-  const els: React.JSX.Element[] = [];
-  for (const side of [-1, 1]) {
-    for (let s = 0; s < segs.length; s++) {
-      const [z0, z1] = segs[s];
-      const len = z1 - z0;
-      if (len <= 0.2) continue;
-      const geo = new THREE.BoxGeometry(0.005, 0.2, len);
-      els.push(
-        <mesh key={`kp${side}${s}`} geometry={geo} material={mat}
-          position={[side * (CAR_WIDTH / 2 - 0.003), 0.1, (z0 + z1) / 2]} />,
-      );
-    }
-  }
-  return <group>{els}</group>;
-}
 
-/** Under-seat heater/vent covers — perforated metal grilles */
-function UnderSeatHeaters() {
-  const mat = useMemo(() => stdMat(C_HEATER, 0.7, 0.4), []);
-  const dHalf = DOOR_W / 2 + 0.2;
-  const segs: [number, number][] = [
-    [-CAR_LENGTH / 2 + 0.3, DOOR_ZS[0] - dHalf],
-    [DOOR_ZS[0] + dHalf, DOOR_ZS[1] - dHalf],
-    [DOOR_ZS[1] + dHalf, CAR_LENGTH / 2 - 0.3],
-  ];
-  const els: React.JSX.Element[] = [];
-  for (const side of [-1, 1]) {
-    for (let s = 0; s < segs.length; s++) {
-      const [z0, z1] = segs[s];
-      const len = z1 - z0;
-      if (len <= 0.5) continue;
-      const geo = new THREE.BoxGeometry(BENCH_D - 0.15, 0.12, len - 0.2);
-      const bx = side * (CAR_WIDTH / 2 - BENCH_D / 2 - 0.05);
-      els.push(
-        <mesh key={`ht${side}${s}`} geometry={geo} material={mat}
-          position={[bx, 0.06, (z0 + z1) / 2]} />,
-      );
-    }
-  }
-  return <group>{els}</group>;
-}
 
 /** Small glass panels in the upper portion of each door */
 function DoorWindows() {
@@ -903,27 +848,6 @@ function DoorGrabBars() {
   return <group>{els}</group>;
 }
 
-/** Yellow safety stripe along floor edge near doors */
-function DoorSafetyStripes() {
-  const mat = useMemo(
-    () => new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#c4a800"), roughness: 0.9, metalness: 0.0,
-      emissive: new THREE.Color("#c4a800"), emissiveIntensity: 0.05,
-    }),
-    [],
-  );
-  const geo = useMemo(() => new THREE.BoxGeometry(CAR_WIDTH - 0.4, 0.003, 0.08), []);
-  const els: React.JSX.Element[] = [];
-  for (let d = 0; d < DOOR_ZS.length; d++) {
-    for (const off of [-DOOR_W / 2 - 0.06, DOOR_W / 2 + 0.06]) {
-      els.push(
-        <mesh key={`ds${d}${off}`} geometry={geo} material={mat}
-          position={[0, 0.002, DOOR_ZS[d] + off]} />,
-      );
-    }
-  }
-  return <group>{els}</group>;
-}
 
 function EndWall({ z }: { z: number }) {
   const mat = useMemo(() => stdMat(C_WALL, 0.8, 0.3), []);

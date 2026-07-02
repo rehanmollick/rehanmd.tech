@@ -9,10 +9,9 @@ import type { BlogPost } from "@/lib/mdx";
 interface Props {
   post: BlogPost;
   index: number;
-  total: number;
 }
 
-export default function NewspaperReader({ post, index, total: _total }: Props) {
+export default function NewspaperReader({ post, index }: Props) {
   return (
     <div
       className="reader"
@@ -177,12 +176,14 @@ export default function NewspaperReader({ post, index, total: _total }: Props) {
 
 function formatLongDate(iso: string): string {
   const d = new Date(iso);
+  // timeZone: UTC — keeps the printed weekday/day independent of server TZ.
   return d
     .toLocaleDateString("en-US", {
       weekday: "long",
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "UTC",
     })
     .toUpperCase();
 }
