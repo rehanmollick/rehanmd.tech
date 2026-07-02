@@ -31,8 +31,7 @@ techStack:
   - name: Bluetooth-inspired proximity model
     reason: Simulates BLE behavior. Reliable in crowded venues without battery drain.
 slides:
-  - { label: "orbit — splash + onboarding" }
-  - { label: "browse events" }
-  - { label: "orbit visualization — connections forming" }
-  - { label: "post-event recap" }
+  - { src: beacon.webp, alt: "ESP32 BLE beacon beside the Orbit app discovering a UT Austin networking event nearby", fit: contain }
+  - { src: welcome.webp, alt: "Orbit welcome screen — continue with LinkedIn or email", fit: contain }
+  - { src: demo-day.webp, alt: "Presenting Orbit at Texas Convergent Demo Day 2025" }
 ---

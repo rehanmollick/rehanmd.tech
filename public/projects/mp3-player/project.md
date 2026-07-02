@@ -26,8 +26,4 @@ techStack:
     reason: Type-safe wrapper so JS never has to think about Java's calling conventions.
   - name: React Native Native Modules API
     reason: The actual JS ↔ Java bridge. @ReactMethod on Java, NativeModules on JS.
-slides:
-  - { label: "mp3 — playback ui" }
-  - { label: "native bridge architecture" }
-  - { label: "java module — @ReactMethod" }
 ---

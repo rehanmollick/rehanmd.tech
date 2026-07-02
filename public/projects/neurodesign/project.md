@@ -31,8 +31,7 @@ techStack:
   - name: Next.js + FastAPI
     reason: Streams results in stages instead of one long block.
 slides:
-  - { label: "neurodesign — preset comparison" }
-  - { label: "3d brain heatmap" }
-  - { label: "composite signal breakdown" }
-  - { label: "ai verdict + chat advisor" }
+  - { src: hero.webp, alt: "NeuroDesign landing — interactive 3D brain, powered by Meta's TRIBE v2 fMRI model and Gemini 2.5 Flash" }
+  - { src: comparison.webp, alt: "Preset comparison — apple.com vs a cluttered store page, predicted fMRI heatmaps side by side" }
+  - { src: verdict.webp, alt: "Neural verdict — Apple.com wins the comparison, with emotional-impact and visual-attention analysis" }
 ---

@@ -17,9 +17,14 @@ import matter from "gray-matter";
 const PROJECTS_DIR = path.join(process.cwd(), "public/projects");
 
 export type ProjectSlide =
-  | { type: "placeholder"; label: string }
-  | { type: "image"; src: string; alt: string }
+  | { type: "image"; src: string; alt: string; fit?: "contain" }
   | { type: "video"; src: string; poster?: string; alt?: string };
+
+/** Terminal mock rendered in place of the media carousel (projects with no screenshots). */
+export interface ProjectTerminal {
+  title: string;
+  lines: string[];
+}
 
 export interface TechStackEntry {
   name: string;
@@ -34,6 +39,7 @@ export interface Project {
   stationName: string;
   description: string;
   slides: ProjectSlide[];
+  terminal: ProjectTerminal | null;
   liveUrl: string | null;
   repoUrl: string | null;
   context: string | null;
@@ -48,36 +54,33 @@ type SlideInput =
   | {
       src?: string;
       alt?: string;
-      label?: string; // → placeholder
       poster?: string;
-      type?: "image" | "video" | "placeholder";
+      fit?: "contain";
+      type?: "image" | "video";
     };
 
-function normalizeSlide(input: SlideInput, id: string): ProjectSlide {
+function resolveSrc(src: string, id: string): string {
+  return src.startsWith("/") ? src : `/projects/${id}/${src}`;
+}
+
+function normalizeSlide(input: SlideInput, id: string): ProjectSlide | null {
   if (typeof input === "string") {
-    return { type: "image", src: `/projects/${id}/${input}`, alt: "" };
+    return { type: "image", src: resolveSrc(input, id), alt: "" };
   }
-  if (input.type === "placeholder" || (input.label && !input.src)) {
-    return { type: "placeholder", label: input.label || "media" };
-  }
-  if (input.type === "video" || (input.src && /\.(mp4|webm|mov)$/i.test(input.src))) {
+  if (!input.src) return null;
+  if (input.type === "video" || /\.(mp4|webm|mov)$/i.test(input.src)) {
     return {
       type: "video",
-      src: input.src!.startsWith("/")
-        ? input.src!
-        : `/projects/${id}/${input.src}`,
+      src: resolveSrc(input.src, id),
       alt: input.alt,
-      poster: input.poster
-        ? input.poster.startsWith("/")
-          ? input.poster
-          : `/projects/${id}/${input.poster}`
-        : undefined,
+      poster: input.poster ? resolveSrc(input.poster, id) : undefined,
     };
   }
   return {
     type: "image",
-    src: input.src!.startsWith("/") ? input.src! : `/projects/${id}/${input.src}`,
+    src: resolveSrc(input.src, id),
     alt: input.alt || "",
+    fit: input.fit === "contain" ? "contain" : undefined,
   };
 }
 
@@ -94,7 +97,20 @@ function parseProjectFile(id: string): Project | null {
       : String(data.date || "");
 
   const slidesIn = (data.slides ?? []) as SlideInput[];
-  const slides = slidesIn.map((s) => normalizeSlide(s, id));
+  const slides = slidesIn
+    .map((s) => normalizeSlide(s, id))
+    .filter((s): s is ProjectSlide => s !== null);
+
+  const terminalIn = data.terminal as
+    | { title?: unknown; lines?: unknown }
+    | undefined;
+  const terminal =
+    terminalIn && Array.isArray(terminalIn.lines) && terminalIn.lines.length > 0
+      ? {
+          title: String(terminalIn.title || ""),
+          lines: terminalIn.lines.map(String),
+        }
+      : null;
 
   return {
     id,
@@ -104,6 +120,7 @@ function parseProjectFile(id: string): Project | null {
     stationName: String(data.stationName || data.title || id),
     description: String(data.description || ""),
     slides,
+    terminal,
     liveUrl: data.liveUrl || null,
     repoUrl: data.repoUrl || null,
     context: data.context || null,

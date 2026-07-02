@@ -27,8 +27,4 @@ techStack:
     reason: Smaller bundle than web3.js, cleaner TS types for contract calls.
   - name: Ethereum Sepolia
     reason: Testnet so I could iterate without real money on the line.
-slides:
-  - { label: "splitpay — create escrow" }
-  - { label: "deposit + manage flow" }
-  - { label: "release + refund states" }
 ---

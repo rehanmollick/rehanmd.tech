@@ -232,28 +232,6 @@ export default function Lightbox({
 }
 
 function Slide({ slide }: { slide: ProjectSlide }) {
-  if (slide.type === "placeholder") {
-    return (
-      <div
-        className="lb-slide placeholder font-mono"
-        style={{
-          flex: "0 0 100%",
-          height: "100%",
-          background:
-            "repeating-linear-gradient(45deg, #1a1408 0 20px, #241c0b 20px 40px)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "#6a5a30",
-          fontSize: 14,
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-        }}
-      >
-        {slide.label || "media"}
-      </div>
-    );
-  }
   if (slide.type === "image") {
     return (
       <div

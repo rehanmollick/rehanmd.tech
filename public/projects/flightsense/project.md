@@ -27,9 +27,4 @@ techStack:
     reason: Trained the delay-probability model on FAA data. scikit-learn behind a small API.
   - name: Supabase
     reason: Postgres + realtime for live odds. Off-chain user state lives here.
-slides:
-  - { label: "flightsense — market view" }
-  - { label: "stake flow" }
-  - { label: "ml delay model" }
-  - { label: "portfolio" }
 ---

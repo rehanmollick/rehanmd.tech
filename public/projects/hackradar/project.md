@@ -27,8 +27,14 @@ techStack:
     reason: Dashboard for filtering, rerunning, and drilling into a find.
   - name: pytest suite (88 tests)
     reason: V1 had 10/25 scrapers fail silently. Tests catch that now.
-slides:
-  - { label: "hackradar — daily digest email" }
-  - { label: "v2 dashboard — top finds" }
-  - { label: "follow-up chat on a find" }
+terminal:
+  title: "hackradar — daily cron"
+  lines:
+    - "$ hackradar run --daily"
+    - "[06:00] cron fired · scraping 25 sources"
+    - "[06:03] scoring finds with gemini-2.5-flash"
+    - "[06:05] top 15 ranked · digest rendered"
+    - "[06:05] ✓ delivered to inbox"
+    - "[06:05] scraper health: 25/25 ok · 88 tests green"
+    - "$ hackradar ask \"rerun with a focus on devtools\""
 ---

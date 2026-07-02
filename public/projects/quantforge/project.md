@@ -28,9 +28,4 @@ techStack:
     reason: Live pipeline visualization. Strict TS so the Python ↔ JS contract can't drift.
   - name: Web Speech API / VibeVoice-1.5B
     reason: Browser TTS for the narrated verdict. Works even when the Colab GPU is asleep.
-slides:
-  - { label: "quantforge — strategy input" }
-  - { label: "synthetic histories fan" }
-  - { label: "overfitting percentile" }
-  - { label: "evolve tab — strategy mutations" }
 ---

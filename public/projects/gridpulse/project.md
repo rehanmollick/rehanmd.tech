@@ -26,8 +26,7 @@ techStack:
   - name: Python
     reason: Pipeline for ERCOT prices and the UT sports → demand-spike correlation.
 slides:
-  - { label: "gridpulse — dispatch dashboard" }
-  - { label: "ai operator brief" }
-  - { label: "ercot pricing chart" }
-  - { label: "dispatch command log" }
+  - { src: dashboard.webp, alt: "GridPulse dashboard — event analysis for a UT baseball game, Austin map with demand-surge heat, and operations overview" }
+  - { src: dispatch.webp, alt: "Dispatch command center — AI-generated dispatch brief sending 410 batteries across four Austin ZIP codes" }
+  - { src: log.webp, alt: "Dispatch log — confirmed command with battery count, revenue math, and live ERCOT pricing" }
 ---

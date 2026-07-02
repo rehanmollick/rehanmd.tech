@@ -5,9 +5,10 @@
 // + CSS lines 497–637 per .spec/13 §C.6.
 
 import { useState } from "react";
-import type { Project, ProjectSlide } from "@/lib/projects";
+import type { Project } from "@/lib/projects";
 import GithubIcon from "@/components/icons/GithubIcon";
 import PlaqueMedia from "./PlaqueMedia";
+import TerminalPanel from "./TerminalPanel";
 import Lightbox from "./Lightbox";
 
 interface Props {
@@ -26,10 +27,7 @@ export default function StationPlaque({
   const [lbIdx, setLbIdx] = useState(0);
   const [stackOpen, setStackOpen] = useState(false);
 
-  const slides: ProjectSlide[] =
-    project.slides.length > 0
-      ? project.slides
-      : [{ type: "placeholder", label: "media coming soon" }];
+  const hasMedia = project.slides.length > 0;
 
   return (
     <>
@@ -133,14 +131,18 @@ export default function StationPlaque({
             </div>
           )}
 
-          {/* Media carousel */}
-          <PlaqueMedia
-            slides={slides}
-            onOpenLightbox={(i) => {
-              setLbIdx(i);
-              setLbOpen(true);
-            }}
-          />
+          {/* Media carousel — or a terminal mock for projects with no screenshots */}
+          {hasMedia ? (
+            <PlaqueMedia
+              slides={project.slides}
+              onOpenLightbox={(i) => {
+                setLbIdx(i);
+                setLbOpen(true);
+              }}
+            />
+          ) : project.terminal ? (
+            <TerminalPanel terminal={project.terminal} />
+          ) : null}
 
           {/* Description */}
           <p
@@ -360,14 +362,16 @@ export default function StationPlaque({
         </div>
       </div>
 
-      <Lightbox
-        open={lbOpen}
-        title={project.title}
-        slides={slides}
-        index={lbIdx}
-        onChangeIndex={setLbIdx}
-        onClose={() => setLbOpen(false)}
-      />
+      {hasMedia && (
+        <Lightbox
+          open={lbOpen}
+          title={project.title}
+          slides={project.slides}
+          index={lbIdx}
+          onChangeIndex={setLbIdx}
+          onClose={() => setLbOpen(false)}
+        />
+      )}
     </>
   );
 }

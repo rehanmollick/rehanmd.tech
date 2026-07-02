@@ -200,36 +200,6 @@ export default function PlaqueMedia({ slides, onOpenLightbox }: Props) {
 }
 
 function Slide({ slide }: { slide: ProjectSlide }) {
-  if (slide.type === "placeholder") {
-    return (
-      <div
-        className="slide placeholder font-mono"
-        style={{
-          flex: "0 0 100%",
-          height: "100%",
-          background:
-            "repeating-linear-gradient(45deg, #1a1408 0 14px, #241c0b 14px 28px)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "#6a5a30",
-          fontSize: 11,
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-        }}
-      >
-        <span
-          style={{
-            background: "rgba(0,0,0,.6)",
-            padding: "6px 12px",
-            border: "1px solid #3a2c10",
-          }}
-        >
-          {slide.label || "media"}
-        </span>
-      </div>
-    );
-  }
   if (slide.type === "image") {
     return (
       <div
@@ -238,8 +208,9 @@ function Slide({ slide }: { slide: ProjectSlide }) {
           flex: "0 0 100%",
           height: "100%",
           backgroundImage: `url(${slide.src})`,
-          backgroundSize: "cover",
+          backgroundSize: slide.fit === "contain" ? "contain" : "cover",
           backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
         }}
         aria-label={slide.alt}
       />
