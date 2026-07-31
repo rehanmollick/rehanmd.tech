@@ -92,11 +92,51 @@ function TunnelLightSpill() {
   );
 }
 
+// Reference framing, tuned for a landscape desktop viewport.
+const DESKTOP_ASPECT = 16 / 9;
+const BASE_FOV = 75;
+const BASE_POS = new THREE.Vector3(-1.0, 1.55, 0.5);
+const BASE_LOOK = new THREE.Vector3(2.5, 1.7, -1.5);
+// How far left the camera slides at the narrowest aspect we handle. The
+// left wall is at x = -2, so about -1.85 is the practical limit.
+const PORTRAIT_POS_X = -1.65;
+const PORTRAIT_FOV = 85;
+const NARROWEST_ASPECT = 0.45; // ~iPhone portrait
+
+/**
+ * Reframe for portrait viewports.
+ *
+ * A perspective camera's `fov` is vertical, so a tall narrow viewport sees
+ * far less horizontally: at 16:9 the scene spans ~104 degrees across, at
+ * 390x844 only ~39. The wall poster subtends ~42 degrees, so on a phone
+ * both its left edge and the "Click Here" graffiti fall outside the frame.
+ *
+ * Widening fov alone would need ~113 degrees vertical and look fisheyed, so
+ * this does two cheaper things together: slide the camera toward the left
+ * wall (the poster is on the right, so backing away shrinks the angle it
+ * subtends) and open fov part of the way. Both interpolate with aspect, so
+ * desktop keeps exactly its current framing.
+ */
+function framingFor(aspect: number) {
+  if (aspect >= DESKTOP_ASPECT) return { fov: BASE_FOV, x: BASE_POS.x };
+  const t = THREE.MathUtils.clamp(
+    (DESKTOP_ASPECT - aspect) / (DESKTOP_ASPECT - NARROWEST_ASPECT),
+    0,
+    1,
+  );
+  // Ease so mid-range laptop/tablet aspects barely move.
+  const e = t * t;
+  return {
+    fov: THREE.MathUtils.lerp(BASE_FOV, PORTRAIT_FOV, e),
+    x: THREE.MathUtils.lerp(BASE_POS.x, PORTRAIT_POS_X, e),
+  };
+}
+
 /** Imperatively set camera position + lookAt so nothing can override it */
 function SetupCamera() {
   const { camera } = useThree();
-  const basePos = useRef(new THREE.Vector3(-1.0, 1.55, 0.5));
-  const baseLook = useRef(new THREE.Vector3(2.5, 1.7, -1.5));
+  const basePos = useRef(BASE_POS.clone());
+  const baseLook = useRef(BASE_LOOK.clone());
   const bumpRef = useRef({
     nextTime: 0.8,
     strength: 0,
@@ -106,6 +146,16 @@ function SetupCamera() {
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
+
+    // Re-derive framing every frame: cheap, and it tracks orientation
+    // changes and mobile URL-bar collapse without a resize listener.
+    const aspect = state.size.width / Math.max(state.size.height, 1);
+    const framing = framingFor(aspect);
+    basePos.current.x = framing.x;
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.fov = framing.fov;
+    }
+
     const bump = bumpRef.current;
     if (t >= bump.nextTime) {
       bump.strength = 0.006 + Math.random() * 0.015;
@@ -143,7 +193,7 @@ function SetupCamera() {
   return null;
 }
 
-function Scene() {
+function Scene({ compact }: { compact: boolean }) {
   return (
     <>
       {/* Camera: seated on LEFT side, looking out the right-side windows */}
@@ -203,7 +253,7 @@ function Scene() {
       <TunnelLights side="left" count={2} zOffset={-7.2} intensityMultiplier={2.4} />
 
       {/* Post-processing */}
-      <PostProcessingEffects />
+      <PostProcessingEffects lightweight={compact} />
 
     </>
   );
@@ -229,11 +279,25 @@ export default function SubwayScene() {
     return () => io.disconnect();
   }, []);
 
+  // Phones render this scene at a real cost: two shadow-casting spotlights
+  // plus a five-pass effect chain. Tracked from a media query rather than a
+  // prop — the component is dynamically imported with ssr:false, so there is
+  // no hydration mismatch, and the breakpoint matches the CSS one.
+  const [isCompact, setIsCompact] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1024px)");
+    const apply = () => setIsCompact(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
   return (
     <div className="canvas-container">
       <Canvas
         frameloop={covered ? "never" : "always"}
-        shadows
+        shadows={!isCompact}
         gl={{
           antialias: false,
           alpha: false,
@@ -241,10 +305,10 @@ export default function SubwayScene() {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.5,
         }}
-        dpr={[1, 1.5]}
+        dpr={isCompact ? [1, 1.25] : [1, 1.5]}
         style={{ background: "#0a0a0a" }}
       >
-        <Scene />
+        <Scene compact={isCompact} />
       </Canvas>
     </div>
   );
