@@ -3,7 +3,8 @@
 // Modal shell for the about bulletin. Backdrop + container + close handlers.
 // Animations + class names verbatim from the original prototype.
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { AboutConfig } from "@/lib/about";
 import BulletinHeader from "./BulletinHeader";
 import BulletinBody from "./BulletinBody";
@@ -15,6 +16,12 @@ interface Props {
 }
 
 export default function BulletinModal({ open, onClose, data }: Props) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   // Esc to close + body scroll lock while open. Also move focus into the
   // dialog on open and hand it back to the opener on close.
   useEffect(() => {
@@ -35,9 +42,12 @@ export default function BulletinModal({ open, onClose, data }: Props) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  // Portalled to <body>. Rendered in place it lands inside <main>, whose
+  // `z-index: 10` opens a stacking context — so the fixed nav (z-50 at the
+  // root) painted over the bulletin's header and close button.
+  return createPortal(
     <div
       className="about-modal on"
       role="dialog"
@@ -89,6 +99,7 @@ export default function BulletinModal({ open, onClose, data }: Props) {
         <BulletinHeader data={data} onClose={onClose} />
         <BulletinBody data={data} />
       </article>
-    </div>
+    </div>,
+    document.body,
   );
 }

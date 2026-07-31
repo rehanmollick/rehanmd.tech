@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 
 /**
  * Wall-poster popup. Per Rehan: "literally just a text box with contact info."
@@ -13,6 +14,12 @@ export default function PosterLinksOverlay({
   open: boolean;
   onClose: () => void;
 }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const handleKey = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -26,18 +33,26 @@ export default function PosterLinksOverlay({
     return () => window.removeEventListener("keydown", handleKey);
   }, [open, handleKey]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  // Portalled to <body>: rendered in place it sits inside the sticky
+  // .train-stage (z-index 0), which traps it below <main> and the nav.
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
+      className="fixed inset-0 z-[400] flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
 
       <div
-        className="relative z-10 border border-accent/30 bg-bg-secondary/95 backdrop-blur-md rounded-lg max-w-md w-full mx-4 shadow-2xl"
-        style={{ padding: "32px 36px" }}
+        className="relative z-10 border border-accent/30 bg-bg-secondary/95 backdrop-blur-md rounded-lg max-w-md w-full shadow-2xl"
+        style={{
+          padding: "clamp(22px, 6vw, 32px) clamp(20px, 6vw, 36px)",
+          // Landscape phones are ~380px tall; without this the contact rows
+          // fall off the bottom with no way to reach them.
+          maxHeight: "calc(100dvh - 32px)",
+          overflowY: "auto",
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -75,7 +90,8 @@ export default function PosterLinksOverlay({
           click anywhere to close
         </p>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
