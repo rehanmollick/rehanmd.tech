@@ -188,3 +188,52 @@
 .atlas-lab.atlas-term .atlas-seq { background: var(--atlas-rust); color: var(--atlas-cream); }
 .atlas-lab.atlas-term .atlas-name { color: var(--atlas-rust); }
 .atlas-lab.atlas-term .atlas-state { color: var(--atlas-rust); }
+
+/* ── Narrow viewports ──────────────────────────────────────────────
+   Side-by-side plates need ~700px to stay readable. Below that the
+   spread becomes two stacked plates (Asia over USA) and the label
+   chips shrink so pins near the plate edges keep their text on the
+   paper. Pin/route geometry is viewBox-relative, so it just scales. */
+@media (max-width: 900px) {
+  .atlas-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The centre-fold perforation only reads as a fold when the plates
+     sit side by side. */
+  .atlas-gutter { display: none; }
+  .atlas-plate.atlas-left {
+    border-right: 0;
+    border-bottom: 1px solid var(--atlas-ink);
+  }
+  /* Extra side padding gives the outermost label chips (QUEENS, DHAKA)
+     somewhere to land instead of being clipped by .atlas-paper. */
+  .atlas-plate { padding: 12px 30px 16px; }
+
+  .atlas-hd {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 16px 10px;
+  }
+  .atlas-hd .atlas-l h2 { font-size: 12px; }
+  .atlas-hd .atlas-r { text-align: left; font-size: 8px; letter-spacing: .18em; }
+
+  .atlas-ft {
+    padding: 10px 16px 12px;
+    font-size: 7.5px;
+    letter-spacing: .14em;
+    gap: 10px;
+  }
+
+  .atlas-lab .atlas-name { font-size: 8px; letter-spacing: .05em; }
+  .atlas-lab .atlas-state { font-size: 7.5px; }
+  .atlas-lab .atlas-seq { width: 11px; height: 11px; font-size: 6px; }
+  .atlas-lab { gap: 3px; }
+}
+
+@media (max-width: 420px) {
+  .atlas-plate { padding: 10px 22px 14px; }
+  .atlas-lab .atlas-name { font-size: 7px; }
+  .atlas-lab .atlas-state { font-size: 6.5px; }
+  .atlas-lab .atlas-seq { width: 9.5px; height: 9.5px; font-size: 5.5px; }
+}

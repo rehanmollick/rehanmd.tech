@@ -25,9 +25,12 @@ export default function Home() {
       <Nav />
       <BottomGlow />
 
+      {/* Height lives in globals.css (.train-stage) so it can use 100svh on
+          mobile — 100vh there measures the tallest URL-bar state and leaves a
+          gap under the hero as the bar collapses. */}
       <div
         className="train-stage relative"
-        style={{ position: "sticky", top: 0, height: "100vh", zIndex: 0 }}
+        style={{ position: "sticky", top: 0, zIndex: 0 }}
       >
         <HeroScene />
         <ScrollCue />

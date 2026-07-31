@@ -112,7 +112,10 @@ export default function BulletinBody({ data }: { data: AboutConfig }) {
 
       <BulletinSidebar widgets={data.widgets} />
 
-      <div style={{ gridColumn: "1 / -1", marginLeft: -30, marginRight: -30 }}>
+      <div
+        className="ap-atlas-wrap"
+        style={{ gridColumn: "1 / -1", marginLeft: -30, marginRight: -30 }}
+      >
         <BulletinAtlas />
       </div>
 

@@ -342,6 +342,7 @@ function ReadThisCallout() {
   return (
     <div
       aria-hidden
+      className="read-this-callout"
       style={{
         position: "absolute",
         top: "38%",
@@ -409,6 +410,7 @@ function WallMapDecoration() {
   return (
     <div
       aria-hidden
+      className="wall-map-deco"
       style={{
         position: "absolute",
         right: 40,

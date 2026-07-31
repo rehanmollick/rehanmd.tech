@@ -66,6 +66,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Stop iOS Safari inflating text when the device is rotated. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html,
@@ -80,6 +83,23 @@ body {
 
 body {
   min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Sticky hero stage. 100vh on mobile is the *largest* viewport (URL bar
+   collapsed), which leaves a strip of the next section peeking under the
+   hero on load; svh is the smallest, so the hero always fills the screen. */
+.train-stage {
+  height: 100vh;
+  height: 100svh;
+}
+
+/* Nothing should be able to push the page sideways. */
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
 }
 
 a {
@@ -296,6 +316,454 @@ button {
 }
 .dispatch-feature::before { top: 9px; }
 .dispatch-feature::after  { bottom: 9px; }
+
+/* ============================================================
+   RESPONSIVE — narrow viewports
+   ============================================================
+   Nearly every component in this codebase styles itself with inline
+   `style={{...}}` objects, which outrank a stylesheet. So the mobile
+   layout is expressed here as targeted `!important` overrides on the
+   class names those components already carry. The upside: desktop is
+   byte-for-byte untouched, because none of these rules exist above
+   their breakpoint.
+
+   Breakpoints:
+     1024px — the two "wide canvas" sections (The Line, the dispatch
+              wall) stop fitting and restack. Both were laid out for
+              a >= 1280px viewport and clip below it.
+      900px — the about bulletin drops to one column.
+      640px — phone: type scale, padding, touch targets.
+   ============================================================ */
+
+/* ---------- Nav ---------- */
+@media (max-width: 1024px) {
+  /* The nav is fixed and transparent, so it sits on top of cream cards and
+     paper as you scroll. A top-down scrim keeps it legible everywhere. */
+  .site-nav {
+    padding-top: max(10px, env(safe-area-inset-top)) !important;
+    padding-bottom: 12px !important;
+    padding-left: max(16px, env(safe-area-inset-left)) !important;
+    padding-right: max(16px, env(safe-area-inset-right)) !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 5, 5, 0.94) 0%,
+      rgba(5, 5, 5, 0.8) 55%,
+      rgba(5, 5, 5, 0) 100%
+    );
+  }
+  .nav-mobile-menu li:last-child {
+    border-bottom: 0 !important;
+  }
+  /* The wordmark is a 14px-tall link; pad it out to the row height. */
+  .site-nav > div > a {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+}
+
+/* ---------- Touch targets ----------
+   Everything below is hit-area only: the painted size of each control is
+   unchanged, the extra room comes from padding or a transparent ::after.
+   Width-gated rather than `pointer: coarse` so a touchscreen laptop keeps
+   the desktop spacing exactly as it is today. */
+@media (max-width: 1024px) {
+  /* Carousel dots paint at 10px. Widen the gap first so the enlarged hit
+     areas sit edge to edge instead of overlapping onto each other. */
+  .plaque-media .dots {
+    gap: 18px !important;
+  }
+  .plaque-media .dot,
+  .lightbox-nav [role="tab"] {
+    position: relative;
+  }
+  .plaque-media .dot::after,
+  .lightbox-nav [role="tab"]::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
+  .lightbox-nav [role="tablist"] {
+    gap: 18px !important;
+  }
+
+  /* Contact links in the footer are 11px text with no padding. */
+  .footer .links a {
+    padding: 9px 6px !important;
+  }
+
+  /* Bulletin close button. */
+  .ap-close {
+    padding: 10px 14px !important;
+  }
+}
+
+/* ---------- Hero ---------- */
+@media (max-width: 640px) {
+  .about-trigger-wrap {
+    padding: 84px 16px 90px !important;
+  }
+}
+
+/* ---------- The Line ----------
+   Desktop lays stations out as `1fr | 60px marker | 1fr` and then nudges
+   whole rows sideways by up to 75px. Below ~1280px the outer edge of a
+   nudged card already runs past the viewport. Here the marker becomes a
+   left rail and every card takes the full remaining width, so the drawn
+   SVG line is simply vertical. MetroTrack re-measures node positions on
+   resize, so the path follows automatically. */
+@media (max-width: 1024px) {
+  .line-section {
+    padding: 56px 0 72px !important;
+  }
+  .line-heading {
+    margin: 0 auto 28px !important;
+    padding: 0 16px !important;
+  }
+  .line-heading h2 {
+    font-size: clamp(30px, 10vw, 56px) !important;
+  }
+  .line-heading .badge {
+    font-size: 11px !important;
+    padding: 7px 12px !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  .arrivals-board {
+    margin: 0 12px 34px !important;
+  }
+  .arrivals-inner {
+    padding: 10px 12px !important;
+  }
+  .arrivals-top {
+    font-size: 11px !important;
+    letter-spacing: 0.14em !important;
+  }
+  .arrivals-row {
+    grid-template-columns: 38px minmax(0, 1fr) 50px 60px !important;
+    gap: 6px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+    padding: 5px 0 !important;
+  }
+  .arrivals-row .platform {
+    padding: 2px 3px !important;
+  }
+  .arrivals-row .status {
+    font-size: 8px !important;
+    letter-spacing: 0.06em !important;
+  }
+  .arrivals-headline {
+    font-size: 8px !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .line-body {
+    padding: 0 10px !important;
+  }
+  .station {
+    /* 40px rail keeps the 30px node centred on the same x as the 40px
+       terminus icons below, so the line stays perfectly straight. */
+    grid-template-columns: 40px minmax(0, 1fr) !important;
+    transform: none !important;
+    padding: 34px 0 !important;
+    min-height: 0 !important;
+  }
+  /* The spacer cell that used to balance the 3-column grid. */
+  .station > span[aria-hidden="true"] {
+    display: none !important;
+  }
+  /* grid-row is explicit on purpose. On "left" stations the card is the
+     first child, so sparse auto-placement would refuse to walk back to
+     column 1 for the marker and would drop it into a second row ~700px
+     below its own card. */
+  .station .station-marker {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  .station .card-slot {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: stretch !important;
+    max-width: none !important;
+    padding-left: 10px !important;
+    padding-right: 0 !important;
+  }
+
+  /* An 18px glow + 8px core reads as a stripe once it is pinned against
+     the screen edge instead of running down the middle of the page. */
+  .metro-svg .line-glow {
+    stroke-width: 11px;
+  }
+  .metro-svg .line-main {
+    stroke-width: 5px;
+  }
+  /* Sign moves from beside the node to just above the card it labels.
+     width:max-content is what stops it wrapping to one word per line —
+     its containing block is the 30px node wrapper, so shrink-to-fit
+     otherwise collapses it to the longest word. */
+  .station .station-sign {
+    left: calc(100% + 10px) !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: calc(100% + 10px) !important;
+    transform: none !important;
+    width: max-content !important;
+    max-width: calc(100vw - 90px) !important;
+  }
+
+  .terminus {
+    justify-content: flex-start !important;
+    gap: 12px !important;
+  }
+  .terminus.upcoming {
+    padding: 16px 0 60px !important;
+  }
+  .terminus.origin {
+    padding: 60px 0 16px !important;
+  }
+  .tn-label {
+    font-size: clamp(15px, 5vw, 22px) !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .plaque-inner {
+    padding: 16px 15px !important;
+  }
+  .plaque-title {
+    font-size: clamp(19px, 5.4vw, 34px) !important;
+  }
+  /* Long entries ("Bluetooth-inspired proximity model") ran off the card. */
+  .tech-chip {
+    white-space: normal !important;
+    font-size: 11px !important;
+  }
+  .plaque-links a {
+    padding: 10px 14px !important;
+  }
+  .plaque-media .nav-arrow {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .plaque-media .dot {
+    width: 10px !important;
+    height: 10px !important;
+  }
+}
+
+/* ---------- The Line, small-laptop band ----------
+   Between the restack breakpoint and ~1140px the two-column layout still
+   fits, but the per-station sideways jog does not: once the columns narrow
+   to the 480px card cap there is no slack left, and the -55px stations run
+   past the left edge (measured: -35px at 1060). Dropping just the jog keeps
+   the desktop layout and leaves the line drawing dead straight — MetroTrack
+   derives the path from node positions, which stay centred. */
+@media (min-width: 1025px) and (max-width: 1140px) {
+  .station {
+    transform: none !important;
+  }
+}
+
+/* ---------- Dispatches wall ----------
+   The corkboard is a 3x3 of absolutely-positioned cards at percentage
+   offsets with hard-coded pixel widths (320-380). That needs ~1280px of
+   room. Below it, the wall becomes a plain vertical stack — the brick,
+   the ceiling lamps and the wall-to-wall paging all still work. */
+@media (max-width: 1024px) {
+  .dispatches {
+    padding: 64px 0 40px !important;
+  }
+  .dispatches-header {
+    padding: 0 16px !important;
+    margin-bottom: 16px !important;
+  }
+  .dispatches-header h2 {
+    font-size: clamp(28px, 9vw, 44px) !important;
+  }
+  .dispatches-controls button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .wall-viewport {
+    height: auto !important;
+  }
+  .wall-track {
+    position: relative !important;
+    inset: auto !important;
+    align-items: flex-start !important;
+  }
+  .wall-panel {
+    height: auto !important;
+    padding: 62px 16px 34px !important;
+  }
+  .pinboard {
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 26px !important;
+    /* Below the cap (phones) cards go full-bleed; above it (tablet, phone
+       landscape) they stay a readable measure instead of stretching an
+       excerpt across 800px. */
+    max-width: 460px !important;
+    margin: 0 auto !important;
+  }
+  .dispatch {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 22px 18px 34px !important;
+  }
+  /* Keep a hint of the pinned-by-hand tilt; 1.1deg on a full-width card
+     stays inside the panel's 16px gutter. */
+  .pinboard > .dispatch:nth-child(odd) {
+    transform: rotate(-1.1deg) !important;
+  }
+  .pinboard > .dispatch:nth-child(even) {
+    transform: rotate(1.1deg) !important;
+  }
+  .coming-soon-tile {
+    min-height: 132px !important;
+  }
+  /* Both are anchored to absolute pinboard coordinates that no longer
+     mean anything once the cards stack. */
+  .read-this-callout,
+  .wall-map-deco {
+    display: none !important;
+  }
+}
+
+/* ---------- About bulletin ---------- */
+@media (max-width: 900px) {
+  .about-modal {
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom)) !important;
+  }
+  .about-poster {
+    margin: 6px auto !important;
+    transform: none !important;
+  }
+  .ap-header {
+    padding: 12px 16px !important;
+    gap: 12px !important;
+  }
+  .ap-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 30px !important;
+    padding: 26px 18px 30px !important;
+  }
+  .ap-hero {
+    padding-bottom: 22px !important;
+  }
+  .ap-title {
+    font-size: clamp(26px, 8.4vw, 68px) !important;
+  }
+  .ap-atlas-wrap {
+    margin-left: -8px !important;
+    margin-right: -8px !important;
+  }
+  .ap-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    padding-top: 22px !important;
+  }
+  /* Stacked rather than wrapped: the VERIFIED stamp is rotated -12deg, so
+     when it wraps onto a row with the signature text the rotation bleeds
+     over the words even though the flex boxes do not overlap. */
+  .ap-footer {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 16px !important;
+    gap: 12px !important;
+    letter-spacing: 0.15em !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .ap-section h3 {
+    font-size: 17px !important;
+  }
+}
+
+/* ---------- Lightbox ---------- */
+@media (max-width: 900px) {
+  .lightbox {
+    padding: 12px !important;
+  }
+  .lightbox-frame {
+    max-width: 100% !important;
+  }
+  .lightbox-inner {
+    padding: 14px !important;
+    gap: 10px !important;
+  }
+  .lightbox-title {
+    font-size: 13px !important;
+    letter-spacing: 0.06em !important;
+    gap: 10px !important;
+  }
+  .lightbox-nav .arrow {
+    width: 42px !important;
+    height: 42px !important;
+    flex-shrink: 0 !important;
+  }
+  .lightbox-counter {
+    letter-spacing: 0.12em !important;
+    min-width: 46px !important;
+  }
+}
+
+/* ---------- Dispatch reader (/blog/[slug]) ---------- */
+@media (max-width: 860px) {
+  .reader {
+    padding: 76px 0 50px !important;
+  }
+  .reader .page {
+    padding: 24px 18px !important;
+  }
+  .nameplate {
+    font-size: clamp(28px, 9vw, 72px) !important;
+  }
+  .masthead .sub {
+    font-size: 9px !important;
+    letter-spacing: 0.18em !important;
+  }
+  .dateline {
+    justify-content: center !important;
+    font-size: 9px !important;
+    gap: 8px !important;
+  }
+  .headline {
+    font-size: clamp(26px, 8vw, 48px) !important;
+  }
+  .pullquote {
+    font-size: 17px !important;
+    padding: 14px 12px !important;
+  }
+  .dispatch-feature {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 22px 16px 18px;
+  }
+  .folio {
+    justify-content: center !important;
+    font-size: 8px !important;
+    gap: 8px !important;
+  }
+}
+
+/* ---------- Footer ---------- */
+@media (max-width: 640px) {
+  .footer {
+    padding: 60px 16px calc(40px + env(safe-area-inset-bottom)) !important;
+  }
+  .footer .links {
+    gap: 16px !important;
+  }
+  .footer .credit {
+    letter-spacing: 0.1em !important;
+  }
+}
 
 /* ============================================================
    Reduced motion — disable all the prototype's continuous loops

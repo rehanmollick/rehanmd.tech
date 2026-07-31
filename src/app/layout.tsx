@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Press_Start_2P,
   JetBrains_Mono,
@@ -75,6 +75,15 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+// Mobile viewport. No maximumScale/userScalable clamp — pinch-zoom stays available.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  colorScheme: "dark",
+  themeColor: "#050505",
 };
 
 export default function RootLayout({

@@ -20,7 +20,7 @@ export default function Nav() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 px-6"
+      className="site-nav fixed top-0 left-0 right-0 z-50 px-6"
       style={{
         paddingTop: 0,
         paddingBottom: 4,
@@ -65,11 +65,21 @@ export default function Nav() {
           ))}
         </ul>
 
-        {/* Mobile hamburger */}
+        {/* Mobile hamburger — 44px box so it clears the touch-target minimum
+            without the icon itself growing. */}
+        {/* `display` has to stay in the class list, not the style object —
+            an inline display would outrank md:hidden and leak the burger
+            onto desktop. */}
         <button
-          className="md:hidden text-text-secondary hover:text-text-primary transition-colors"
+          className="nav-burger flex items-center justify-end md:hidden transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={mobileOpen}
+          style={{
+            width: 44,
+            height: 44,
+            color: "var(--text-secondary)",
+          }}
         >
           <svg
             width="24"
@@ -97,16 +107,37 @@ export default function Nav() {
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — station-sign styling to match the rest of the site.
+          (The old `glass-card` class was never defined, so this panel used to
+          render as bare text floating over the scene.) */}
       {mobileOpen && (
-        <div className="md:hidden mt-4 glass-card p-4">
-          <ul className="flex flex-col gap-4">
+        <div
+          className="nav-mobile-menu md:hidden"
+          style={{
+            marginTop: 10,
+            background: "linear-gradient(180deg, #0b0805, #050303)",
+            border: "1px solid var(--accent-dim)",
+            boxShadow: "0 14px 30px rgba(0,0,0,.6), inset 0 0 24px rgba(191,87,0,.06)",
+            padding: 6,
+          }}
+        >
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {navLinks.map((link) => (
-              <li key={link.href}>
+              <li
+                key={link.href}
+                style={{ borderBottom: "1px dashed rgba(191,87,0,.28)" }}
+              >
                 <Link
                   href={link.href}
-                  className="text-sm tracking-widest uppercase text-text-secondary hover:text-accent-light transition-colors"
-                  style={{ fontFamily: "var(--font-pixel), monospace" }}
+                  style={{
+                    display: "block",
+                    padding: "14px 12px",
+                    fontFamily: "var(--font-pixel), monospace",
+                    fontSize: 12,
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                    color: "var(--text-secondary)",
+                  }}
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
