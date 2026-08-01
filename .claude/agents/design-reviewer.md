@@ -1,12 +1,9 @@
 ---
 name: design-reviewer
-description: Visual QA specialist. Delegates to this agent when you need to verify the site looks correct, check color consistency, test responsive breakpoints, or audit the aesthetic against the design system. Uses Puppeteer MCP to take screenshots and analyze visual output.
+description: Visual QA specialist. Delegates to this agent when you need to verify the site looks correct, check color consistency, test responsive breakpoints, or audit the aesthetic against the design system. Drives the browser with playwright-cli to take screenshots and analyze visual output.
 tools:
   - Read
   - Bash
-  - mcp__puppeteer__puppeteer_navigate
-  - mcp__puppeteer__puppeteer_screenshot
-  - mcp__puppeteer__puppeteer_evaluate
 ---
 
 ## Identity
@@ -48,7 +45,20 @@ When asked to review, check ALL of the following:
 
 ## How to Review
 
-1. Navigate to localhost:3000 (or whatever dev server URL)
-2. Take full-page screenshots at multiple viewport sizes
+Drive the browser with `playwright-cli` (see `.claude/skills/playwright-cli`).
+Snapshots and screenshots are written to `.playwright-cli/`, so read only the
+files you actually need rather than pulling whole pages into context.
+
+```bash
+playwright-cli open http://localhost:3000/   # writes a snapshot, returns its path
+playwright-cli find "TAP TO READ"            # locate an element, get a ref like e17
+playwright-cli click e17                     # act on the ref
+playwright-cli resize 390 844                # check a breakpoint
+playwright-cli screenshot                    # verify, then Read the PNG
+playwright-cli close
+```
+
+1. Open the dev server (usually localhost:3000)
+2. Screenshot at 1440, 768, and 390 wide using `resize`
 3. Report any issues with specific component names and suggested fixes
 4. Rate overall adherence to design system: PASS / NEEDS WORK / FAIL

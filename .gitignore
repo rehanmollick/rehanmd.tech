@@ -34,3 +34,6 @@ SECRETS.env
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright-cli scratch output (snapshots, screenshots, console logs)
+.playwright-cli/
