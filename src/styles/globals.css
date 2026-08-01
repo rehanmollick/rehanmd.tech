@@ -537,6 +537,18 @@ button {
     white-space: normal !important;
     font-size: 11px !important;
   }
+
+  /* The terminal mock is a fixed 16:9 box, sized to match the media carousel
+     it replaces. At phone width that leaves ~107px of body, and the lines
+     wrap, so the log cropped mid-sentence. Let it size to its content. */
+  .terminal-panel {
+    aspect-ratio: auto !important;
+  }
+  .terminal-body {
+    font-size: 11px !important;
+    line-height: 1.7 !important;
+    overflow: visible !important;
+  }
   .plaque-links a {
     padding: 10px 14px !important;
   }
