@@ -54,6 +54,19 @@
   /* Font stacks (next/font assigns the actual variables in layout.tsx) */
   --mono: var(--font-mono), "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
   --pixel: var(--font-pixel), "Press Start 2P", monospace;
+  /* NOTE: `.font-pixel` is NOT a real utility. Tailwind v4 generates
+     `font-mono` (it maps to --font-mono, which layout.tsx sets), but there is
+     no @theme block here, so `font-pixel` resolves to nothing and those
+     elements inherit --mono. That is deliberate, not an oversight.
+     Press Start 2P is applied only where a component sets it inline
+     (nav, footer, the about poster).
+
+     Do not "fix" this by adding a @theme entry. Press Start 2P is far wider
+     than JetBrains Mono, and the layouts underneath were tuned against the
+     mono metrics: ArrivalsBoard's `90px 1fr 100px 80px` grid collides
+     (platform runs into status), and the terminus label overruns its icon.
+     Wiring it up means re-tuning the arrivals board, terminus, station
+     signs, and tech chips first. */
   --serif: var(--font-serif), "Playfair Display", Georgia, serif;
   --display: var(--font-serif), "Playfair Display", Georgia, serif;
   --body-serif: var(--font-body-serif), "Source Serif 4", Georgia, serif;

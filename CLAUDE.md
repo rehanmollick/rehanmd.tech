@@ -39,7 +39,18 @@ Everything lands in `.playwright-cli/`: page snapshots (`page-*.yml`),
 screenshots (`page-*.png`), and console logs (`console-*.log`). The directory is
 gitignored. It is scratch space, so delete it freely.
 
-### Notes for this project
+## Gotcha: `.font-pixel` is not a real class
+
+Tailwind v4 here has no `@theme` block, so `font-pixel` resolves to nothing and
+those elements fall back to JetBrains Mono. Press Start 2P only lands where a
+component sets `fontFamily` inline (nav, footer, about poster). The site's
+current mixed look depends on that, and it is intentional.
+
+Making the class resolve breaks layout: Press Start 2P is much wider, and
+ArrivalsBoard's fixed `90px 1fr 100px 80px` grid collides on the platform and
+status columns. Re-tune those layouts first if you ever want it.
+
+## Notes for this project
 
 - Dev server is `npm run dev` on port 3000. Never run `npm run build` while it is
   up: they share `.next/` and the build clobbers dev. Use `npx tsc --noEmit`.
