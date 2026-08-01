@@ -8,15 +8,10 @@ liveUrl: https://freshet.ai
 repoUrl: null
 featured: true
 description: >-
-  Flood and water risk infrastructure for the people who have to sign off on
-  a site. Type a US address and Freshet pulls six live federal sources, runs
-  them through real civil engineering math, and returns a 1 to 10 risk score,
-  an interactive results page, and a downloadable Pre-Engineering Brief. It
-  fills the gap between the free FEMA flood map, which is too coarse to act
-  on, and a licensed PE study that runs $30k and takes weeks. Built for real
-  estate investors on the web app and insurance carriers through the API.
-  I'm CTO and own the whole build: the FastAPI backend, the eight versioned
-  calculation engines, and the Next.js product.
+  Type a US address, get a flood risk score built from six live federal
+  datasets and real civil engineering math, plus a Pre-Engineering Brief.
+  Sits between the free FEMA map and a $30k licensed study. For real estate
+  investors and insurance carriers.
 tags:
   - startup
   - civil-engineering
