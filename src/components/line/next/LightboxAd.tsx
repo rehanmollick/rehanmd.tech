@@ -72,6 +72,7 @@ export default function LightboxAd() {
             <span className="crt-noise a" aria-hidden />
             <span className="crt-noise b" aria-hidden />
             <span className="crt-roll a" aria-hidden />
+            <span className="crt-glitch" aria-hidden />
             <span className="crt-roll b" aria-hidden />
             <span className="crt-flick" aria-hidden />
             <span className="crt-glare" aria-hidden />
