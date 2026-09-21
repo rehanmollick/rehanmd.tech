@@ -1,8 +1,10 @@
 "use client";
 
-// Option 2: a backlit station advertisement panel. Brushed-metal frame,
-// glowing poster, tiny ADVERTISEMENT plate like the real ones. The poster
-// says it in plain words; a ticket-shaped button copies the email.
+// Backlit station advertisement panel mounted at the top of the Line.
+// Brushed-metal frame, glowing poster that flickers now and then, tiny
+// ADVERTISEMENT plate like the real ones. The poster says what's next in
+// plain words; a ticket-shaped button copies the email, the other opens
+// LinkedIn.
 
 import { useState } from "react";
 import "./next.css";

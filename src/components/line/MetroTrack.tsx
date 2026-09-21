@@ -9,6 +9,7 @@ import type { Project } from "@/lib/projects";
 import StationMarker from "./StationMarker";
 import StationPlaque from "./StationPlaque";
 import Terminus from "./Terminus";
+import LightboxAd from "./next/LightboxAd";
 
 // Layout — every station has its own horizontal shift, alternating sides.
 // The whole row (card + marker) translates together, so the line is
@@ -306,8 +307,16 @@ export default function MetroTrack({ projects }: Props) {
         ))}
       </div>
 
-      {/* Top terminus (upcoming) */}
-      <Terminus variant="upcoming" label="NEXT STOP · TBD" sub="The journey continues →" />
+      {/* Top of the line: the ad panel says what's next, the terminus
+          below it is where the drawn line starts. */}
+      <div className="line-ad" style={{ position: "relative", zIndex: 3, padding: "0 0 34px" }}>
+        <LightboxAd />
+      </div>
+      <Terminus
+        variant="upcoming"
+        label="NEXT STOP: A STARTUP"
+        sub="Looking to join one. Details above ↑"
+      />
 
       {/* Stations container */}
       <div id="stations">

@@ -1,5 +1,5 @@
-// Shared plain-English copy for the three "what's next" options. The words
-// stay plain on purpose: the theme lives in the objects, not the wording.
+// Plain-English copy for the ad panel at the top of the Line. The words
+// stay plain on purpose: the theme lives in the object, not the wording.
 
 export const HEADLINE = "Looking for a startup to join.";
 
