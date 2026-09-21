@@ -86,8 +86,8 @@
 }
 
 /* Tear band. One exact copy of the picture laid over the real one,
-   clipped to a 20px slab that sweeps top to bottom, desaturated and
-   darkened so it reads as a grey band of broken signal. The slab is shoved
+   clipped to a 20px slab. It sweeps top to bottom in about 3.5s, then
+   sits off-screen for the rest of an 11s cycle. The slab is shoved
    sideways as a single chunk, and the shove jumps left, then right, then
    left again in steps, so the band reads as one fat block of pixels
    knocked out of place and snapping back once the band moves on. */
@@ -97,16 +97,16 @@
   z-index: 2;
   pointer-events: none;
   clip-path: inset(-20px 0 100% 0);
-  animation: crtTearSweep 3.6s linear infinite;
+  animation: crtTearSweep 11s linear infinite;
 }
 .crt-tear .crt-picture {
   z-index: auto;
-  filter: grayscale(1) brightness(0.72) contrast(1.15);
   animation: crtTearShove 0.36s steps(1) infinite;
 }
 @keyframes crtTearSweep {
   0% { clip-path: inset(-20px 0 100% 0); }
-  100% { clip-path: inset(100% 0 -20px 0); }
+  32% { clip-path: inset(100% 0 -20px 0); }
+  32.01%, 100% { clip-path: inset(-20px 0 100% 0); }
 }
 @keyframes crtTearShove {
   0% { transform: translateX(-16px); }
