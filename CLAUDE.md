@@ -47,7 +47,7 @@ component sets `fontFamily` inline (nav, footer, about poster). The site's
 current mixed look depends on that, and it is intentional.
 
 Making the class resolve breaks layout: Press Start 2P is much wider, and
-ArrivalsBoard's fixed `90px 1fr 100px 80px` grid collides on the platform and
+ArrivalsBoard's fixed `90px 1fr 116px 108px` grid collides on the platform and
 status columns. Re-tune those layouts first if you ever want it.
 
 ## Notes for this project

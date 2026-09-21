@@ -1,18 +1,44 @@
 "use client";
 
-// Black arrivals board with 4 hardcoded rows + ticking clock.
-// Verbatim copy and clock behavior from the original prototype.
+// Black arrivals board + ticking clock. The top three rows come from the
+// Line's project order (featured first, then newest), so the board stays in
+// sync as stations are added. Platform numbers count down from the station
+// total so the newest train always sits on the highest platform.
 
 import { useEffect, useState } from "react";
+import type { Project } from "@/lib/projects";
 
-const ROWS = [
-  { time: "NOW", title: "KARMEN PLAYGROUND", platform: "PLAT 7", status: "BOARDING", flicker: true },
-  { time: "-02M", title: "GRIDPULSE", platform: "PLAT 6", status: "DEPARTED", flicker: false },
-  { time: "-05M", title: "FLIGHTSENSE", platform: "PLAT 5", status: "DEPARTED", flicker: false },
-  { time: "+∞", title: "NEXT STOP: TBD", platform: "—", status: "INCOMING", flicker: false },
-];
+interface BoardRow {
+  time: string;
+  title: string;
+  platform: string;
+  status: string;
+  flicker: boolean;
+}
 
-export default function ArrivalsBoard() {
+const LEAD_TIMES = ["NOW", "-02M", "-05M"];
+
+const TBD_ROW: BoardRow = {
+  time: "+∞",
+  title: "NEXT STOP: TBD",
+  platform: "—",
+  status: "INCOMING",
+  flicker: false,
+};
+
+function buildRows(projects: Project[]): BoardRow[] {
+  const rows = projects.slice(0, LEAD_TIMES.length).map((p, i) => ({
+    time: LEAD_TIMES[i],
+    title: p.title.toUpperCase(),
+    platform: `PLAT ${projects.length - i}`,
+    status: i === 0 ? "BOARDING" : "DEPARTED",
+    flicker: i === 0,
+  }));
+  return [...rows, TBD_ROW];
+}
+
+export default function ArrivalsBoard({ projects }: { projects: Project[] }) {
+  const rows = buildRows(projects);
   const [clock, setClock] = useState("--:--");
 
   useEffect(() => {
@@ -73,8 +99,8 @@ export default function ArrivalsBoard() {
           <span className="clock">{clock}</span>
         </div>
 
-        {ROWS.map((row, i) => (
-          <Row key={i} {...row} />
+        {rows.map((row) => (
+          <Row key={row.title} {...row} />
         ))}
 
         <div
@@ -95,25 +121,13 @@ export default function ArrivalsBoard() {
   );
 }
 
-function Row({
-  time,
-  title,
-  platform,
-  status,
-  flicker,
-}: {
-  time: string;
-  title: string;
-  platform: string;
-  status: string;
-  flicker: boolean;
-}) {
+function Row({ time, title, platform, status, flicker }: BoardRow) {
   return (
     <div
       className="arrivals-row font-pixel"
       style={{
         display: "grid",
-        gridTemplateColumns: "90px 1fr 100px 80px",
+        gridTemplateColumns: "90px 1fr 116px 108px",
         gap: 12,
         alignItems: "center",
         padding: "6px 0",
