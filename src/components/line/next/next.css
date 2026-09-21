@@ -76,7 +76,7 @@
   box-shadow:
     inset 0 0 0 2px #000,
     inset 0 0 50px rgba(0, 0, 0, 0.55);
-  animation: crtFlicker 31s infinite;
+  animation: crtFlicker 43s infinite;
 }
 .crt-picture {
   position: relative;
@@ -133,16 +133,14 @@
 .crt-roll {
   z-index: 4;
   background:
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 3px, rgba(0, 0, 0, 0.25) 3px 4px, transparent 4px 7px),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 3px, rgba(0, 0, 0, 0.14) 3px 4px, transparent 4px 7px),
     linear-gradient(
       to bottom,
       transparent 0%,
-      rgba(0, 0, 0, 0.3) 22%,
-      rgba(0, 0, 0, 0.55) 40%,
-      rgba(255, 255, 255, 0.7) 47%,
-      rgba(255, 255, 255, 1) 49%,
-      rgba(0, 0, 0, 0.75) 51%,
-      rgba(0, 0, 0, 0.35) 68%,
+      rgba(0, 0, 0, 0.12) 30%,
+      rgba(255, 255, 255, 0.18) 48%,
+      rgba(0, 0, 0, 0.22) 52%,
+      rgba(0, 0, 0, 0.1) 70%,
       transparent 100%
     );
   background-size: 100% 130px, 100% 130px;
@@ -167,26 +165,48 @@
   height: 130px;
   z-index: 4;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 66%, transparent 100%);
+  animation: crtGlitchSweep 3.4s linear infinite;
+}
+/* Two block layers at different scales sliding opposite directions, each
+   reshuffling in steps, so the band reads as pixels moving rather than a
+   line drawn over the picture. */
+.crt-glitch::before,
+.crt-glitch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='16'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.55 0.9' numOctaves='1' seed='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.9  0 0 0 0 0.7  0 0 0 2.2 -0.9'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
-  background-size: 512px 128px;
   image-rendering: pixelated;
   mix-blend-mode: hard-light;
-  opacity: 0.75;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 62%, transparent 100%);
-  -webkit-backdrop-filter: contrast(1.6) saturate(0.4) blur(0.7px);
-  backdrop-filter: contrast(1.6) saturate(0.4) blur(0.7px);
-  animation: crtGlitchSweep 3.4s linear infinite, crtGlitchShuffle 0.18s steps(3) infinite;
+}
+.crt-glitch::before {
+  background-size: 768px 192px;
+  opacity: 0.8;
+  animation: crtGlitchShuffleA 0.14s steps(4) infinite;
+}
+.crt-glitch::after {
+  background-size: 384px 96px;
+  opacity: 0.55;
+  animation: crtGlitchShuffleB 0.11s steps(3) infinite reverse;
 }
 @keyframes crtGlitchSweep {
   0% { top: -160px; }
   100% { top: calc(100% + 160px); }
 }
-@keyframes crtGlitchShuffle {
+@keyframes crtGlitchShuffleA {
   0% { background-position: 0 0; }
-  33% { background-position: -96px 8px; }
-  66% { background-position: 160px -16px; }
-  100% { background-position: -240px 24px; }
+  25% { background-position: -180px 12px; }
+  50% { background-position: 240px -24px; }
+  75% { background-position: -420px 36px; }
+  100% { background-position: 600px -12px; }
+}
+@keyframes crtGlitchShuffleB {
+  0% { background-position: 40px 0; }
+  33% { background-position: 200px -12px; }
+  66% { background-position: -160px 24px; }
+  100% { background-position: 320px 12px; }
 }
 .crt-roll.b {
   background-size: 100% 46px, 100% 46px;
@@ -194,13 +214,13 @@
   animation: crtRollB 19s linear infinite;
 }
 
-/* Blackout layer on its own 47s clock, on top of the screen's 31s
+/* Blackout layer on its own 67s clock, on top of the screen's 43s
    brightness events. */
 .crt-flick {
   z-index: 5;
   background: #000;
   opacity: 0;
-  animation: crtFlickB 47s infinite;
+  animation: crtFlickB 67s infinite;
 }
 .crt-glare {
   z-index: 6;
@@ -251,19 +271,33 @@
   83% { opacity: 0.6; }
   84% { opacity: 0.22; }
 }
-/* Flicker is rare now: a 31s clock with two events (a fast triple and a
-   single deep drop), each blink about 50ms. The blackout layer below adds
-   one hit on 47s. */
+/* Flicker: rare and very fast. Each blink is about 30ms. The brightness
+   layer runs a 43s clock with a double and a rapid five-blink burst; the
+   blackout layer runs 67s with a single and a triple. The clocks never
+   line up, so the count you see keeps changing. */
 @keyframes crtFlicker {
-  0%, 27%, 27.9%, 71%, 71.35%, 100% { filter: brightness(1); }
-  27.15% { filter: brightness(0.15); }
-  27.4% { filter: brightness(0.9); }
-  27.65% { filter: brightness(0.2); }
-  71.15% { filter: brightness(0.05); }
+  0%, 22%, 22.28%, 64%, 64.7%, 100% { filter: brightness(1); }
+  22.07% { filter: brightness(0.12); }
+  22.14% { filter: brightness(0.95); }
+  22.21% { filter: brightness(0.2); }
+  64.07% { filter: brightness(0.1); }
+  64.14% { filter: brightness(0.9); }
+  64.21% { filter: brightness(0.15); }
+  64.28% { filter: brightness(0.95); }
+  64.35% { filter: brightness(0.08); }
+  64.42% { filter: brightness(0.9); }
+  64.49% { filter: brightness(0.2); }
+  64.56% { filter: brightness(0.95); }
+  64.63% { filter: brightness(0.1); }
 }
 @keyframes crtFlickB {
-  0%, 58%, 58.3%, 100% { opacity: 0; }
-  58.15% { opacity: 0.9; }
+  0%, 38%, 38.09%, 81%, 81.27%, 100% { opacity: 0; }
+  38.045% { opacity: 0.92; }
+  81.045% { opacity: 0.9; }
+  81.09% { opacity: 0.1; }
+  81.135% { opacity: 0.85; }
+  81.18% { opacity: 0.15; }
+  81.225% { opacity: 0.9; }
 }
 @keyframes crtRollA {
   0% { background-position: 0 -160px, 0 -160px; }
