@@ -76,20 +76,20 @@
   box-shadow:
     inset 0 0 0 2px #000,
     inset 0 0 50px rgba(0, 0, 0, 0.55);
-  animation: crtFlicker 4.2s infinite;
+  animation: crtFlicker 3.1s infinite;
 }
 .crt-picture {
   position: relative;
   z-index: 1;
   border-radius: 24px / 28px;
-  animation: crtJitter 9s infinite;
   filter: saturate(1.04) contrast(1.02);
 }
 
 /* --- overlays --- */
 .crt-scan,
 .crt-noise,
-.crt-band,
+.crt-roll,
+.crt-flick,
 .crt-glare,
 .crt-vignette {
   position: absolute;
@@ -103,44 +103,79 @@
     repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.16) 2px 3px),
     repeating-linear-gradient(to right, rgba(255, 60, 30, 0.035) 0 1px, rgba(60, 255, 90, 0.03) 1px 2px, rgba(40, 110, 255, 0.035) 2px 3px);
 }
+
+/* Two static generators. Different textures, different shift rates,
+   different burst schedules (7.3s and 11.7s), so their sum reads random. */
 .crt-noise {
   z-index: 3;
+  mix-blend-mode: screen;
+}
+.crt-noise.a {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.8  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   background-size: 240px 240px;
-  opacity: 0.11;
-  mix-blend-mode: screen;
-  animation: crtNoiseShift 0.5s steps(6) infinite, crtStaticBurst 9s infinite;
+  opacity: 0.15;
+  animation: crtShiftA 0.45s steps(5) infinite, crtBurstA 7.3s infinite;
 }
-.crt-band {
+.crt-noise.b {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='turbulence' baseFrequency='1.1' numOctaves='1' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+  opacity: 0.07;
+  animation: crtShiftB 0.7s steps(7) infinite reverse, crtBurstB 11.7s infinite;
+}
+
+/* Vertical-hold roll bars: a bright tear line with a dark smear under it
+   that sweeps top to bottom, then stays off-screen for a while. Two of
+   them on 13s and 19s clocks, sweeping at different speeds. */
+.crt-roll {
   z-index: 4;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(255, 255, 255, 0.06) 40%,
-    rgba(0, 0, 0, 0.14) 50%,
-    rgba(255, 255, 255, 0.05) 60%,
-    transparent 100%
-  );
-  background-size: 100% 120px;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 30%,
+      rgba(255, 255, 255, 0.55) 46%,
+      rgba(255, 255, 255, 0.9) 48%,
+      rgba(0, 0, 0, 0.5) 50%,
+      rgba(0, 0, 0, 0.22) 70%,
+      transparent 100%
+    );
+  background-size: 100% 90px;
   background-repeat: no-repeat;
-  animation: crtBand 5.5s linear infinite;
+  background-position: 0 -120px;
   mix-blend-mode: overlay;
 }
-.crt-glare {
+.crt-roll.a {
+  animation: crtRollA 13s linear infinite;
+}
+.crt-roll.b {
+  background-size: 100% 46px;
+  opacity: 0.8;
+  animation: crtRollB 19s linear infinite;
+}
+
+/* A dimming layer on its own 5.3s clock, on top of the screen's 3.1s
+   brightness cycle. Random-looking flicker without moving anything. */
+.crt-flick {
   z-index: 5;
+  background: #000;
+  opacity: 0;
+  animation: crtFlickB 5.3s infinite;
+}
+.crt-glare {
+  z-index: 6;
   background:
     radial-gradient(ellipse 55% 35% at 18% 8%, rgba(255, 255, 255, 0.22), transparent 70%),
     linear-gradient(115deg, rgba(255, 255, 255, 0.05), transparent 30%, transparent 70%, rgba(255, 255, 255, 0.03));
 }
 .crt-vignette {
-  z-index: 6;
+  z-index: 7;
   box-shadow:
     inset 0 0 70px rgba(0, 0, 0, 0.55),
     inset 0 0 14px rgba(0, 0, 0, 0.6);
 }
 
 /* --- animations --- */
-@keyframes crtNoiseShift {
+@keyframes crtShiftA {
   0% { background-position: 0 0; }
   20% { background-position: -60px 40px; }
   40% { background-position: 80px -30px; }
@@ -148,39 +183,66 @@
   80% { background-position: 50px 60px; }
   100% { background-position: -90px -70px; }
 }
-@keyframes crtStaticBurst {
-  0%, 88%, 100% { opacity: 0.11; }
-  89% { opacity: 0.55; }
-  90.5% { opacity: 0.2; }
-  92% { opacity: 0.6; }
-  93.5% { opacity: 0.14; }
-  95% { opacity: 0.35; }
-  96% { opacity: 0.11; }
+@keyframes crtShiftB {
+  0% { background-position: 30px 10px; }
+  30% { background-position: -70px 50px; }
+  50% { background-position: 40px -80px; }
+  70% { background-position: -10px 20px; }
+  100% { background-position: 90px 70px; }
 }
-@keyframes crtJitter {
-  0%, 88%, 96%, 100% { transform: translate(0, 0) skewX(0); }
-  89% { transform: translate(4px, -1px) skewX(-1.2deg); }
-  90.5% { transform: translate(-3px, 1px) skewX(0.8deg); }
-  92% { transform: translate(5px, 0) skewX(-1.6deg); }
-  93.5% { transform: translate(-2px, -1px) skewX(0.4deg); }
-  95% { transform: translate(1px, 0) skewX(0); }
+@keyframes crtBurstA {
+  0%, 26%, 30%, 61%, 66%, 100% { opacity: 0.15; }
+  27% { opacity: 0.5; }
+  28% { opacity: 0.22; }
+  29% { opacity: 0.45; }
+  62% { opacity: 0.7; }
+  63% { opacity: 0.3; }
+  64% { opacity: 0.6; }
+  65% { opacity: 0.25; }
+}
+@keyframes crtBurstB {
+  0%, 14%, 17%, 44%, 46%, 80%, 85%, 100% { opacity: 0.07; }
+  15% { opacity: 0.4; }
+  16% { opacity: 0.12; }
+  45% { opacity: 0.55; }
+  81% { opacity: 0.35; }
+  82% { opacity: 0.1; }
+  83% { opacity: 0.5; }
+  84% { opacity: 0.15; }
 }
 @keyframes crtFlicker {
   0%, 100% { filter: brightness(1); }
-  7% { filter: brightness(0.97); }
-  9% { filter: brightness(1); }
-  31% { filter: brightness(0.94); }
-  32% { filter: brightness(1.02); }
-  33% { filter: brightness(1); }
-  58% { filter: brightness(0.98); }
-  60% { filter: brightness(1); }
-  81% { filter: brightness(0.9); }
-  82% { filter: brightness(1.03); }
-  83% { filter: brightness(1); }
+  6% { filter: brightness(0.96); }
+  7% { filter: brightness(1); }
+  23% { filter: brightness(0.92); }
+  24% { filter: brightness(1.03); }
+  25% { filter: brightness(1); }
+  47% { filter: brightness(0.98); }
+  48% { filter: brightness(1); }
+  71% { filter: brightness(0.88); }
+  72% { filter: brightness(1.04); }
+  73% { filter: brightness(1); }
+  89% { filter: brightness(0.95); }
+  90% { filter: brightness(1); }
 }
-@keyframes crtBand {
-  0% { background-position: 0 -140px; }
-  100% { background-position: 0 calc(100% + 140px); }
+@keyframes crtFlickB {
+  0%, 11%, 13%, 38%, 39%, 40%, 41%, 67%, 69%, 90%, 91%, 100% { opacity: 0; }
+  12% { opacity: 0.18; }
+  38.5% { opacity: 0.3; }
+  39.5% { opacity: 0.08; }
+  40.5% { opacity: 0.25; }
+  68% { opacity: 0.12; }
+  90.5% { opacity: 0.4; }
+}
+@keyframes crtRollA {
+  0% { background-position: 0 -120px; }
+  16% { background-position: 0 calc(100% + 120px); }
+  16.01%, 100% { background-position: 0 -120px; }
+}
+@keyframes crtRollB {
+  0%, 52% { background-position: 0 -80px; }
+  58% { background-position: 0 calc(100% + 80px); }
+  58.01%, 100% { background-position: 0 -80px; }
 }
 
 /* --- side controls --- */

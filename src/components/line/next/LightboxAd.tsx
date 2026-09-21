@@ -1,10 +1,10 @@
 "use client";
 
 // An old CRT television mounted at the top of the Line, playing the ad.
-// Walnut cabinet, plastic bezel, curved glass with scanlines, animated
-// static, a rolling band, brightness flicker, and an occasional static
-// burst that jitters the picture. Knobs, grille, and a power light on the
-// side. The picture says what's next in plain words; a ticket-shaped
+// Walnut cabinet, plastic bezel, curved glass with scanlines, two layers
+// of animated static, brightness flicker, static bursts, and vertical-hold
+// roll bars that sweep down the picture now and then. The picture itself
+// never moves. Knobs, grille, and a power light on the side. The picture says what's next in plain words; a ticket-shaped
 // button copies the email, the other opens LinkedIn.
 
 import { useState } from "react";
@@ -63,11 +63,17 @@ export default function LightboxAd() {
               </div>
               <div className="lb-fine font-mono">{EMAIL}</div>
             </div>
-            {/* CRT layers, back to front: scanlines, static, rolling band,
-                glass glare, curved-edge vignette. */}
+            {/* CRT layers, back to front: scanlines, two static generators
+                on different clocks, two vertical-hold roll bars on different
+                clocks, a dimming flicker layer, glass glare, curved-edge
+                vignette. Periods are all different so the combination never
+                visibly repeats. */}
             <span className="crt-scan" aria-hidden />
-            <span className="crt-noise" aria-hidden />
-            <span className="crt-band" aria-hidden />
+            <span className="crt-noise a" aria-hidden />
+            <span className="crt-noise b" aria-hidden />
+            <span className="crt-roll a" aria-hidden />
+            <span className="crt-roll b" aria-hidden />
+            <span className="crt-flick" aria-hidden />
             <span className="crt-glare" aria-hidden />
             <span className="crt-vignette" aria-hidden />
           </div>
