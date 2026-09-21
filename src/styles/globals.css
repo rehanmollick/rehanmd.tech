@@ -794,6 +794,35 @@ button {
    Reduced motion — disable all the prototype's continuous loops
    ============================================================ */
 
+/* Where the metro line starts: a zero-size point 8px inside the ad panel's
+   bottom edge, on the same x as the station nodes below it (centre column
+   on desktop, the left rail on phones). */
+.line-ad {
+  padding-bottom: 76px;
+}
+.line-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  width: 0;
+  height: 0;
+  padding: 0;
+}
+.line-anchor .tn-icon {
+  display: block;
+  width: 0;
+  height: 0;
+}
+@media (max-width: 1024px) {
+  .line-ad {
+    padding-bottom: 52px;
+  }
+  .line-anchor {
+    left: 20px;
+    bottom: 60px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

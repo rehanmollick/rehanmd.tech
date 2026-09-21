@@ -307,16 +307,15 @@ export default function MetroTrack({ projects }: Props) {
         ))}
       </div>
 
-      {/* Top of the line: the ad panel says what's next, the terminus
-          below it is where the drawn line starts. */}
-      <div className="line-ad" style={{ position: "relative", zIndex: 3, padding: "0 0 34px" }}>
+      {/* Top of the line: the ad panel says what's next. The drawn line
+          starts from an invisible anchor tucked just inside the panel's
+          bottom edge, so the track runs straight up into the screen. */}
+      <div className="line-ad" style={{ position: "relative", zIndex: 3 }}>
         <LightboxAd />
+        <span className="terminus line-anchor" aria-hidden>
+          <span className="tn-icon" />
+        </span>
       </div>
-      <Terminus
-        variant="upcoming"
-        label="NEXT STOP: A STARTUP"
-        sub="Looking to join one. Details above ↑"
-      />
 
       {/* Stations container */}
       <div id="stations">
