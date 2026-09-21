@@ -11,6 +11,63 @@ import { useState } from "react";
 import "./next.css";
 import { copyEmail, EMAIL, HEADLINE, ITEMS, LINKEDIN, SUBHEAD } from "./copy";
 
+// The picture. Rendered twice inside the screen: the real one, and an
+// inert copy stacked directly below it, so a vertical roll can scroll the
+// real one out the bottom while the copy comes in from the top and the
+// wrap is seamless.
+function Picture({
+  copied,
+  onEmail,
+  ghost,
+}: {
+  copied: boolean;
+  onEmail: () => void;
+  ghost?: boolean;
+}) {
+  return (
+    <div
+      className={`lb-poster crt-picture${ghost ? " ghost" : ""}`}
+      aria-hidden={ghost || undefined}
+      inert={ghost || undefined}
+    >
+      <div className="lb-band font-mono">
+        <span>NOW BOARDING</span>
+        <span>CH 12</span>
+      </div>
+      <h3 className="lb-headline font-pixel">{HEADLINE}</h3>
+      <p className="lb-sub">{SUBHEAD}</p>
+      <div className="lb-grid">
+        {ITEMS.map((it) => (
+          <div key={it.title} className="lb-cell">
+            <span className={`lb-status ${it.status.replace(" ", "-").toLowerCase()} font-mono`}>
+              {it.status}
+            </span>
+            <b>{it.title}</b>
+            <p>{it.body}</p>
+          </div>
+        ))}
+      </div>
+      <div className="lb-actions">
+        <button type="button" className="ticket-btn" onClick={onEmail} tabIndex={ghost ? -1 : 0}>
+          <span className="ticket-btn-stub font-mono">ADMIT ONE</span>
+          <span className="ticket-btn-main font-pixel">{copied ? "COPIED" : "EMAIL ME"}</span>
+        </button>
+        <a
+          className="ticket-btn alt"
+          href={LINKEDIN}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={ghost ? -1 : 0}
+        >
+          <span className="ticket-btn-stub font-mono">TRANSFER</span>
+          <span className="ticket-btn-main font-pixel">LINKEDIN</span>
+        </a>
+      </div>
+      <div className="lb-fine font-mono">{EMAIL}</div>
+    </div>
+  );
+}
+
 export default function LightboxAd() {
   const [copied, setCopied] = useState(false);
 
@@ -26,52 +83,18 @@ export default function LightboxAd() {
       <div className="crt-cabinet">
         <div className="crt-bezel">
           <div className="crt-screen">
-            <div className="lb-poster crt-picture">
-              <div className="lb-band font-mono">
-                <span>NOW BOARDING</span>
-                <span>CH 12</span>
-              </div>
-              <h3 className="lb-headline font-pixel">{HEADLINE}</h3>
-              <p className="lb-sub">{SUBHEAD}</p>
-              <div className="lb-grid">
-                {ITEMS.map((it) => (
-                  <div key={it.title} className="lb-cell">
-                    <span className={`lb-status ${it.status.replace(" ", "-").toLowerCase()} font-mono`}>
-                      {it.status}
-                    </span>
-                    <b>{it.title}</b>
-                    <p>{it.body}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="lb-actions">
-                <button type="button" className="ticket-btn" onClick={onEmail}>
-                  <span className="ticket-btn-stub font-mono">ADMIT ONE</span>
-                  <span className="ticket-btn-main font-pixel">
-                    {copied ? "COPIED" : "EMAIL ME"}
-                  </span>
-                </button>
-                <a
-                  className="ticket-btn alt"
-                  href={LINKEDIN}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="ticket-btn-stub font-mono">TRANSFER</span>
-                  <span className="ticket-btn-main font-pixel">LINKEDIN</span>
-                </a>
-              </div>
-              <div className="lb-fine font-mono">{EMAIL}</div>
+            {/* The film strip is what rolls. */}
+            <div className="crt-film">
+              <Picture copied={copied} onEmail={onEmail} />
+              <Picture copied={copied} onEmail={onEmail} ghost />
+              <span className="crt-seam" aria-hidden />
             </div>
-            {/* CRT layers, back to front: scanlines, two static generators
-                on different clocks, two vertical-hold roll bars on different
-                clocks, a dimming flicker layer, glass glare, curved-edge
-                vignette. Periods are all different so the combination never
-                visibly repeats. */}
+            {/* CRT layers, back to front: scanlines, two static generators,
+                a roll bar, a blackout layer, glass glare, curved-edge
+                vignette. */}
             <span className="crt-scan" aria-hidden />
             <span className="crt-noise a" aria-hidden />
             <span className="crt-noise b" aria-hidden />
-            <span className="crt-roll a" aria-hidden />
             <span className="crt-roll b" aria-hidden />
             <span className="crt-flick" aria-hidden />
             <span className="crt-glare" aria-hidden />
