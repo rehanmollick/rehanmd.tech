@@ -18,74 +18,273 @@
 }
 
 /* ============================================================
-   Option 2: backlit station ad panel
+   The television
    ============================================================ */
-.lightbox-ad {
+.crt-tv {
   position: relative;
-  width: min(980px, 100%);
+  width: min(1040px, 100%);
   margin: 0 auto;
-  padding: 24px;
-  background:
-    linear-gradient(90deg, #3a3a3a, #6a6a6a 8%, #4a4a4a 20%, #7a7a7a 50%, #4a4a4a 80%, #6a6a6a 92%, #3a3a3a),
-    #555;
-  background-blend-mode: overlay;
-  border: 2px solid #1a1a1a;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
-.lb-screw {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #bbb, #444 70%);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
-}
-.lb-screw::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 2px;
-  bottom: 2px;
-  width: 1px;
-  background: #222;
-  transform: translateX(-50%) rotate(35deg);
-}
-.lb-screw.tl { top: 6px; left: 6px; }
-.lb-screw.tr { top: 6px; right: 6px; }
-.lb-screw.bl { bottom: 6px; left: 6px; }
-.lb-screw.br { bottom: 6px; right: 6px; }
 
-.lb-panel {
-  position: relative;
-  background: #111;
-  padding: 12px;
-  box-shadow: inset 0 0 0 2px #0a0a0a;
+/* Walnut cabinet with a grain running across it */
+.crt-cabinet {
+  display: grid;
+  grid-template-columns: 1fr 112px;
+  gap: 0;
+  padding: 26px 22px 26px 26px;
+  border-radius: 22px;
+  background-color: #3a2213;
+  background-image:
+    linear-gradient(180deg, rgba(255, 220, 170, 0.14), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(
+      93deg,
+      rgba(0, 0, 0, 0) 0 6px,
+      rgba(0, 0, 0, 0.12) 6px 7px,
+      rgba(0, 0, 0, 0) 7px 15px,
+      rgba(255, 200, 140, 0.05) 15px 17px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      rgba(0, 0, 0, 0) 0 23px,
+      rgba(0, 0, 0, 0.1) 23px 25px
+    );
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.7),
+    0 2px 0 rgba(255, 220, 170, 0.12) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.45) inset,
+    0 0 0 2px #1a0f08;
 }
-.lb-light {
+
+/* Dark plastic bezel around the tube */
+.crt-bezel {
+  padding: 18px;
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, #2a2521, #17130f 55%, #211c17);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 220, 170, 0.08);
+}
+
+/* The tube: curved corners, everything inside is clipped to the glass */
+.crt-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px / 30px;
+  background: #0b0906;
+  box-shadow:
+    inset 0 0 0 2px #000,
+    inset 0 0 50px rgba(0, 0, 0, 0.55);
+  animation: crtFlicker 4.2s infinite;
+}
+.crt-picture {
+  position: relative;
+  z-index: 1;
+  border-radius: 24px / 28px;
+  animation: crtJitter 9s infinite;
+  filter: saturate(1.04) contrast(1.02);
+}
+
+/* --- overlays --- */
+.crt-scan,
+.crt-noise,
+.crt-band,
+.crt-glare,
+.crt-vignette {
   position: absolute;
-  inset: 12px;
+  inset: 0;
   pointer-events: none;
+  border-radius: inherit;
+}
+.crt-scan {
   z-index: 2;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.18)),
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 240, 210, 0.22), transparent 70%);
-  animation: lbFlicker 6s infinite;
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.16) 2px 3px),
+    repeating-linear-gradient(to right, rgba(255, 60, 30, 0.035) 0 1px, rgba(60, 255, 90, 0.03) 1px 2px, rgba(40, 110, 255, 0.035) 2px 3px);
+}
+.crt-noise {
+  z-index: 3;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.8  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+  opacity: 0.11;
   mix-blend-mode: screen;
+  animation: crtNoiseShift 0.5s steps(6) infinite, crtStaticBurst 9s infinite;
 }
-@keyframes lbFlicker {
-  0%, 100% { opacity: 1; }
-  93% { opacity: 1; }
-  94% { opacity: 0.55; }
-  95% { opacity: 1; }
-  97% { opacity: 0.75; }
-  98% { opacity: 1; }
+.crt-band {
+  z-index: 4;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(0, 0, 0, 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent 100%
+  );
+  background-size: 100% 120px;
+  background-repeat: no-repeat;
+  animation: crtBand 5.5s linear infinite;
+  mix-blend-mode: overlay;
 }
+.crt-glare {
+  z-index: 5;
+  background:
+    radial-gradient(ellipse 55% 35% at 18% 8%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.05), transparent 30%, transparent 70%, rgba(255, 255, 255, 0.03));
+}
+.crt-vignette {
+  z-index: 6;
+  box-shadow:
+    inset 0 0 70px rgba(0, 0, 0, 0.55),
+    inset 0 0 14px rgba(0, 0, 0, 0.6);
+}
+
+/* --- animations --- */
+@keyframes crtNoiseShift {
+  0% { background-position: 0 0; }
+  20% { background-position: -60px 40px; }
+  40% { background-position: 80px -30px; }
+  60% { background-position: -20px 90px; }
+  80% { background-position: 50px 60px; }
+  100% { background-position: -90px -70px; }
+}
+@keyframes crtStaticBurst {
+  0%, 88%, 100% { opacity: 0.11; }
+  89% { opacity: 0.55; }
+  90.5% { opacity: 0.2; }
+  92% { opacity: 0.6; }
+  93.5% { opacity: 0.14; }
+  95% { opacity: 0.35; }
+  96% { opacity: 0.11; }
+}
+@keyframes crtJitter {
+  0%, 88%, 96%, 100% { transform: translate(0, 0) skewX(0); }
+  89% { transform: translate(4px, -1px) skewX(-1.2deg); }
+  90.5% { transform: translate(-3px, 1px) skewX(0.8deg); }
+  92% { transform: translate(5px, 0) skewX(-1.6deg); }
+  93.5% { transform: translate(-2px, -1px) skewX(0.4deg); }
+  95% { transform: translate(1px, 0) skewX(0); }
+}
+@keyframes crtFlicker {
+  0%, 100% { filter: brightness(1); }
+  7% { filter: brightness(0.97); }
+  9% { filter: brightness(1); }
+  31% { filter: brightness(0.94); }
+  32% { filter: brightness(1.02); }
+  33% { filter: brightness(1); }
+  58% { filter: brightness(0.98); }
+  60% { filter: brightness(1); }
+  81% { filter: brightness(0.9); }
+  82% { filter: brightness(1.03); }
+  83% { filter: brightness(1); }
+}
+@keyframes crtBand {
+  0% { background-position: 0 -140px; }
+  100% { background-position: 0 calc(100% + 140px); }
+}
+
+/* --- side controls --- */
+.crt-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 6px 18px;
+}
+.crt-grille {
+  width: 64px;
+  height: 120px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(to bottom, #120b06 0 3px, #2c1a0e 3px 6px);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 220, 170, 0.08);
+}
+.crt-knob {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #4a3a30, #1a1310 65%, #0b0806);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 0 0 3px #17110c,
+    0 0 0 4px rgba(255, 220, 170, 0.1);
+}
+.crt-knob.big {
+  width: 54px;
+  height: 54px;
+}
+.crt-knob i {
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 3px;
+  height: 38%;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #e8dcc0;
+  transform-origin: 50% 100%;
+  transform: rotate(-32deg);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+}
+.crt-knob-label {
+  font-size: 7px;
+  letter-spacing: 0.24em;
+  color: rgba(232, 220, 192, 0.55);
+  margin-top: -2px;
+  margin-bottom: 4px;
+}
+.crt-led {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.crt-led i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5a2a;
+  box-shadow: 0 0 8px #ff5a2a, 0 0 16px rgba(255, 90, 42, 0.5);
+  animation: flicker 2.2s infinite;
+}
+.crt-led b {
+  font-size: 7px;
+  letter-spacing: 0.24em;
+  color: rgba(232, 220, 192, 0.55);
+  font-weight: 400;
+}
+.crt-brand {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 7px;
+  letter-spacing: 0.26em;
+  color: rgba(232, 220, 192, 0.4);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.lb-plate {
+  position: absolute;
+  left: 40px;
+  bottom: 6px;
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  color: rgba(232, 220, 192, 0.55);
+  background: #1a0f08;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 220, 170, 0.12);
+  border-radius: 2px;
+}
+
 .lb-poster {
   position: relative;
   background: var(--paper);
   color: var(--paper-text);
   padding: 30px 36px 32px;
-  box-shadow: 0 0 40px rgba(255, 220, 160, 0.35), inset 0 0 60px rgba(255, 235, 200, 0.5);
+  box-shadow: inset 0 0 90px rgba(120, 70, 20, 0.22);
   font-family: Georgia, "Times New Roman", serif;
 }
 .lb-band {
@@ -104,6 +303,7 @@
   line-height: 1.6;
   margin: 0 0 12px;
   color: #1a0f05;
+  text-shadow: -1px 0 rgba(255, 0, 40, 0.28), 1px 0 rgba(0, 180, 255, 0.28);
 }
 .lb-sub {
   font-size: 19px;
@@ -191,28 +391,46 @@
   letter-spacing: 0.18em;
   color: var(--paper-eyebrow);
 }
-.lb-plate {
-  position: absolute;
-  right: 28px;
-  bottom: 4px;
-  font-size: 8px;
-  letter-spacing: 0.3em;
-  color: #ccc;
-  background: #2a2a2a;
-  padding: 3px 8px;
-  border: 1px solid #111;
-}
-
 /* ---------- phones ---------- */
 @media (max-width: 720px) {
-  .lightbox-ad {
-    padding: 14px;
+  .crt-cabinet {
+    grid-template-columns: 1fr;
+    padding: 16px 14px 18px;
+    border-radius: 16px;
   }
-  .lb-panel {
-    padding: 8px;
+  .crt-bezel {
+    padding: 10px;
+    border-radius: 12px;
   }
-  .lb-light {
-    inset: 8px;
+  .crt-screen,
+  .crt-picture {
+    border-radius: 16px / 18px;
+  }
+  .crt-controls {
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 0 0;
+  }
+  .crt-grille {
+    width: 90px;
+    height: 34px;
+    margin: 0;
+    background: repeating-linear-gradient(to right, #120b06 0 3px, #2c1a0e 3px 6px);
+  }
+  .crt-knob.big {
+    width: 40px;
+    height: 40px;
+  }
+  .crt-knob-label,
+  .crt-brand {
+    display: none;
+  }
+  .crt-led {
+    margin: 0;
+  }
+  .lb-plate {
+    left: 20px;
   }
   .lb-poster {
     padding: 22px 18px 24px;
