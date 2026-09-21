@@ -76,7 +76,7 @@
   box-shadow:
     inset 0 0 0 2px #000,
     inset 0 0 50px rgba(0, 0, 0, 0.55);
-  animation: crtFlicker 3.1s infinite;
+  animation: crtFlicker 7.3s infinite;
 }
 .crt-picture {
   position: relative;
@@ -126,40 +126,46 @@
 /* Vertical-hold roll bars: a bright tear line with a dark smear under it
    that sweeps top to bottom, then stays off-screen for a while. Two of
    them on 13s and 19s clocks, sweeping at different speeds. */
+/* Hum bar: a band of disrupted rows that never stops sweeping top to
+   bottom, the way an old set with a bad vertical hold looks. Bright tear
+   line, dark smear below it, fine streaks inside the band. A second,
+   thinner bar sweeps occasionally on its own 19s clock. */
 .crt-roll {
   z-index: 4;
   background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 3px, rgba(0, 0, 0, 0.25) 3px 4px, transparent 4px 7px),
     linear-gradient(
       to bottom,
       transparent 0%,
-      rgba(0, 0, 0, 0.35) 30%,
-      rgba(255, 255, 255, 0.55) 46%,
-      rgba(255, 255, 255, 0.9) 48%,
-      rgba(0, 0, 0, 0.5) 50%,
-      rgba(0, 0, 0, 0.22) 70%,
+      rgba(0, 0, 0, 0.3) 22%,
+      rgba(0, 0, 0, 0.55) 40%,
+      rgba(255, 255, 255, 0.7) 47%,
+      rgba(255, 255, 255, 1) 49%,
+      rgba(0, 0, 0, 0.75) 51%,
+      rgba(0, 0, 0, 0.35) 68%,
       transparent 100%
     );
-  background-size: 100% 90px;
-  background-repeat: no-repeat;
-  background-position: 0 -120px;
+  background-size: 100% 130px, 100% 130px;
+  background-repeat: no-repeat, no-repeat;
+  background-position: 0 -160px, 0 -160px;
   mix-blend-mode: overlay;
 }
 .crt-roll.a {
-  animation: crtRollA 13s linear infinite;
+  animation: crtRollA 3.4s linear infinite;
 }
 .crt-roll.b {
-  background-size: 100% 46px;
-  opacity: 0.8;
+  background-size: 100% 46px, 100% 46px;
+  opacity: 0.7;
   animation: crtRollB 19s linear infinite;
 }
 
-/* A dimming layer on its own 5.3s clock, on top of the screen's 3.1s
-   brightness cycle. Random-looking flicker without moving anything. */
+/* Blackout layer on its own 11.1s clock, on top of the screen's 7.3s
+   brightness clusters. */
 .crt-flick {
   z-index: 5;
   background: #000;
   opacity: 0;
-  animation: crtFlickB 5.3s infinite;
+  animation: crtFlickB 11.1s infinite;
 }
 .crt-glare {
   z-index: 6;
@@ -210,39 +216,45 @@
   83% { opacity: 0.5; }
   84% { opacity: 0.15; }
 }
+/* Flicker clusters of different sizes at uneven spacing on a 7.3s clock:
+   one blink, then a triple stutter, a double, a single deep drop, a
+   quick quadruple. The blackout layer below adds its own clusters on
+   11.1s, so the pair never lines up the same way twice for a long time. */
 @keyframes crtFlicker {
-  0%, 100% { filter: brightness(1); }
-  6% { filter: brightness(0.96); }
-  7% { filter: brightness(1); }
-  23% { filter: brightness(0.92); }
-  24% { filter: brightness(1.03); }
-  25% { filter: brightness(1); }
-  47% { filter: brightness(0.98); }
-  48% { filter: brightness(1); }
-  71% { filter: brightness(0.88); }
-  72% { filter: brightness(1.04); }
-  73% { filter: brightness(1); }
-  89% { filter: brightness(0.95); }
-  90% { filter: brightness(1); }
+  0%, 8%, 9.6%, 26%, 29.5%, 51%, 53%, 73%, 74.5%, 87%, 90.5%, 100% { filter: brightness(1); }
+  8.8% { filter: brightness(0.35); }
+  26.8% { filter: brightness(0.12); }
+  27.6% { filter: brightness(0.9); }
+  28.2% { filter: brightness(0.2); }
+  28.9% { filter: brightness(0.85); }
+  51.8% { filter: brightness(0.5); }
+  52.4% { filter: brightness(0.25); }
+  73.7% { filter: brightness(0.06); }
+  87.6% { filter: brightness(0.4); }
+  88.3% { filter: brightness(0.95); }
+  89% { filter: brightness(0.3); }
+  89.7% { filter: brightness(0.9); }
+  90.2% { filter: brightness(0.45); }
 }
 @keyframes crtFlickB {
-  0%, 11%, 13%, 38%, 39%, 40%, 41%, 67%, 69%, 90%, 91%, 100% { opacity: 0; }
-  12% { opacity: 0.18; }
-  38.5% { opacity: 0.3; }
-  39.5% { opacity: 0.08; }
-  40.5% { opacity: 0.25; }
-  68% { opacity: 0.12; }
-  90.5% { opacity: 0.4; }
+  0%, 14%, 15.4%, 33%, 34%, 34.9%, 35.8%, 58%, 59.6%, 79%, 81.4%, 100% { opacity: 0; }
+  14.7% { opacity: 0.9; }
+  33.5% { opacity: 0.4; }
+  34.4% { opacity: 0.7; }
+  35.3% { opacity: 0.3; }
+  58.8% { opacity: 0.6; }
+  79.6% { opacity: 0.85; }
+  80.2% { opacity: 0.2; }
+  80.8% { opacity: 0.95; }
 }
 @keyframes crtRollA {
-  0% { background-position: 0 -120px; }
-  16% { background-position: 0 calc(100% + 120px); }
-  16.01%, 100% { background-position: 0 -120px; }
+  0% { background-position: 0 -160px, 0 -160px; }
+  100% { background-position: 0 calc(100% + 160px), 0 calc(100% + 160px); }
 }
 @keyframes crtRollB {
-  0%, 52% { background-position: 0 -80px; }
-  58% { background-position: 0 calc(100% + 80px); }
-  58.01%, 100% { background-position: 0 -80px; }
+  0%, 52% { background-position: 0 -80px, 0 -80px; }
+  57% { background-position: 0 calc(100% + 80px), 0 calc(100% + 80px); }
+  57.01%, 100% { background-position: 0 -80px, 0 -80px; }
 }
 
 /* --- side controls --- */
