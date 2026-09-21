@@ -1,7 +1,7 @@
 // Plain-English copy for the ad panel at the top of the Line. The words
 // stay plain on purpose: the theme lives in the object, not the wording.
 
-export const HEADLINE = "Looking for a startup to join.";
+export const HEADLINE = "Looking for more opportunities.";
 
 export const SUBHEAD =
   "Early-stage, engineering or founding. I also just want to meet more people who build things.";
@@ -20,12 +20,12 @@ export const ITEMS: NextItem[] = [
   },
   {
     title: "Freelance app dev",
-    status: "IN PROGRESS",
+    status: "LOOKING",
     body: "Currently building an app for a client. Taking on the next one after this.",
   },
   {
     title: "UGC video",
-    status: "OPEN",
+    status: "LOOKING",
     body: "Made some for a friend's tutoring company. Open to doing more.",
   },
 ];

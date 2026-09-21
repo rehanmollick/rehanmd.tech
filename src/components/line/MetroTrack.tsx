@@ -17,17 +17,12 @@ import LightboxAd from "./next/LightboxAd";
 // line that passes through its node) and the variation happens BETWEEN
 // stations as the line jogs from one station's x to the next.
 //
-// Most stations sit on the baseline (shift 0). Occasional pairs jog left
-// or right by a substantial amount, then the line returns to baseline.
-// Each "section" of jogged stations is the line itself moving, with cards
-// glued to the line on alternating sides. Big jogs randomly placed.
-//   stations 0,1:    0       baseline
-//   stations 2,3:  -55       medium-big jog left
-//   station  4:      0       back to baseline (single)
-//   station  5:    +75       BIG single-station jog right
-//   stations 6,7:    0       baseline
-//   stations 8,9:  -30       smaller jog left near the bottom
-const STATION_SHIFTS = [0, 0, -55, -55, 0, 75, 0, 0, -30, -30];
+// Every station gets its own offset, so the line jogs between each pair
+// of stops instead of running straight for two at a time. Kept within
+// ±75px: any wider and the outer edge of a nudged card runs past the
+// viewport on narrower desktops. Below 1024px the shifts are disabled in
+// CSS and the line is simply vertical.
+const STATION_SHIFTS = [0, -75, 70, -60, 75, -70, 55, -75, 65, -50, 75];
 
 function layoutFor(index: number): { shift: number; side: "left" | "right" } {
   const side: "left" | "right" = index % 2 === 0 ? "right" : "left";
