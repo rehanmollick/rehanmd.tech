@@ -17,12 +17,17 @@ import LightboxAd from "./next/LightboxAd";
 // line that passes through its node) and the variation happens BETWEEN
 // stations as the line jogs from one station's x to the next.
 //
-// Every station gets its own offset, so the line jogs between each pair
-// of stops instead of running straight for two at a time. Kept within
-// ±75px: any wider and the outer edge of a nudged card runs past the
-// viewport on narrower desktops. Below 1024px the shifts are disabled in
-// CSS and the line is simply vertical.
-const STATION_SHIFTS = [0, -75, 70, -60, 75, -70, 55, -75, 65, -50, 75];
+// The offsets are a route, not a metronome. The line drifts the same way
+// for a few stops, then swings back, with uneven step sizes, the way a real
+// map's line follows streets. Kept within ±75px: any wider and the outer
+// edge of a nudged card runs past the viewport on narrower desktops. Below
+// 1024px the shifts are disabled in CSS and the line is simply vertical.
+//
+//   idx:    0    1    2    3    4    5    6    7    8    9   10
+//   shift: -30  -60  -75  -20   45   75   60  -10  -50   20   70
+//   jog:      30   15   55   65   30   15   70   40   70   50
+//   dir:      L    L    R    R    R    L    L    L    R    R
+const STATION_SHIFTS = [-30, -60, -75, -20, 45, 75, 60, -10, -50, 20, 70];
 
 function layoutFor(index: number): { shift: number; side: "left" | "right" } {
   const side: "left" | "right" = index % 2 === 0 ? "right" : "left";
@@ -58,6 +63,19 @@ export default function MetroTrack({ projects }: Props) {
           y: r.top - bodyRect.top + r.height / 2,
         });
       }
+      // Optional waypoints between the top anchor and the first station,
+      // so the line can zig-zag into the ad panel instead of taking one
+      // jog. Hidden waypoints (phones) are skipped.
+      body.querySelectorAll<HTMLElement>(".line-waypoint").forEach((w) => {
+        if (getComputedStyle(w).display === "none") return;
+        const r = w.getBoundingClientRect();
+        points.push({
+          x: r.left - bodyRect.left + r.width / 2,
+          y: r.top - bodyRect.top + r.height / 2,
+        });
+      });
+      // Number of points that come before the first station node.
+      const lead = points.length;
       body.querySelectorAll(".station-node").forEach((n) => {
         const r = n.getBoundingClientRect();
         points.push({
@@ -81,7 +99,7 @@ export default function MetroTrack({ projects }: Props) {
       // Collect each station's card vertical extent so the line's diagonal
       // can be pinned to the empty space BETWEEN cards instead of crossing
       // through them. cardYs[k] corresponds to the kth station node, which
-      // is points[k+1] (since points[0] is the upcoming terminus icon).
+      // is points[k + lead] (the anchor and any waypoints come first).
       const cardYs: { top: number; bottom: number }[] = [];
       body.querySelectorAll(".station").forEach((s) => {
         const card = s.querySelector(".plaque");
@@ -111,10 +129,11 @@ export default function MetroTrack({ projects }: Props) {
         const jogLen = Math.abs(dx);
 
         // Look up the cards anchoring this segment. Segment from points[i-1]
-        // (station index i-2) to points[i] (station index i-1) — only valid
-        // when both endpoints are stations (not terminus boundaries).
-        const aIdx = i - 2;
-        const bIdx = i - 1;
+        // (station index i-1-lead) to points[i] (station index i-lead). Only
+        // valid when both endpoints are stations (not anchor, waypoint, or
+        // terminus boundaries).
+        const aIdx = i - 1 - lead;
+        const bIdx = i - lead;
         const aCard = aIdx >= 0 && aIdx < cardYs.length ? cardYs[aIdx] : null;
         const bCard = bIdx >= 0 && bIdx < cardYs.length ? cardYs[bIdx] : null;
 
@@ -310,6 +329,10 @@ export default function MetroTrack({ projects }: Props) {
         <span className="terminus line-anchor" aria-hidden>
           <span className="tn-icon" />
         </span>
+        {/* One waypoint under the panel: with the anchor offset the other
+            way, the track leaves the first station, swings past it, and
+            doubles back up into the screen. */}
+        <span className="line-waypoint" aria-hidden />
       </div>
 
       {/* Stations container */}
