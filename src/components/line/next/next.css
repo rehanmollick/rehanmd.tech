@@ -85,51 +85,32 @@
   filter: saturate(1.04) contrast(1.02);
 }
 
-/* Tear band. Each .crt-tear is an exact copy of the picture laid over the
-   real one, clipped to a 48px band that sweeps top to bottom, and masked
-   into thin rows. The left copy shows rows 0-3 of every 7 shifted left,
-   the right copy shows rows 3-6 shifted right, so inside the band every
-   row of pixels is displaced one way or the other. The shift amount
-   jumps around in steps so it doesn't read as a smooth slide. */
+/* Tear band. One exact copy of the picture laid over the real one,
+   clipped to a 34px slab that sweeps top to bottom. The slab is shoved
+   sideways as a single chunk, and the shove jumps left, then right, then
+   left again in steps, so the band reads as one fat block of pixels
+   knocked out of place and snapping back once the band moves on. */
 .crt-tear {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  clip-path: inset(-48px 0 100% 0);
+  clip-path: inset(-34px 0 100% 0);
   animation: crtTearSweep 3.6s linear infinite;
 }
 .crt-tear .crt-picture {
   z-index: auto;
-}
-.crt-tear.left {
-  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 7px);
-  mask-image: repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 7px);
-}
-.crt-tear.left .crt-picture {
-  animation: crtTearLeft 0.22s steps(1) infinite;
-}
-.crt-tear.right {
-  -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0 3px, #000 3px 7px);
-  mask-image: repeating-linear-gradient(to bottom, transparent 0 3px, #000 3px 7px);
-}
-.crt-tear.right .crt-picture {
-  animation: crtTearRight 0.19s steps(1) infinite;
+  animation: crtTearShove 0.36s steps(1) infinite;
 }
 @keyframes crtTearSweep {
-  0% { clip-path: inset(-48px 0 100% 0); }
-  100% { clip-path: inset(100% 0 -48px 0); }
+  0% { clip-path: inset(-34px 0 100% 0); }
+  100% { clip-path: inset(100% 0 -34px 0); }
 }
-@keyframes crtTearLeft {
-  0% { transform: translateX(-6px); }
-  25% { transform: translateX(-11px); }
-  50% { transform: translateX(-4px); }
-  75% { transform: translateX(-14px); }
-}
-@keyframes crtTearRight {
-  0% { transform: translateX(7px); }
-  33% { transform: translateX(12px); }
-  66% { transform: translateX(5px); }
+@keyframes crtTearShove {
+  0% { transform: translateX(-16px); }
+  30% { transform: translateX(11px); }
+  55% { transform: translateX(-22px); }
+  80% { transform: translateX(7px); }
 }
 
 /* --- overlays --- */

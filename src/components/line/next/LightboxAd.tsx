@@ -11,10 +11,10 @@ import { useState } from "react";
 import "./next.css";
 import { copyEmail, EMAIL, HEADLINE, ITEMS, LINKEDIN, SUBHEAD } from "./copy";
 
-// The picture. Rendered once for real and twice more as inert copies that
-// the tear band clips into: each copy is sliced into thin rows and nudged
-// sideways, one left and one right, so the rows inside the band look
-// displaced while everything outside it is untouched.
+// The picture. Rendered once for real and once more as an inert copy that
+// the tear band clips into: a single fat slab of the picture shoved
+// sideways, so the rows inside the band look displaced while everything
+// outside it is untouched.
 function Picture({
   copied,
   onEmail,
@@ -84,11 +84,8 @@ export default function LightboxAd() {
         <div className="crt-bezel">
           <div className="crt-screen">
             <Picture copied={copied} onEmail={onEmail} />
-            {/* Tear band: two clipped copies, rows shifted left / right */}
-            <div className="crt-tear left" aria-hidden>
-              <Picture copied={copied} onEmail={onEmail} ghost />
-            </div>
-            <div className="crt-tear right" aria-hidden>
+            {/* Tear band: one clipped copy of the picture, shoved sideways */}
+            <div className="crt-tear" aria-hidden>
               <Picture copied={copied} onEmail={onEmail} ghost />
             </div>
             {/* CRT layers, back to front: scanlines, two static generators,
