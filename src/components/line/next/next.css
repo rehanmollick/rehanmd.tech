@@ -85,10 +85,56 @@
   filter: saturate(1.04) contrast(1.02);
 }
 
+/* Tear band. Each .crt-tear is an exact copy of the picture laid over the
+   real one, clipped to a 48px band that sweeps top to bottom, and masked
+   into thin rows. The left copy shows rows 0-3 of every 7 shifted left,
+   the right copy shows rows 3-6 shifted right, so inside the band every
+   row of pixels is displaced one way or the other. The shift amount
+   jumps around in steps so it doesn't read as a smooth slide. */
+.crt-tear {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: inset(-48px 0 100% 0);
+  animation: crtTearSweep 3.6s linear infinite;
+}
+.crt-tear .crt-picture {
+  z-index: auto;
+}
+.crt-tear.left {
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 7px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 7px);
+}
+.crt-tear.left .crt-picture {
+  animation: crtTearLeft 0.22s steps(1) infinite;
+}
+.crt-tear.right {
+  -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0 3px, #000 3px 7px);
+  mask-image: repeating-linear-gradient(to bottom, transparent 0 3px, #000 3px 7px);
+}
+.crt-tear.right .crt-picture {
+  animation: crtTearRight 0.19s steps(1) infinite;
+}
+@keyframes crtTearSweep {
+  0% { clip-path: inset(-48px 0 100% 0); }
+  100% { clip-path: inset(100% 0 -48px 0); }
+}
+@keyframes crtTearLeft {
+  0% { transform: translateX(-6px); }
+  25% { transform: translateX(-11px); }
+  50% { transform: translateX(-4px); }
+  75% { transform: translateX(-14px); }
+}
+@keyframes crtTearRight {
+  0% { transform: translateX(7px); }
+  33% { transform: translateX(12px); }
+  66% { transform: translateX(5px); }
+}
+
 /* --- overlays --- */
 .crt-scan,
 .crt-noise,
-.crt-roll,
 .crt-flick,
 .crt-glare,
 .crt-vignette {
@@ -126,94 +172,6 @@
 /* Vertical-hold roll bars: a bright tear line with a dark smear under it
    that sweeps top to bottom, then stays off-screen for a while. Two of
    them on 13s and 19s clocks, sweeping at different speeds. */
-/* Hum bar: a band of disrupted rows that never stops sweeping top to
-   bottom, the way an old set with a bad vertical hold looks. Bright tear
-   line, dark smear below it, fine streaks inside the band. A second,
-   thinner bar sweeps occasionally on its own 19s clock. */
-.crt-roll {
-  z-index: 4;
-  background:
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 3px, rgba(0, 0, 0, 0.14) 3px 4px, transparent 4px 7px),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.12) 30%,
-      rgba(255, 255, 255, 0.18) 48%,
-      rgba(0, 0, 0, 0.22) 52%,
-      rgba(0, 0, 0, 0.1) 70%,
-      transparent 100%
-    );
-  background-size: 100% 130px, 100% 130px;
-  background-repeat: no-repeat, no-repeat;
-  background-position: 0 -160px, 0 -160px;
-  mix-blend-mode: overlay;
-}
-.crt-roll.a {
-  animation: crtRollA 3.4s linear infinite;
-}
-
-/* Pixelated glitch strip riding the same sweep as the hum bar. Coarse
-   turbulence rendered tiny and scaled up with image-rendering: pixelated
-   gives 8px blocks; the blocks reshuffle in steps, and a backdrop filter
-   crushes and blurs the rows underneath so the picture itself breaks up
-   as the band passes. */
-.crt-glitch {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -160px;
-  height: 130px;
-  z-index: 4;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 66%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 66%, transparent 100%);
-  animation: crtGlitchSweep 3.4s linear infinite;
-}
-/* Two block layers at different scales sliding opposite directions, each
-   reshuffling in steps, so the band reads as pixels moving rather than a
-   line drawn over the picture. */
-.crt-glitch::before,
-.crt-glitch::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='16'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.55 0.9' numOctaves='1' seed='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.9  0 0 0 0 0.7  0 0 0 2.2 -0.9'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
-  image-rendering: pixelated;
-  mix-blend-mode: hard-light;
-}
-.crt-glitch::before {
-  background-size: 768px 192px;
-  opacity: 0.8;
-  animation: crtGlitchShuffleA 0.14s steps(4) infinite;
-}
-.crt-glitch::after {
-  background-size: 384px 96px;
-  opacity: 0.55;
-  animation: crtGlitchShuffleB 0.11s steps(3) infinite reverse;
-}
-@keyframes crtGlitchSweep {
-  0% { top: -160px; }
-  100% { top: calc(100% + 160px); }
-}
-@keyframes crtGlitchShuffleA {
-  0% { background-position: 0 0; }
-  25% { background-position: -180px 12px; }
-  50% { background-position: 240px -24px; }
-  75% { background-position: -420px 36px; }
-  100% { background-position: 600px -12px; }
-}
-@keyframes crtGlitchShuffleB {
-  0% { background-position: 40px 0; }
-  33% { background-position: 200px -12px; }
-  66% { background-position: -160px 24px; }
-  100% { background-position: 320px 12px; }
-}
-.crt-roll.b {
-  background-size: 100% 46px, 100% 46px;
-  opacity: 0.7;
-  animation: crtRollB 19s linear infinite;
-}
-
 /* Blackout layer on its own 67s clock, on top of the screen's 43s
    brightness events. */
 .crt-flick {
@@ -299,16 +257,6 @@
   81.18% { opacity: 0.15; }
   81.225% { opacity: 0.9; }
 }
-@keyframes crtRollA {
-  0% { background-position: 0 -160px, 0 -160px; }
-  100% { background-position: 0 calc(100% + 160px), 0 calc(100% + 160px); }
-}
-@keyframes crtRollB {
-  0%, 52% { background-position: 0 -80px, 0 -80px; }
-  57% { background-position: 0 calc(100% + 80px), 0 calc(100% + 80px); }
-  57.01%, 100% { background-position: 0 -80px, 0 -80px; }
-}
-
 /* --- side controls --- */
 .crt-controls {
   display: flex;

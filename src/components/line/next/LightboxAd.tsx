@@ -11,6 +11,63 @@ import { useState } from "react";
 import "./next.css";
 import { copyEmail, EMAIL, HEADLINE, ITEMS, LINKEDIN, SUBHEAD } from "./copy";
 
+// The picture. Rendered once for real and twice more as inert copies that
+// the tear band clips into: each copy is sliced into thin rows and nudged
+// sideways, one left and one right, so the rows inside the band look
+// displaced while everything outside it is untouched.
+function Picture({
+  copied,
+  onEmail,
+  ghost,
+}: {
+  copied: boolean;
+  onEmail: () => void;
+  ghost?: boolean;
+}) {
+  return (
+    <div
+      className={`lb-poster crt-picture${ghost ? " ghost" : ""}`}
+      aria-hidden={ghost || undefined}
+      inert={ghost || undefined}
+    >
+      <div className="lb-band font-mono">
+        <span>NOW BOARDING</span>
+        <span>CH 12</span>
+      </div>
+      <h3 className="lb-headline font-pixel">{HEADLINE}</h3>
+      <p className="lb-sub">{SUBHEAD}</p>
+      <div className="lb-grid">
+        {ITEMS.map((it) => (
+          <div key={it.title} className="lb-cell">
+            <span className={`lb-status ${it.status.replace(" ", "-").toLowerCase()} font-mono`}>
+              {it.status}
+            </span>
+            <b>{it.title}</b>
+            <p>{it.body}</p>
+          </div>
+        ))}
+      </div>
+      <div className="lb-actions">
+        <button type="button" className="ticket-btn" onClick={onEmail} tabIndex={ghost ? -1 : 0}>
+          <span className="ticket-btn-stub font-mono">ADMIT ONE</span>
+          <span className="ticket-btn-main font-pixel">{copied ? "COPIED" : "EMAIL ME"}</span>
+        </button>
+        <a
+          className="ticket-btn alt"
+          href={LINKEDIN}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={ghost ? -1 : 0}
+        >
+          <span className="ticket-btn-stub font-mono">TRANSFER</span>
+          <span className="ticket-btn-main font-pixel">LINKEDIN</span>
+        </a>
+      </div>
+      <div className="lb-fine font-mono">{EMAIL}</div>
+    </div>
+  );
+}
+
 export default function LightboxAd() {
   const [copied, setCopied] = useState(false);
 
@@ -26,54 +83,19 @@ export default function LightboxAd() {
       <div className="crt-cabinet">
         <div className="crt-bezel">
           <div className="crt-screen">
-            <div className="lb-poster crt-picture">
-              <div className="lb-band font-mono">
-                <span>NOW BOARDING</span>
-                <span>CH 12</span>
-              </div>
-              <h3 className="lb-headline font-pixel">{HEADLINE}</h3>
-              <p className="lb-sub">{SUBHEAD}</p>
-              <div className="lb-grid">
-                {ITEMS.map((it) => (
-                  <div key={it.title} className="lb-cell">
-                    <span className={`lb-status ${it.status.replace(" ", "-").toLowerCase()} font-mono`}>
-                      {it.status}
-                    </span>
-                    <b>{it.title}</b>
-                    <p>{it.body}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="lb-actions">
-                <button type="button" className="ticket-btn" onClick={onEmail}>
-                  <span className="ticket-btn-stub font-mono">ADMIT ONE</span>
-                  <span className="ticket-btn-main font-pixel">
-                    {copied ? "COPIED" : "EMAIL ME"}
-                  </span>
-                </button>
-                <a
-                  className="ticket-btn alt"
-                  href={LINKEDIN}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="ticket-btn-stub font-mono">TRANSFER</span>
-                  <span className="ticket-btn-main font-pixel">LINKEDIN</span>
-                </a>
-              </div>
-              <div className="lb-fine font-mono">{EMAIL}</div>
+            <Picture copied={copied} onEmail={onEmail} />
+            {/* Tear band: two clipped copies, rows shifted left / right */}
+            <div className="crt-tear left" aria-hidden>
+              <Picture copied={copied} onEmail={onEmail} ghost />
             </div>
-            {/* CRT layers, back to front: scanlines, two static generators
-                on different clocks, two vertical-hold roll bars on different
-                clocks, a dimming flicker layer, glass glare, curved-edge
-                vignette. Periods are all different so the combination never
-                visibly repeats. */}
+            <div className="crt-tear right" aria-hidden>
+              <Picture copied={copied} onEmail={onEmail} ghost />
+            </div>
+            {/* CRT layers, back to front: scanlines, two static generators,
+                blackout layer, glass glare, curved-edge vignette. */}
             <span className="crt-scan" aria-hidden />
             <span className="crt-noise a" aria-hidden />
             <span className="crt-noise b" aria-hidden />
-            <span className="crt-roll a" aria-hidden />
-            <span className="crt-glitch" aria-hidden />
-            <span className="crt-roll b" aria-hidden />
             <span className="crt-flick" aria-hidden />
             <span className="crt-glare" aria-hidden />
             <span className="crt-vignette" aria-hidden />
