@@ -326,13 +326,11 @@ export default function MetroTrack({ projects }: Props) {
           bottom edge, so the track runs straight up into the screen. */}
       <div className="line-ad" style={{ position: "relative", zIndex: 3 }}>
         <LightboxAd />
+        {/* The anchor sits right of centre and the first station left of
+            it, so the track takes one diagonal up into the screen. */}
         <span className="terminus line-anchor" aria-hidden>
           <span className="tn-icon" />
         </span>
-        {/* One waypoint under the panel: with the anchor offset the other
-            way, the track leaves the first station, swings past it, and
-            doubles back up into the screen. */}
-        <span className="line-waypoint" aria-hidden />
       </div>
 
       {/* Stations container */}

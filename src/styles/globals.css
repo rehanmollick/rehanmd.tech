@@ -767,25 +767,18 @@ button {
    bottom edge, on the same x as the station nodes below it (centre column
    on desktop, the left rail on phones). */
 .line-ad {
-  padding-bottom: 290px;
+  padding-bottom: 130px;
 }
 .line-anchor {
   position: absolute;
-  left: calc(50% - 55px);
-  bottom: 298px;
+  left: calc(50% + 60px);
+  bottom: 138px;
   width: 0;
   height: 0;
   padding: 0;
 }
 .line-anchor .tn-icon {
   display: block;
-  width: 0;
-  height: 0;
-}
-.line-waypoint {
-  position: absolute;
-  left: calc(50% + 70px);
-  bottom: 95px;
   width: 0;
   height: 0;
 }
@@ -796,9 +789,6 @@ button {
   .line-anchor {
     left: 20px;
     bottom: 60px;
-  }
-  .line-waypoint {
-    display: none;
   }
 }
 
