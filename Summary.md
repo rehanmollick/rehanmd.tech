@@ -25,7 +25,7 @@ Contact: `rehanmollick07@gmail.com` (main), `rehanmollick07@utexas.edu` (school)
 
 A personal portfolio targeting recruiters, hackathon judges, indie founders, and the broader CS community. It's a 3D-heavy, immersive, hand-crafted site that reads like a vintage atlas crossed with a metro transit map. The bet is that a memorable, opinionated portfolio differentiates more than a generic Next.js template would.
 
-**Deployment status:** linked to a Vercel project (IDs live in the gitignored `.vercel/project.json`) but the latest code on `main` may not be live yet, and the **`rehanmd.tech` domain is not yet pointed at the project**. See section 9 below.
+**Deployment status:** live at https://rehanmd.tech. The GitHub repo is connected to the Vercel project `rehanmd-tech`, so every push to `main` builds and deploys production automatically. The folder is linked locally too (gitignored `.vercel/project.json`), so `vercel ls rehanmd-tech` shows deploy status. See section 12.
 
 ## 3. The aesthetic
 
@@ -183,9 +183,7 @@ This is the most-iterated section. Final shape:
 
 3. **Verify the one dispatch.** `public/dispatches/building-rehanmd-tech/dispatch.mdx` is the only published dispatch. Read it end-to-end and confirm the date, sections list, and links are all current.
 
-4. **Deploy the latest build to Vercel.** The project is already linked (see `.vercel/project.json`) but the most recent commits may not be deployed. The next chat session will have a Vercel MCP server attached — use that to deploy. Alternatively `vercel --prod` from the CLI works.
-
-5. **Hook up the `rehanmd.tech` domain.** Add the domain to the Vercel project, then point the DNS at Vercel (A record `76.76.21.21` for the apex, or CNAME `cname.vercel-dns.com` for `www`). Vercel will issue the TLS cert automatically. Verify by hitting `https://rehanmd.tech` and confirming the latest build serves.
+4. ~~Deploy to Vercel~~ and ~~hook up the domain~~: done. Pushing `main` deploys; https://rehanmd.tech serves it.
 
 **Nice-to-haves (post-launch):**
 - Atlas pin labels were hand-tuned in the design handoff. If you add a 9th stop, you'll need to add a pin in `BulletinAtlas.tsx` + Q-Bezier control points + a label `left/top%` (hand-eye, not algorithmic).
@@ -229,15 +227,13 @@ These are codified preferences. Treat them as non-negotiable.
 
 ## 12. Deploy
 
-**Hosting:** Vercel. The project is already linked (`.vercel/project.json` holds the IDs). Once the GitHub repo is hooked up via the Vercel dashboard, pushes to `main` will auto-deploy. Right now you may need to do a one-time `vercel link` confirmation + a manual `vercel --prod` to push the first build, OR use the Vercel MCP server available in the next chat session.
+**Hosting:** Vercel, project `rehanmd-tech` under `rehanmollicks-projects`. The GitHub repo is connected, so **pushing to `main` deploys production**. No manual step. `vercel ls rehanmd-tech` shows the build queue; `vercel --prod` from this folder works as a manual fallback (builds remotely, so it's safe with the dev server up).
 
-**Domain:** `rehanmd.tech` is not yet pointed at the Vercel project. To finish:
-1. In the Vercel dashboard for `rehanmd-tech`, add the domain `rehanmd.tech` (and optionally `www.rehanmd.tech`).
-2. Update DNS at the registrar: A record `@` → `76.76.21.21` (Vercel's IP), CNAME `www` → `cname.vercel-dns.com`.
-3. Wait for the cert to issue (usually under a minute). Confirm at https://rehanmd.tech.
+**Domain:** `rehanmd.tech` is on the project and serving. DNS is at the registrar's nameservers (`*.orderbox-dns.com`) with `A @ -> 76.76.21.21` and `CNAME www -> cname.vercel-dns.com`. Vercel would rather host the zone itself (`ns1/ns2.vercel-dns.com`); switching nameservers at the registrar is the fix if the domain ever shows intermittent NXDOMAIN.
 
-**Local dev:** `npm install && npm run dev` → http://localhost:3000.
-**Type-check:** `npx tsc --noEmit` (never `npm run build` while dev is up — they share `.next/`).
+**Local dev:** `npm install && npm run dev` -> http://localhost:3000.
+**Type-check:** `npx tsc --noEmit` (never `npm run build` while dev is up: they share `.next/`).
+**Gotcha:** the dev server does not pick up edits to `.css` files reliably. Restart it after stylesheet changes.
 
 ## 13. Recently completed cleanup pass
 
