@@ -1,12 +1,11 @@
 "use client";
 
 // The Line — outer section frame with steam-vent atmosphere + tunnel washes.
-// Composes heading, arrivals board, legend, and metro track.
+// Composes heading and metro track.
 // Layout extracted from the original prototype.
 
 import type { Project } from "@/lib/projects";
 import LineHeading from "./LineHeading";
-import ArrivalsBoard from "./ArrivalsBoard";
 import MetroTrack from "./MetroTrack";
 
 export default function LineSection({ projects }: { projects: Project[] }) {
@@ -37,7 +36,6 @@ export default function LineSection({ projects }: { projects: Project[] }) {
       <Steam top="40%" left="45%" delay="5s" />
 
       <LineHeading stationCount={projects.length} />
-      <ArrivalsBoard projects={projects} />
       <MetroTrack projects={projects} />
     </section>
   );

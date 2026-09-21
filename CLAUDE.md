@@ -46,9 +46,9 @@ those elements fall back to JetBrains Mono. Press Start 2P only lands where a
 component sets `fontFamily` inline (nav, footer, about poster). The site's
 current mixed look depends on that, and it is intentional.
 
-Making the class resolve breaks layout: Press Start 2P is much wider, and
-ArrivalsBoard's fixed `90px 1fr 116px 108px` grid collides on the platform and
-status columns. Re-tune those layouts first if you ever want it.
+Making the class resolve breaks layout: Press Start 2P is much wider, and the
+terminus label, station signs, and tech chips were tuned against mono metrics.
+Re-tune those layouts first if you ever want it.
 
 ## Notes for this project
 

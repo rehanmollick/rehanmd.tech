@@ -82,7 +82,6 @@ src/
     line/                            "The Line" — projects as a metro line
       LineSection.tsx                Outer section
       LineHeading.tsx                Title + chip
-      ArrivalsBoard.tsx              Live-time arrivals board
       MetroTrack.tsx                 The vertical line itself
       StationPlaque.tsx              Project card (station)
       StationMarker.tsx              Node + sign on the line

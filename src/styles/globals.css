@@ -63,10 +63,8 @@
 
      Do not "fix" this by adding a @theme entry. Press Start 2P is far wider
      than JetBrains Mono, and the layouts underneath were tuned against the
-     mono metrics: ArrivalsBoard's `90px 1fr 116px 108px` grid collides
-     (platform runs into status), and the terminus label overruns its icon.
-     Wiring it up means re-tuning the arrivals board, terminus, station
-     signs, and tech chips first. */
+     mono metrics: the terminus label overruns its icon and the station
+     signs and tech chips wrap. Wiring it up means re-tuning those first. */
   --serif: var(--font-serif), "Playfair Display", Georgia, serif;
   --display: var(--font-serif), "Playfair Display", Georgia, serif;
   --body-serif: var(--font-body-serif), "Source Serif 4", Georgia, serif;
@@ -439,35 +437,6 @@ button {
     font-size: 11px !important;
     padding: 7px 12px !important;
     letter-spacing: 0.14em !important;
-  }
-
-  .arrivals-board {
-    margin: 0 12px 34px !important;
-  }
-  .arrivals-inner {
-    padding: 10px 12px !important;
-  }
-  .arrivals-top {
-    font-size: 11px !important;
-    letter-spacing: 0.14em !important;
-  }
-  .arrivals-row {
-    grid-template-columns: 38px minmax(0, 1fr) 56px 60px !important;
-    gap: 6px !important;
-    font-size: 10px !important;
-    letter-spacing: 0.04em !important;
-    padding: 5px 0 !important;
-  }
-  .arrivals-row .platform {
-    padding: 2px 3px !important;
-  }
-  .arrivals-row .status {
-    font-size: 8px !important;
-    letter-spacing: 0.06em !important;
-  }
-  .arrivals-headline {
-    font-size: 8px !important;
-    letter-spacing: 0.12em !important;
   }
 
   .line-body {
