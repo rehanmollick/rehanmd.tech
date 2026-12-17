@@ -1,32 +1,57 @@
-// Plain-English copy for the ad panel at the top of the Line. The words
-// stay plain on purpose: the theme lives in the object, not the wording.
+// Plain-English copy for the TV at the top of the Line: where I work right
+// now. The words stay plain on purpose: the theme lives in the object, not
+// the wording.
 
-export const HEADLINE = "Looking for more opportunities.";
+export const BAND_LEFT = "NOW SHOWING";
+export const BAND_RIGHT = "CH 12";
 
-export const SUBHEAD =
-  "Early-stage, engineering or founding. I also just want to meet more people who build things.";
+export const HEADLINE = "Where I work right now.";
 
-export interface NextItem {
+export const SUBHEAD = "Software engineer, CS at UT Austin. Four things on the air.";
+
+export interface WorkItem {
   title: string;
-  status: "LOOKING" | "IN PROGRESS" | "OPEN";
+  role: string;
+  // `lead` gets the filled chip; the rest are outlined.
+  tone: "lead" | "line";
   body: string;
+  // Shown as the small mono line under the body. Omit for no link.
+  href?: string;
+  hrefLabel?: string;
+  since?: string;
 }
 
-export const ITEMS: NextItem[] = [
+export const ITEMS: WorkItem[] = [
   {
-    title: "Startup roles",
-    status: "LOOKING",
-    body: "Early-stage team, engineering or founding. Happy to talk even if there's no role yet.",
+    title: "BetterCampus",
+    role: "SOFTWARE ENGINEER",
+    tone: "lead",
+    body: "Chrome extension used by 2M+ students. 60 PRs merged so far, across the whole product.",
+    href: "https://bettercampus.com",
+    hrefLabel: "bettercampus.com",
+    since: "SINCE OCT 2026",
   },
   {
-    title: "Freelance app dev",
-    status: "LOOKING",
-    body: "Currently building an app for a client. Taking on the next one after this.",
+    title: "IEX Devs",
+    role: "SOFTWARE ENGINEER",
+    tone: "line",
+    body: "UT Austin's student-run dev agency. Building a HIPAA-compliant mobile app for a health client.",
+    href: "https://iexdevs.com",
+    hrefLabel: "iexdevs.com",
   },
   {
-    title: "UGC video",
-    status: "LOOKING",
-    body: "Made some for a friend's tutoring company. Open to doing more.",
+    title: "Trevlyn",
+    role: "CO-FOUNDER · CTO",
+    tone: "line",
+    body: "Flood-risk score for any U.S. address from 6 federal datasets. I'm the only engineer.",
+    href: "https://trevlyn.ai",
+    hrefLabel: "trevlyn.ai",
+  },
+  {
+    title: "Freelance",
+    role: "CLIENT WORK",
+    tone: "line",
+    body: "Real-time Twitch chat-to-highlights tool. 1.5 s median latency, 1,000+ tests, and an eval set that took its LLM scorer's recall from 17% to 30%.",
   },
 ];
 

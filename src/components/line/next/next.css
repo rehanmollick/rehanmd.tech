@@ -1,18 +1,14 @@
 /* ============================================================
-   Backlit station ad panel at the top of the Line: what's next, in
-   plain words. The theme lives in the object, not the wording.
+   CRT at the top of the Line: where I work right now, in plain
+   words. The theme lives in the object, not the wording.
    ============================================================ */
 
-.lb-status.looking {
+.lb-status.lead {
   color: #fff;
   background: var(--accent);
   border-color: var(--accent);
 }
-.lb-status.in-progress {
-  color: var(--paper-eyebrow);
-  border-color: var(--paper-eyebrow);
-}
-.lb-status.open {
+.lb-status.line {
   color: #2a1a08;
   border-color: rgba(42, 26, 8, 0.55);
 }
@@ -370,9 +366,11 @@
 }
 .lb-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 28px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 32px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
 }
 .lb-cell {
   border-top: 4px solid var(--accent);
@@ -397,6 +395,23 @@
   font-size: 16px;
   line-height: 1.45;
   color: #4a3518;
+}
+.lb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--paper-eyebrow);
+}
+.lb-meta a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+.lb-meta a:hover {
+  color: #1a0f05;
 }
 .lb-actions {
   display: flex;

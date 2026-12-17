@@ -1,15 +1,26 @@
 "use client";
 
-// An old CRT television mounted at the top of the Line, playing the ad.
+// An old CRT television mounted at the top of the Line, showing where I work
+// right now.
 // Walnut cabinet, plastic bezel, curved glass with scanlines, two layers
 // of animated static, brightness flicker, static bursts, and vertical-hold
 // roll bars that sweep down the picture now and then. The picture itself
-// never moves. Knobs, grille, and a power light on the side. The picture says what's next in plain words; a ticket-shaped
-// button copies the email, the other opens LinkedIn.
+// never moves. Knobs, grille, and a power light on the side. The picture lists
+// current work in plain words; a ticket-shaped button copies the email, the
+// other opens LinkedIn.
 
 import { useState } from "react";
 import "./next.css";
-import { copyEmail, EMAIL, HEADLINE, ITEMS, LINKEDIN, SUBHEAD } from "./copy";
+import {
+  BAND_LEFT,
+  BAND_RIGHT,
+  copyEmail,
+  EMAIL,
+  HEADLINE,
+  ITEMS,
+  LINKEDIN,
+  SUBHEAD,
+} from "./copy";
 
 // The picture. Rendered once for real and once more as an inert copy that
 // the tear band clips into: a single fat slab of the picture shoved
@@ -31,22 +42,35 @@ function Picture({
       inert={ghost || undefined}
     >
       <div className="lb-band font-mono">
-        <span>NOW BOARDING</span>
-        <span>CH 12</span>
+        <span>{BAND_LEFT}</span>
+        <span>{BAND_RIGHT}</span>
       </div>
       <h3 className="lb-headline font-pixel">{HEADLINE}</h3>
       <p className="lb-sub">{SUBHEAD}</p>
-      <div className="lb-grid">
+      <ul className="lb-grid">
         {ITEMS.map((it) => (
-          <div key={it.title} className="lb-cell">
-            <span className={`lb-status ${it.status.replace(" ", "-").toLowerCase()} font-mono`}>
-              {it.status}
-            </span>
+          <li key={it.title} className="lb-cell">
+            <span className={`lb-status ${it.tone} font-mono`}>{it.role}</span>
             <b>{it.title}</b>
             <p>{it.body}</p>
-          </div>
+            {(it.href || it.since) && (
+              <span className="lb-meta font-mono">
+                {it.href && (
+                  <a
+                    href={it.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={ghost ? -1 : 0}
+                  >
+                    {it.hrefLabel} ↗
+                  </a>
+                )}
+                {it.since && <span>{it.since}</span>}
+              </span>
+            )}
+          </li>
         ))}
-      </div>
+      </ul>
       <div className="lb-actions">
         <button type="button" className="ticket-btn" onClick={onEmail} tabIndex={ghost ? -1 : 0}>
           <span className="ticket-btn-stub font-mono">ADMIT ONE</span>
@@ -79,7 +103,7 @@ export default function LightboxAd() {
   };
 
   return (
-    <div className="crt-tv">
+    <div className="crt-tv" id="work">
       <div className="crt-cabinet">
         <div className="crt-bezel">
           <div className="crt-screen">
@@ -116,7 +140,7 @@ export default function LightboxAd() {
         </div>
       </div>
       <span className="lb-plate font-mono" aria-hidden>
-        ADVERTISEMENT
+        NOW SHOWING
       </span>
     </div>
   );
