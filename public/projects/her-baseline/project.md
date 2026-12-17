@@ -3,7 +3,7 @@ title: Her Baseline
 date: 2026-12-06
 dateDisplay: December 2026
 stationName: Baseline Clinic
-context: 1st place · Hack the Waveform · Team of three
+context: 1st place · Hack the Waveform
 liveUrl: null
 repoUrl: https://github.com/rehanmollick/her-baseline
 featured: true
@@ -11,8 +11,8 @@ description: >-
   Postpartum monitoring on the Sensor Bio band. It learns a new mother's own
   14-night baseline across five signals, notices when several drift together,
   asks her the right follow-up, and gets her to her care team early. Two apps
-  on one pipeline: her phone and the care team's console. A hackathon demo,
-  not a medical device.
+  on one pipeline: her phone and the care team's console. Built with a team
+  of three. A hackathon demo, not a medical device.
 tags:
   - hackathon
   - award-winner

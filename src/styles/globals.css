@@ -364,6 +364,20 @@ button {
    ============================================================ */
 
 /* ---------- Nav ---------- */
+/* Desktop: the nav is text only and fixed, so headings and badges slid under
+   it and collided with the links. A lighter version of the mobile scrim
+   below keeps it readable without a visible bar. */
+@media (min-width: 1025px) {
+  .site-nav {
+    padding-bottom: 18px !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 5, 5, 0.88) 0%,
+      rgba(5, 5, 5, 0.6) 55%,
+      rgba(5, 5, 5, 0) 100%
+    );
+  }
+}
 @media (max-width: 1024px) {
   /* The nav is fixed and transparent, so it sits on top of cream cards and
      paper as you scroll. A top-down scrim keeps it legible everywhere. */
