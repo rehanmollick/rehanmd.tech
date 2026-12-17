@@ -166,7 +166,7 @@ export default function NewspaperReader({ post, index }: Props) {
           }}
         >
           <span>rehanmd.tech/blog/{post.slug}</span>
-          <span>— END OF DISPATCH —</span>
+          <span>◆ END OF DISPATCH ◆</span>
           <span>PAGE A1</span>
         </footer>
       </article>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useEffect, useState, useCallback } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 // ============================================
@@ -22,57 +22,62 @@ const POSTER_W = 2.45; // along car (z-axis)
 const POSTER_H = 1.1; // tall (y-axis)
 const POSTER_RIGHT_TRIM = 0.175;
 
-function createPosterTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1400;
-  canvas.height = 560;
-  const ctx = canvas.getContext("2d")!;
+// Drawn in 1400x560 layout units on a 2x canvas. The poster sits at an
+// angle a few metres from the camera and only covers ~330px of a desktop
+// screen, so type has to be big and few: name, title, three links. At the
+// old 24px link size the lines landed around 5px tall on screen.
+const POSTER_TEX_SCALE = 2;
+const POSTER_GLOW = 0.3;
+const POSTER_GLOW_HOVER = 0.45;
 
-  // Background — dark with subtle gradient
-  const grad = ctx.createLinearGradient(0, 0, 0, 560);
+function createPosterTexture(maxAnisotropy: number): THREE.CanvasTexture {
+  const W = 1400;
+  const H = 560;
+  const canvas = document.createElement("canvas");
+  canvas.width = W * POSTER_TEX_SCALE;
+  canvas.height = H * POSTER_TEX_SCALE;
+  const ctx = canvas.getContext("2d")!;
+  ctx.scale(POSTER_TEX_SCALE, POSTER_TEX_SCALE);
+
+  // Background: dark with subtle gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
   grad.addColorStop(0, "#0c0c0c");
   grad.addColorStop(1, "#080808");
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1400, 560);
+  ctx.fillRect(0, 0, W, H);
 
-  // Burnt orange accent bar at top
+  // Burnt orange accent bar at top + thin side accent
   ctx.fillStyle = "#BF5700";
-  ctx.fillRect(0, 0, 1400, 8);
+  ctx.fillRect(0, 0, W, 10);
+  ctx.fillRect(0, 0, 8, H);
 
-  // Thin orange side accent
-  ctx.fillRect(0, 0, 6, 560);
-
-  // Name — large, prominent
+  // Name: large, prominent
   ctx.fillStyle = "#f5f5f5";
-  ctx.font = "bold 82px monospace";
-  ctx.fillText("Md Rehan Mollick", 54, 96);
+  ctx.font = "bold 104px monospace";
+  ctx.fillText("Md Rehan Mollick", 54, 122);
 
   // Title
-  ctx.fillStyle = "#BF5700";
-  ctx.font = "40px monospace";
-  ctx.fillText("Software Developer", 54, 154);
+  ctx.fillStyle = "#ff8a2a";
+  ctx.font = "bold 64px monospace";
+  ctx.fillText("Software Engineer", 54, 206);
 
-  // Subtle divider
-  ctx.fillStyle = "#2a2a2a";
-  ctx.fillRect(54, 182, 820, 2);
+  // Divider
+  ctx.fillStyle = "#3a3a3a";
+  ctx.fillRect(54, 236, 1080, 3);
 
-  // Contact / profile lines
-  ctx.fillStyle = "#cccccc";
-  ctx.font = "24px monospace";
+  // Links: no labels, the values say what they are
   const links = [
-    "GitHub   https://github.com/rehanmollick",
-    "LinkedIn https://www.linkedin.com/in/rehanmollick/",
-    "UT Email rehanmollick07[at]utexas[dot]edu",
-    "Gmail    rehanmollick07[at]gmail[dot]com",
+    "github.com/rehanmollick",
+    "linkedin.com/in/rehanmollick",
+    "rehanmollick07@gmail.com",
   ];
+  ctx.font = "bold 54px monospace";
   links.forEach((link, i) => {
-    // Orange bullet
+    const y = 318 + i * 84;
     ctx.fillStyle = "#BF5700";
-    ctx.fillRect(54, 238 + i * 62, 10, 10);
-    // Link text
-    ctx.fillStyle = "#bbbbbb";
-    ctx.font = "24px monospace";
-    ctx.fillText(link, 78, 248 + i * 62);
+    ctx.fillRect(54, y - 34, 18, 18);
+    ctx.fillStyle = "#e6e6e6";
+    ctx.fillText(link, 96, y);
   });
 
   // QR-code-like decorative square in bottom right
@@ -81,7 +86,6 @@ function createPosterTexture(): THREE.CanvasTexture {
   ctx.strokeRect(1190, 398, 132, 132);
   ctx.fillStyle = "#1a1a1a";
   ctx.fillRect(1192, 400, 128, 128);
-  // Inner pattern
   ctx.fillStyle = "#BF5700";
   ctx.fillRect(1216, 424, 26, 26);
   ctx.fillRect(1268, 424, 26, 26);
@@ -91,6 +95,9 @@ function createPosterTexture(): THREE.CanvasTexture {
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  // Seen at a steep angle: without anisotropic filtering the mipmaps smear
+  // the text horizontally.
+  tex.anisotropy = maxAnisotropy;
   return tex;
 }
 
@@ -231,6 +238,7 @@ export interface PosterFrameProps {
 
 export default function PosterFrame({ position = [0, 0, 0], onPosterClick }: PosterFrameProps) {
   const [hovered, setHovered] = useState(false);
+  const maxAnisotropy = useThree((st) => st.gl.capabilities.getMaxAnisotropy());
 
   const handleClick = useCallback(() => {
     if (onPosterClick) {
@@ -253,7 +261,8 @@ export default function PosterFrame({ position = [0, 0, 0], onPosterClick }: Pos
         roughness: 0.8,
         metalness: 0.0,
         emissive: "#ffffff",
-        emissiveIntensity: 0.12,
+        // Self-lit enough that the type holds up against the dim car.
+        emissiveIntensity: POSTER_GLOW,
       }),
     [],
   );
@@ -293,11 +302,12 @@ export default function PosterFrame({ position = [0, 0, 0], onPosterClick }: Pos
   );
 
   useEffect(() => {
-    const tex = createPosterTexture();
+    const tex = createPosterTexture(maxAnisotropy);
     posterMat.map = tex;
     posterMat.emissiveMap = tex;
     posterMat.needsUpdate = true;
-  }, [posterMat]);
+    return () => tex.dispose();
+  }, [posterMat, maxAnisotropy]);
 
   useEffect(() => {
     const tex = createGraffitiTexture();
@@ -307,7 +317,7 @@ export default function PosterFrame({ position = [0, 0, 0], onPosterClick }: Pos
 
   // Subtle glow boost on hover
   useFrame(() => {
-    const target = hovered ? 0.25 : 0.12;
+    const target = hovered ? POSTER_GLOW_HOVER : POSTER_GLOW;
     posterMat.emissiveIntensity += (target - posterMat.emissiveIntensity) * 0.1;
   });
 

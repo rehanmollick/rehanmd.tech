@@ -70,7 +70,7 @@ export default function PosterLinksOverlay({
         </h3>
 
         <p className="text-text-primary text-sm leading-relaxed mb-4">
-          This is my personal portfolio — feel free to look around and have fun.
+          This is my personal portfolio. Feel free to look around and have fun.
           If you have any questions, reach out.
         </p>
 

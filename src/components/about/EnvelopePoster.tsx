@@ -123,11 +123,11 @@ export default function EnvelopePoster({ onOpen }: Props) {
       >
         FILE NO. <strong style={{ color: "#1a0f05" }}>RM·05·31·07</strong>
         <br />
-        ISSUED — <strong style={{ color: "#1a0f05" }}>AUSTIN, TX</strong>
+        ISSUED · <strong style={{ color: "#1a0f05" }}>AUSTIN, TX</strong>
         <br />
-        SUBJECT — <strong style={{ color: "#1a0f05" }}>MD REHAN MOLLICK</strong>
+        SUBJECT · <strong style={{ color: "#1a0f05" }}>MD REHAN MOLLICK</strong>
         <br />
-        STATUS — <strong style={{ color: "#1a0f05" }}>BUILDING</strong>
+        STATUS · <strong style={{ color: "#1a0f05" }}>BUILDING</strong>
       </div>
 
       <div

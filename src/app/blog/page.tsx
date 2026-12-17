@@ -8,7 +8,7 @@ import Footer from "@/components/layout/Footer";
 import { getAllPosts } from "@/lib/mdx";
 
 export const metadata = {
-  title: "Dispatches — rehanmd.tech",
+  title: "Dispatches · rehanmd.tech",
   description: "Field notes from the platform.",
 };
 

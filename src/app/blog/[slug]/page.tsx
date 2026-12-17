@@ -21,9 +21,9 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) return { title: "Dispatch — rehanmd.tech" };
+  if (!post) return { title: "Dispatch · rehanmd.tech" };
   return {
-    title: `${post.title} — The Platform Gazette`,
+    title: `${post.title} · The Platform Gazette`,
     description: post.excerpt,
   };
 }

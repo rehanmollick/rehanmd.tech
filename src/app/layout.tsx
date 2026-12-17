@@ -51,15 +51,16 @@ const typewriter = Special_Elite({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "Md Rehan Mollick, Software Engineer and CS student at UT Austin. Engineer at BetterCampus and IEX Devs, co-founder and CTO of Trevlyn.";
+
 export const metadata: Metadata = {
-  title: "Md Rehan Mollick — Software Engineer",
-  description:
-    "Building things my own way. Software engineer, builder, and tinkerer.",
+  title: "Md Rehan Mollick · Software Engineer",
+  description: DESCRIPTION,
   metadataBase: new URL("https://rehanmd.tech"),
   openGraph: {
-    title: "Md Rehan Mollick — Software Engineer",
-    description:
-      "Building things my own way. Software engineer, builder, and tinkerer.",
+    title: "Md Rehan Mollick · Software Engineer",
+    description: DESCRIPTION,
     url: "https://rehanmd.tech",
     siteName: "rehanmd.tech",
     locale: "en_US",
@@ -67,9 +68,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Md Rehan Mollick — Software Engineer",
-    description:
-      "Building things my own way. Software engineer, builder, and tinkerer.",
+    title: "Md Rehan Mollick · Software Engineer",
+    description: DESCRIPTION,
   },
   robots: {
     index: true,
