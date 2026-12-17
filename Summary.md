@@ -100,12 +100,12 @@ src/
       StationMarker.tsx              Node + sign on the line
       PlaqueMedia.tsx                Image / video slide
       Terminus.tsx                   End-of-line marker
-      work/                          Current work, top of the Line (id="work"), three variants
-        WorkSection.tsx              Picks the variant from ?work=a|b|c
-        WorkInterchange.tsx          a: four coloured lines branch off where the Orange Line ends
-        WorkPosters.tsx              b: wheatpasted posters, freelance as a tear-off flyer (default)
-        WorkTickets.tsx              c: ticket stubs, freelance as an open return
-        WorkShared.tsx               Image slot, logo slot, copy-email hook, line anchor
+      work/                          Work now and before, top of the Line (id="work"), three variants
+        WorkSection.tsx              Picks the variant from ?work=posters|pinboard|departures
+        WorkPinboard.tsx             pinboard: polaroids on a cork noticeboard, measured red rope per row (default)
+        WorkPosters.tsx              posters: wheatpasted bills, freelance as a tear-off flyer, past as old bills
+        WorkDepartures.tsx           departures: split-flap board + platform screen showing the selected front page
+        WorkShared.tsx               Front-page slot, logo slot (monogram fallback), copy-email hook, line anchor
         work.css                     Styles for all three
       Lightbox.tsx                   Click a plaque image → fullscreen
     three/                           3D scene (R3F + postprocessing)
@@ -132,8 +132,8 @@ src/
     crt-tv/                          Retired CRT television (not imported anywhere; see its README)
   lib/
     about.ts                         Loads + parses public/about/about.md
-    work.ts                          Current-work items + image lookup in public/work/ (server only: uses fs)
-    workShared.ts                    Client-safe half: WorkItem type, WORK_EMAIL, variant parsing + default
+    work.ts                          Reads public/work/<id>/work.md + logo/shot, splits current and past (server only: uses fs)
+    workShared.ts                    Client-safe half: WorkItem type, WORK_EMAIL, LINKEDIN_URL, variant parsing + default
     mdx.ts                           Discovers + loads dispatches
     projects.ts                      Discovers + loads projects
   styles/
@@ -160,7 +160,7 @@ Order in `src/app/page.tsx`: hero, About (the poster), Dispatches, The Line, foo
 1. **Hero (R3F)**: fullscreen subway interior, dust particles, animated tunnel lights, LED ticker, and the name poster on the wall (clicking opens the welcome popup with contact info), scroll cue at the bottom. The poster is a canvas texture in `PosterFrame.tsx`: drawn at 2x with big type (name, "Software Engineer", three links) and anisotropic filtering, because it sits at an angle and only covers ~330px of a desktop screen. Keep any new text on it that big.
 2. **About**: the "WHO IS THIS GUY?" poster (`EnvelopePoster`) with an orange "TAP TO READ" placard. Clicking opens the `BulletinModal` (section 7).
 3. **Dispatches**: brick-wall corkboard. Up to 9 cards per wall, paginated. With a single wall, the wall sizes itself to the rows it uses (480 / 640 / 760 px for 1 / 2 / 3 rows), a short row is centred, and the WALL n/n pager is hidden. After the posts sits a small newsprint slip, "The Platform Gazette · Issue Nº 02 · At the printers" (the number is posts + 1), so a short wall reads as a paper between issues. The orange "Read this too!" tag only appears once there are two or more dispatches; it anchors to the first card's lower-right corner. Each card opens a `NewspaperReader` modal with MDX content.
-4. **The Line**: vertical metro line with the projects as stations. Opens with the current-work section (`line/work/`): BetterCampus, IEX Devs, Trevlyn, Freelance. Each item is a picture or logo slot, a link out, a role in a few words and at most one short line: GitHub and LinkedIn carry the long versions, so this section shows rather than restates. Freelance always reads as an invitation with a direct way to email (copy button + mailto). Three designs are built and switchable with `?work=a|b|c` (default `b`, set in `workShared.ts`): a = interchange, b = platform posters, c = ticket stubs. Phones: a stacks signs beside the rail, b becomes a swipe strip, c stacks tickets. The nav's WORK link scrolls here. Each variant renders the zero-size `.line-anchor` the drawn line starts from: the hub on the interchange, 8px inside the bottom edge on the others. Each project is a `StationPlaque` with the line node in the middle column. Ends with a `Terminus`.
+4. **The Line**: vertical metro line with the projects as stations. Opens with the work section (`line/work/`): now (BetterCampus, IEX Devs, Trevlyn, Freelance), then before (Perplexity, Texas Convergent), then a link to the full list on LinkedIn. Every role shows its site's front page and its logo, a link out, a role in a few words and at most one short line: LinkedIn carries the long versions. Freelance always reads as an invitation with a direct way to email (copy button + mailto) and has no picture. Three designs, switchable with `?work=posters|pinboard|departures` (default `pinboard`, set in `workShared.ts`; `b` still means posters). Phones: posters and pinboard become swipe strips (the pinboard's rope scrolls with its row), departures puts the screen above the board. The nav's WORK link scrolls here. Each variant renders the zero-size `.line-anchor` the drawn line starts from, 8px inside its bottom edge. Each project is a `StationPlaque` with the line node in the middle column. Ends with a `Terminus`.
 5. **Footer**: bouncing "LET'S DO IT." headline with staggered animation, contact links underneath (GitHub, LinkedIn, UT EMAIL, GMAIL: both emails copy to clipboard on click).
 
 **Station order**: `featured: true` projects first (newest first among them), then everything else newest first. Station numbers count down from the top. Currently featured: Her Baseline (12), Trevlyn (11), Karmen Playground (10). A new "newest" project needs `featured: true` to land on top.
@@ -205,10 +205,7 @@ This is the most-iterated section. Final shape:
 
 2. ~~Add real images to project cards~~: every station has slides now. Each project.md has a comment saying how its pictures were captured (live site, local run, emulator).
 
-3. **Work section images.** Drop files into `public/work/<id>/` and they're picked up automatically; until then each slot shows that folder's labeled `placeholder.svg`:
-   - `logo.svg` / `logo.png` / `logo.webp`: square mark, 512x512, transparent background
-   - `shot.webp` / `shot.jpg` / `shot.png`: screenshot or photo, 1600x1000 (16:10)
-   - Needed: bettercampus (logo + shot), iexdevs (logo + shot), trevlyn (logo; shot optional, falls back to its Line screenshot), freelance (shot; logo optional)
+3. ~~Work section images~~: done. Every role in `public/work/` has its front page (`shot.webp`, 1440x900, captured from the live site) and its logo (taken from the company's own site; Trevlyn's is its favicon). Freelance has none on purpose.
 
 4. **Verify the one dispatch.** (Read during the December 2026 refresh; nothing stale.) `public/dispatches/building-rehanmd-tech/dispatch.mdx` is the only published dispatch. Read it end-to-end and confirm the date, sections list, and links are all current.
 
@@ -299,3 +296,12 @@ If you're picking the project up after a long pause, run `npx tsc --noEmit` firs
 - Every station on the Line has pictures (QuantForge live run, SplitPay live on Sepolia, HackRadar on a real scan DB, FlightSense on its demo data, Mp3 Player on an emulator).
 - Redundancy pass: the bulletin tagline went back to the user's original line (no title), CURRENTLY WORKING ON was dropped, wins became stamps, the footer credit lost its stack list, and Trevlyn's station dropped its role chip.
 - Dispatches: next-issue slip instead of "more coming soon", and "Read this too!" only appears once there are two posts.
+
+### Second follow-up: work now and before
+
+- Kept the posters (minus the pulsing dot on NOW SERVING). The interchange and ticket variants were deleted, not archived (git history has them).
+- Two new variants: pinboard (user's idea: polaroids pinned along red rope on a cork noticeboard) and departures (split-flap board with a platform screen). Pinboard is the default.
+- Work data moved out of code into `public/work/<id>/work.md`, one folder per role, the same pattern as projects. Past roles come from LinkedIn: Perplexity (Campus Ambassador, Jan to May 2026) and Texas Convergent (Software Developer, Sep to Dec 2025) are shown; Toys for Texans and FTC robotics (high school) have folders with `hidden: true`.
+- bettercampus.com now says 3M+ students; the site still says 2M+, per the facts table above. Ask before changing it.
+
+**Adding a past role:** make `public/work/<id>/` with a `work.md` (name, role, line, href, start, end as YYYY-MM), plus `logo.png` (512x512) and `shot.webp` (front page, 1440x900). With `end` set it lands in the before row, newest first. Without images it still renders: a monogram for the logo, the name typeset for the shot.
