@@ -9,7 +9,7 @@ import type { Project } from "@/lib/projects";
 import StationMarker from "./StationMarker";
 import StationPlaque from "./StationPlaque";
 import Terminus from "./Terminus";
-import type { WorkItem, WorkVariant } from "@/lib/workShared";
+import type { WorkData, WorkVariant } from "@/lib/workShared";
 import WorkSection from "./work/WorkSection";
 
 // Layout — every station has its own horizontal shift, alternating sides.
@@ -38,11 +38,11 @@ function layoutFor(index: number): { shift: number; side: "left" | "right" } {
 
 interface Props {
   projects: Project[];
-  workItems: WorkItem[];
+  work: WorkData;
   workVariant: WorkVariant;
 }
 
-export default function MetroTrack({ projects, workItems, workVariant }: Props) {
+export default function MetroTrack({ projects, work, workVariant }: Props) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState("");
   const [bulbs, setBulbs] = useState<{ x: number; y: number; dim: boolean }[]>([]);
@@ -324,11 +324,11 @@ export default function MetroTrack({ projects, workItems, workVariant }: Props) 
         ))}
       </div>
 
-      {/* Top of the line: what I'm working on now. Each variant renders the
-          invisible anchor the drawn line starts from (the hub on the
-          interchange, just inside the bottom edge on the others). */}
+      {/* Top of the line: what I'm working on now, then what came before.
+          Each variant renders the invisible anchor the drawn line starts
+          from, just inside its bottom edge. */}
       <div className="line-top" style={{ position: "relative", zIndex: 3 }}>
-        <WorkSection items={workItems} variant={workVariant} />
+        <WorkSection work={work} variant={workVariant} />
       </div>
 
       {/* Stations container */}

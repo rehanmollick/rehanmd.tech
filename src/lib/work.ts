@@ -1,73 +1,35 @@
-// Current work, shown at the top of the Line where the track ends.
+// Work, shown at the top of the Line where the track ends: what I'm doing now,
+// then what came before.
 //
-// Copy stays short on purpose: GitHub and LinkedIn already carry the roles
-// and the long descriptions. Here each item is a picture, a link, a role in
-// a few words and at most one short line.
+// One folder per role in public/work/<id>/, picked up automatically:
+//   work.md                          frontmatter, see below
+//   logo.svg | logo.png | logo.webp  square mark, 512x512
+//   shot.webp | shot.jpg | shot.png  the site's front page, 1440x900 (16:10)
+// A missing logo becomes a monogram and a missing shot a typeset card, so a
+// folder with only work.md still renders.
 //
-// Images live in public/work/<id>/ and are picked up automatically:
-//   logo.svg | logo.png | logo.webp   square mark, 512x512, transparent
-//   shot.webp | shot.jpg | shot.png   screenshot or photo, 1600x1000 (16:10)
-// Anything missing falls back to that folder's labeled placeholder.svg
-// (Trevlyn's shot falls back to its screenshot on the Line instead).
+// work.md frontmatter:
+//   name, role, line      line is one short sentence, at most
+//   href                  optional; hrefLabel defaults to the bare domain
+//   start: 2025-09        YYYY-MM
+//   end: 2025-12          leave out while it is still going (current)
+//   order: 1              current items sort by this, then newest first
+//   open: true            the freelance invitation (email, no picture)
+//   hidden: true          keep the folder but leave it off the site
+//
+// Copy stays short on purpose: GitHub and LinkedIn carry the long versions.
 
 import fs from "fs";
 import path from "path";
+import matter from "gray-matter";
 
-import { WORK_EMAIL, type WorkItem } from "./workShared";
+import { WORK_EMAIL, type WorkData, type WorkItem } from "./workShared";
 
 export { WORK_EMAIL, DEFAULT_WORK_VARIANT, parseWorkVariant } from "./workShared";
-export type { WorkItem, WorkVariant } from "./workShared";
-
-type WorkSeed = Omit<WorkItem, "logo" | "shot" | "placeholder"> & {
-  fallbackShot?: string;
-};
-
-const SEEDS: WorkSeed[] = [
-  {
-    id: "bettercampus",
-    name: "BetterCampus",
-    role: "Software Engineer",
-    line: "Chrome extension, 2M+ students.",
-    href: "https://bettercampus.com",
-    hrefLabel: "bettercampus.com",
-    since: "OCT 2026",
-    color: "#c0392b",
-  },
-  {
-    id: "iexdevs",
-    name: "IEX Devs",
-    role: "Software Engineer",
-    line: "HIPAA-compliant mobile app for a health client.",
-    href: "https://iexdevs.com",
-    hrefLabel: "iexdevs.com",
-    since: "DEC 2026",
-    color: "#3f6e8c",
-  },
-  {
-    id: "trevlyn",
-    name: "Trevlyn",
-    role: "Co-founder · CTO",
-    line: "Flood risk for any U.S. address.",
-    href: "https://trevlyn.ai",
-    hrefLabel: "trevlyn.ai",
-    since: "JUN 2026",
-    color: "#d99a1e",
-    fallbackShot: "/projects/trevlyn/landing.webp",
-  },
-  {
-    id: "freelance",
-    name: "Freelance",
-    role: "Open for projects",
-    line: "Taking on new paid builds.",
-    href: `mailto:${WORK_EMAIL}`,
-    hrefLabel: WORK_EMAIL,
-    since: "NOV 2026",
-    open: true,
-    color: "#5f7d4a",
-  },
-];
+export type { WorkData, WorkItem, WorkVariant } from "./workShared";
 
 const WORK_DIR = path.join(process.cwd(), "public", "work");
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
 function firstExisting(id: string, base: string, exts: string[]): string | null {
   for (const ext of exts) {
@@ -78,11 +40,97 @@ function firstExisting(id: string, base: string, exts: string[]): string | null 
   return null;
 }
 
-export function getWorkItems(): WorkItem[] {
-  return SEEDS.map(({ fallbackShot, ...seed }) => ({
-    ...seed,
-    logo: firstExisting(seed.id, "logo", ["svg", "png", "webp"]),
-    shot: firstExisting(seed.id, "shot", ["webp", "jpg", "png"]) ?? fallbackShot ?? null,
-    placeholder: `/work/${seed.id}/placeholder.svg`,
-  }));
+function ym(v: unknown): string | null {
+  if (v instanceof Date) return v.toISOString().slice(0, 7);
+  if (typeof v === "string" && /^\d{4}-\d{2}/.test(v)) return v.slice(0, 7);
+  if (typeof v === "number") return String(v);
+  return null;
+}
+
+function month(v: string): string {
+  const [y, m] = v.split("-");
+  return m ? `${MONTHS[Number(m) - 1]} ${y}` : y;
+}
+
+function period(start: string, end: string | null): string {
+  if (!end) return `SINCE ${month(start)}`;
+  const [sm, sy] = month(start).split(" ");
+  const [em, ey] = month(end).split(" ");
+  return sy === ey ? `${sm} TO ${em} ${ey}` : `${month(start)} TO ${month(end)}`;
+}
+
+function bareDomain(href: string): string {
+  try {
+    return new URL(href).hostname.replace(/^www\./, "");
+  } catch {
+    return href;
+  }
+}
+
+interface Read extends WorkItem {
+  order: number;
+}
+
+function readOne(id: string): Read | null {
+  const file = path.join(WORK_DIR, id, "work.md");
+  if (!fs.existsSync(file)) return null;
+  const fm = matter(fs.readFileSync(file, "utf8")).data as Record<string, unknown>;
+  if (fm.hidden === true) return null;
+
+  const start = ym(fm.start);
+  if (!fm.name || !start) {
+    console.warn(`[work] ${id}/work.md needs name and start; skipped.`);
+    return null;
+  }
+  const end = ym(fm.end);
+  const open = fm.open === true;
+  const href = open ? `mailto:${WORK_EMAIL}` : typeof fm.href === "string" ? fm.href : null;
+  const hrefLabel = open
+    ? WORK_EMAIL
+    : typeof fm.hrefLabel === "string"
+      ? fm.hrefLabel
+      : href
+        ? bareDomain(href)
+        : null;
+
+  return {
+    id,
+    name: String(fm.name),
+    role: String(fm.role ?? ""),
+    line: String(fm.line ?? ""),
+    href,
+    hrefLabel,
+    start,
+    end,
+    since: month(start),
+    period: period(start, end),
+    open,
+    logo: firstExisting(id, "logo", ["svg", "png", "webp"]),
+    shot: firstExisting(id, "shot", ["webp", "jpg", "png"]),
+    order: typeof fm.order === "number" ? fm.order : 99,
+  };
+}
+
+export function getWork(): WorkData {
+  if (!fs.existsSync(WORK_DIR)) return { current: [], past: [] };
+  const all = fs
+    .readdirSync(WORK_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => readOne(d.name))
+    .filter((x): x is Read => x !== null);
+
+  const strip = (r: Read): WorkItem => {
+    const { order, ...item } = r;
+    void order;
+    return item;
+  };
+  const current = all
+    .filter((x) => !x.end)
+    .sort((a, b) => a.order - b.order || b.start.localeCompare(a.start))
+    .map(strip);
+  const past = all
+    .filter((x) => x.end)
+    .sort((a, b) => (b.end as string).localeCompare(a.end as string))
+    .map(strip);
+  return { current, past };
 }

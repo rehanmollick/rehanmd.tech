@@ -1,42 +1,52 @@
 "use client";
 
-// Pieces every work variant shares: the picture slot, the logo slot, and the
-// freelance email button.
+// Pieces every work variant shares: the front-page picture, the logo, the
+// freelance email button and the anchor the metro line is drawn from.
 
 import { useState } from "react";
 import type { WorkItem } from "@/lib/workShared";
 
-/** Screenshot or photo, or the folder's labeled placeholder. */
+/** The site's front page. Without a shot: the name and domain, typeset. */
 export function WorkShot({ item, className }: { item: WorkItem; className?: string }) {
-  const src = item.shot ?? item.placeholder;
+  const cls = `wk-shot${className ? ` ${className}` : ""}`;
+  if (!item.shot) {
+    return (
+      <span className={`${cls} is-typeset`} aria-hidden>
+        <span className="wk-shot-name">{item.name}</span>
+        {item.hrefLabel && !item.open && <span className="wk-shot-domain">{item.hrefLabel}</span>}
+      </span>
+    );
+  }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className={`wk-shot${item.shot ? "" : " is-placeholder"}${className ? ` ${className}` : ""}`}
-      src={src}
-      alt={item.shot ? `${item.name}` : `${item.name}: image pending`}
+      className={cls}
+      src={item.shot}
+      alt={`${item.name} front page`}
       loading="lazy"
       decoding="async"
     />
   );
 }
 
-/** Square mark. Until a logo file exists, an empty dashed slot that says so. */
+/** Square mark. Without a logo file: a monogram, so a new folder still renders. */
 export function WorkLogo({ item, className }: { item: WorkItem; className?: string }) {
+  const cls = `wk-logo${className ? ` ${className}` : ""}`;
   if (item.logo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img
-        className={`wk-logo${className ? ` ${className}` : ""}`}
-        src={item.logo}
-        alt={`${item.name} logo`}
-        loading="lazy"
-      />
+      <img className={cls} src={item.logo} alt={`${item.name} logo`} loading="lazy" />
     );
   }
+  const initials = item.name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
   return (
-    <span className={`wk-logo is-empty${className ? ` ${className}` : ""}`} aria-hidden>
-      LOGO
+    <span className={`${cls} is-monogram`} aria-hidden>
+      {initials}
     </span>
   );
 }
@@ -55,6 +65,14 @@ export function useCopyEmail(email: string) {
       .catch(() => undefined);
   };
   return { copied, copy };
+}
+
+/** Link props for an item: new tab for sites, same tab for mailto. */
+export function linkProps(item: WorkItem) {
+  if (!item.href) return {};
+  return item.href.startsWith("mailto:")
+    ? { href: item.href }
+    : { href: item.href, target: "_blank", rel: "noopener noreferrer" };
 }
 
 /** Invisible point the metro line is drawn from (see MetroTrack). */
