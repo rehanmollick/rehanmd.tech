@@ -9,7 +9,8 @@ import type { Project } from "@/lib/projects";
 import StationMarker from "./StationMarker";
 import StationPlaque from "./StationPlaque";
 import Terminus from "./Terminus";
-import LightboxAd from "./next/LightboxAd";
+import type { WorkItem, WorkVariant } from "@/lib/workShared";
+import WorkSection from "./work/WorkSection";
 
 // Layout — every station has its own horizontal shift, alternating sides.
 // The whole row (card + marker) translates together, so the line is
@@ -37,9 +38,11 @@ function layoutFor(index: number): { shift: number; side: "left" | "right" } {
 
 interface Props {
   projects: Project[];
+  workItems: WorkItem[];
+  workVariant: WorkVariant;
 }
 
-export default function MetroTrack({ projects }: Props) {
+export default function MetroTrack({ projects, workItems, workVariant }: Props) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState("");
   const [bulbs, setBulbs] = useState<{ x: number; y: number; dim: boolean }[]>([]);
@@ -228,7 +231,7 @@ export default function MetroTrack({ projects }: Props) {
       window.removeEventListener("resize", onResize);
       if (ro) ro.disconnect();
     };
-  }, [projects.length]);
+  }, [projects.length, workVariant]);
 
   const totalProjects = projects.length;
 
@@ -321,16 +324,11 @@ export default function MetroTrack({ projects }: Props) {
         ))}
       </div>
 
-      {/* Top of the line: the ad panel says what's next. The drawn line
-          starts from an invisible anchor tucked just inside the panel's
-          bottom edge, so the track runs straight up into the screen. */}
-      <div className="line-ad" style={{ position: "relative", zIndex: 3 }}>
-        <LightboxAd />
-        {/* The anchor sits right of centre and the first station left of
-            it, so the track takes one diagonal up into the screen. */}
-        <span className="terminus line-anchor" aria-hidden>
-          <span className="tn-icon" />
-        </span>
+      {/* Top of the line: what I'm working on now. Each variant renders the
+          invisible anchor the drawn line starts from (the hub on the
+          interchange, just inside the bottom edge on the others). */}
+      <div className="line-top" style={{ position: "relative", zIndex: 3 }}>
+        <WorkSection items={workItems} variant={workVariant} />
       </div>
 
       {/* Stations container */}

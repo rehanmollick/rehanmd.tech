@@ -794,16 +794,18 @@ button {
    Reduced motion — disable all the prototype's continuous loops
    ============================================================ */
 
-/* Where the metro line starts: a zero-size point 8px inside the ad panel's
-   bottom edge, on the same x as the station nodes below it (centre column
-   on desktop, the left rail on phones). */
-.line-ad {
+/* Where the metro line starts. The work section at the top of the Line
+   renders the anchor: by default a zero-size point 8px inside the section's
+   bottom edge, on the same x as the station nodes below it (centre column on
+   desktop, the left rail on phones). The interchange variant moves it to its
+   hub instead. */
+.line-top {
   padding-bottom: 130px;
 }
 .line-anchor {
   position: absolute;
   left: calc(50% + 60px);
-  bottom: 138px;
+  top: calc(100% - 8px);
   width: 0;
   height: 0;
   padding: 0;
@@ -814,12 +816,11 @@ button {
   height: 0;
 }
 @media (max-width: 1024px) {
-  .line-ad {
+  .line-top {
     padding-bottom: 52px;
   }
   .line-anchor {
     left: 20px;
-    bottom: 60px;
   }
 }
 

@@ -1,0 +1,748 @@
+/* ============================================================
+   Top of the Line: current work, three variants (?work=a|b|c).
+   Shared slots first, then a = interchange, b = posters, c = tickets.
+   ============================================================ */
+
+.work {
+  position: relative;
+  z-index: 3;
+  /* The nav's WORK link lands here; keep it clear of the fixed nav. */
+  scroll-margin-top: 80px;
+}
+
+/* ---------- shared slots ---------- */
+.wk-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.wk-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.wk-logo.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(122, 58, 5, 0.55);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--paper-eyebrow);
+  background: repeating-linear-gradient(45deg, #efe1b9 0 6px, #e6d4a3 6px 12px);
+}
+
+/* ============================================================
+   A · interchange
+   ============================================================ */
+.wk-a {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.wk-a-lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.wk-a-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 240px 1fr;
+  grid-template-areas:
+    "a hub b"
+    "c hub d";
+  row-gap: 40px;
+  align-items: center;
+}
+.wk-a-cell {
+  width: min(430px, 100%);
+}
+.wk-a-cell.area-a { grid-area: a; justify-self: end; }
+.wk-a-cell.area-b { grid-area: b; justify-self: start; }
+.wk-a-cell.area-c { grid-area: c; justify-self: end; }
+.wk-a-cell.area-d { grid-area: d; justify-self: start; }
+
+.wk-a-hub {
+  grid-area: hub;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  /* The label sits above the ring: the Orange Line leaves from below. */
+  margin-top: -34px;
+}
+.wk-a-hub-label {
+  order: -1;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--text-muted);
+}
+.wk-a-hub-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #f4e8c8;
+  border: 12px solid #1a0f05;
+  box-shadow:
+    0 0 0 5px var(--accent),
+    0 0 30px rgba(191, 87, 0, 0.55);
+}
+.wk-a-anchor.line-anchor {
+  left: 50%;
+  top: 50%;
+}
+
+.wk-a-sign {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 18px 20px 18px 18px;
+  background: linear-gradient(180deg, #17130f, #100d0a);
+  border: 2px solid #2a2118;
+  border-top: 7px solid var(--line);
+  border-radius: 3px;
+  color: var(--text-primary);
+  text-decoration: none;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  transition: transform 0.18s, border-color 0.18s;
+}
+a.wk-a-sign:hover {
+  transform: translateY(-3px);
+  border-color: #4a3a2a;
+  border-top-color: var(--line);
+}
+.wk-a-sign.is-open {
+  border-top-style: dashed;
+}
+.wk-a-roundel {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #f4e8c8;
+  border: 7px solid var(--line);
+  overflow: hidden;
+}
+.wk-a-roundel .wk-logo {
+  width: 72%;
+  height: 72%;
+}
+.wk-a-roundel .wk-logo.is-empty {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 50%;
+}
+.wk-a-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.wk-a-name {
+  font-family: var(--font-pixel), monospace;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #f5efe2;
+}
+.wk-a-role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e2d3b0;
+}
+.wk-a-role::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  flex-shrink: 0;
+}
+.wk-a-line {
+  font-family: var(--body-serif);
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.wk-a-link {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--accent-light);
+}
+.wk-a-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+.wk-a-cta button,
+.wk-c-present button {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  padding: 8px 12px;
+  border: 0;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff5e0;
+  box-shadow: 2px 2px 0 #1a0f05;
+}
+.wk-a-cta button:hover,
+.wk-c-present button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #1a0f05;
+}
+.wk-a-cta a {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--accent-light);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+
+/* ============================================================
+   B · platform posters
+   ============================================================ */
+.wk-b-wall {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 30px 44px;
+  /* Glazed station tile, dark, with grout lines and a lamp wash on top. */
+  background:
+    radial-gradient(ellipse 70% 120px at 50% 0%, rgba(255, 180, 90, 0.16), transparent 80%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0 2px, transparent 2px 92px),
+    linear-gradient(180deg, #2a2017, #1b140e);
+  border: 1px solid #3a2a1a;
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.6),
+    0 20px 40px rgba(0, 0, 0, 0.5);
+}
+.wk-b-sign {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto 30px;
+  padding: 10px 18px;
+  background: #0b0907;
+  border: 2px solid #e8e3da;
+  font-family: var(--font-pixel), monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: #e8e3da;
+}
+.wk-b-sign-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5a2a;
+  box-shadow: 0 0 8px #ff5a2a;
+  animation: flicker 1.5s infinite;
+}
+.wk-b-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Bills keep their own height: pasted up by hand, not a grid of cards. */
+  align-items: start;
+}
+.wk-b-slot {
+  display: flex;
+  transform: rotate(var(--tilt, 0deg));
+}
+.wk-b-poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 14px 14px 16px;
+  color: var(--paper-text);
+  text-decoration: none;
+  /* Wheatpaste: a sheen up top, a little glue darkening, paper underneath. */
+  background:
+    linear-gradient(172deg, rgba(255, 255, 255, 0.22), transparent 28%),
+    radial-gradient(ellipse at 70% 100%, rgba(120, 70, 20, 0.16), transparent 60%),
+    var(--paper);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s;
+}
+a.wk-b-poster:hover {
+  transform: translateY(-5px) rotate(calc(var(--tilt, 0deg) * -1));
+}
+.wk-b-tape {
+  position: absolute;
+  top: -10px;
+  width: 62px;
+  height: 20px;
+  background: rgba(255, 216, 102, 0.55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.wk-b-tape.l { left: 12px; transform: rotate(-7deg); }
+.wk-b-tape.r { right: 12px; transform: rotate(6deg); }
+.wk-b-role {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-eyebrow);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 3px solid var(--accent);
+}
+.wk-b-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #1a0f05;
+  box-shadow: inset 0 0 0 1px rgba(26, 15, 5, 0.3);
+}
+.wk-b-art .wk-shot {
+  filter: saturate(0.9) contrast(1.02);
+}
+.wk-b-logo {
+  position: absolute;
+  left: 10px;
+  bottom: -22px;
+  width: 54px;
+  height: 54px;
+  padding: 6px;
+  background: #fffaf0;
+  border: 2px solid #1a0f05;
+  box-shadow: 2px 2px 0 rgba(26, 15, 5, 0.6);
+}
+.wk-b-logo.is-empty {
+  padding: 0;
+  font-size: 8px;
+}
+.wk-b-name {
+  margin: 30px 0 6px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 27px;
+  line-height: 1.05;
+  color: #1a0f05;
+}
+.wk-b-line {
+  font-family: var(--body-serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #4a3518;
+}
+.wk-b-link {
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-decoration: none;
+}
+.wk-b-line + .wk-b-link {
+  margin-top: 14px;
+}
+a.wk-b-poster .wk-b-link {
+  margin-top: auto;
+  border-top: 1px dashed rgba(80, 50, 20, 0.35);
+}
+
+/* Phone-only cue that the strip scrolls (the flyer is the last bill). */
+.wk-b-swipe {
+  display: none;
+}
+
+/* Freelance: the rust tear-off flyer. Its colour stops above the tabs so a
+   torn tab shows the wall behind it. */
+.wk-b-flyer {
+  --tabs-h: 128px;
+  background:
+    linear-gradient(172deg, rgba(255, 255, 255, 0.14), transparent 28%) top / 100% calc(100% - var(--tabs-h)) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top / 100% calc(100% - var(--tabs-h)) no-repeat;
+  color: #fff5e0;
+  padding-bottom: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+}
+.wk-b-flyer .wk-b-role {
+  color: #ffe6c4;
+  border-bottom-color: #fff5e0;
+}
+.wk-b-flyer .wk-b-name { color: #fff5e0; }
+.wk-b-flyer .wk-b-line { color: #ffe6c4; }
+.wk-b-flyer .wk-b-link {
+  color: #fff5e0;
+  border-bottom: 1px dashed currentColor;
+  width: fit-content;
+  padding-top: 0;
+}
+.wk-b-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: var(--tabs-h);
+  margin: 14px -14px 0;
+  border-top: 2px dashed rgba(255, 245, 224, 0.8);
+}
+.wk-b-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  border: 0;
+  border-right: 1px dashed rgba(255, 245, 224, 0.6);
+  background: var(--accent);
+  color: #fff5e0;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.wk-b-tab:last-child {
+  border-right: 0;
+}
+.wk-b-tab span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.wk-b-tab:hover {
+  background: #a64b00;
+  transform: translateY(3px) rotate(2deg);
+}
+.wk-b-tab.torn {
+  background: transparent;
+  border-right: 1px dashed rgba(255, 245, 224, 0.25);
+  cursor: default;
+}
+
+/* ============================================================
+   C · ticket stubs
+   ============================================================ */
+.wk-c-fan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 36px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.wk-c-fan > li {
+  display: flex;
+  transform: rotate(var(--tilt, 0deg));
+}
+.wk-c-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) 36%;
+  width: 100%;
+  min-height: 210px;
+  color: var(--paper-text);
+  text-decoration: none;
+  background:
+    linear-gradient(172deg, rgba(255, 255, 255, 0.25), transparent 35%),
+    var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition: transform 0.18s;
+}
+a.wk-c-ticket:hover {
+  transform: translateY(-4px) rotate(calc(var(--tilt, 0deg) * -1));
+}
+.wk-c-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  background: var(--accent);
+  color: #fff5e0;
+  border-right: 2px dashed rgba(26, 15, 5, 0.55);
+}
+.wk-c-open .wk-c-stub {
+  background: #b07a12;
+}
+.wk-c-logo {
+  width: 70px;
+  height: 70px;
+  padding: 9px;
+  background: #fffaf0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(26, 15, 5, 0.35);
+}
+.wk-c-logo.is-empty {
+  padding: 0;
+  border-radius: 50%;
+  border-color: rgba(122, 58, 5, 0.7);
+}
+.wk-c-since,
+.wk-c-serial {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+.wk-c-serial {
+  opacity: 0.75;
+}
+.wk-c-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 16px 14px 22px;
+  min-width: 0;
+}
+.wk-c-label {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.26em;
+  color: var(--paper-eyebrow);
+}
+.wk-c-name {
+  margin-bottom: 8px;
+  font-family: var(--font-pixel), monospace;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #1a0f05;
+}
+.wk-c-role {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a0f05;
+}
+.wk-c-line {
+  font-family: var(--body-serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #4a3518;
+}
+.wk-c-board {
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.wk-c-present {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.wk-c-present a {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  overflow-wrap: anywhere;
+}
+.wk-c-art {
+  position: relative;
+  border-left: 2px dotted rgba(80, 50, 20, 0.45);
+  background: #1a0f05;
+}
+.wk-c-art .wk-shot {
+  position: absolute;
+  inset: 0;
+  /* Printed on the ticket: a little warm, a little faded. */
+  filter: sepia(0.3) saturate(0.85) contrast(1.05);
+}
+/* Conductor's punch, through the stub. */
+.wk-c-punch {
+  position: absolute;
+  top: 12px;
+  left: 96px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #050505;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.wk-c-stamp {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-14deg);
+  padding: 8px 12px;
+  border: 3px solid #9a1a1a;
+  border-radius: 4px;
+  background: rgba(244, 232, 200, 0.82);
+  font-family: var(--font-pixel), monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: #9a1a1a;
+  pointer-events: none;
+}
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 1024px) {
+  /* A: hub on the left rail, signs stacked beside it. */
+  .wk-a-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "hub" "a" "b" "c" "d";
+    row-gap: 18px;
+  }
+  .wk-a-cell.area-a,
+  .wk-a-cell.area-b,
+  .wk-a-cell.area-c,
+  .wk-a-cell.area-d {
+    width: auto;
+    justify-self: stretch;
+    margin-left: 52px;
+  }
+  .wk-a-sign {
+    width: 100%;
+  }
+  .wk-a-hub {
+    flex-direction: row;
+    justify-self: start;
+    margin: 0 0 8px;
+  }
+  .wk-a-hub-label {
+    order: 1;
+  }
+  .wk-a-hub-ring {
+    width: 40px;
+    height: 40px;
+    border-width: 7px;
+    box-shadow:
+      0 0 0 3px var(--accent),
+      0 0 18px rgba(191, 87, 0, 0.5);
+  }
+
+  /* B: two posters a row. */
+  .wk-b-wall {
+    padding: 20px 18px 34px;
+  }
+  .wk-b-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+
+  /* C: one ticket a row. */
+  .wk-c-fan {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 600px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-a-roundel {
+    width: 64px;
+    height: 64px;
+    border-width: 5px;
+  }
+  .wk-a-sign {
+    gap: 14px;
+    padding: 14px;
+  }
+  .wk-a-name {
+    font-size: 13px;
+  }
+
+  /* Phones: a swipe strip, next bill peeking in, instead of four
+     full posters stacked down the page. */
+  .wk-b-wall {
+    padding: 18px 0 30px;
+  }
+  .wk-b-row {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 14px 24px 18px;
+    scrollbar-width: none;
+  }
+  .wk-b-row::-webkit-scrollbar {
+    display: none;
+  }
+  .wk-b-slot {
+    flex: 0 0 78%;
+    scroll-snap-align: center;
+  }
+  .wk-b-swipe {
+    display: block;
+    margin: 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--text-muted);
+  }
+  .wk-b-sign {
+    font-size: 10px;
+  }
+
+  .wk-c-ticket {
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .wk-c-stub {
+    grid-row: 1 / span 2;
+    padding: 12px 6px;
+  }
+  .wk-c-logo {
+    width: 58px;
+    height: 58px;
+    padding: 7px;
+  }
+  .wk-c-art {
+    grid-column: 2;
+    aspect-ratio: 16 / 7;
+    border-left: 0;
+    border-top: 2px dotted rgba(80, 50, 20, 0.45);
+  }
+  .wk-c-punch {
+    left: 70px;
+  }
+  .wk-c-name {
+    font-size: 14px;
+  }
+  /* Over the picture strip, clear of the copy. */
+  .wk-c-stamp {
+    top: auto;
+    bottom: 8%;
+    right: 8%;
+    transform: rotate(-12deg);
+    font-size: 10px;
+  }
+}

@@ -8,6 +8,7 @@ import LineSection from "@/components/line/LineSection";
 import Footer from "@/components/layout/Footer";
 import { getAllPosts } from "@/lib/mdx";
 import { getAllProjects } from "@/lib/projects";
+import { getWorkItems, parseWorkVariant } from "@/lib/work";
 
 // Page composition follows the original design spec:
 // - <div className="train-stage"> is sticky at the top of the viewport.
@@ -17,9 +18,18 @@ import { getAllProjects } from "@/lib/projects";
 //
 // Sections inside <main> get appended in Phase B (about, dispatches, line, footer).
 
-export default function Home() {
+// ?work=a|b|c picks the current-work design at the top of the Line, so the
+// variants can be compared on a preview. No param: the default in lib/work.
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const { work } = await searchParams;
   const posts = getAllPosts();
   const projects = getAllProjects();
+  const workItems = getWorkItems();
+  const workVariant = parseWorkVariant(work);
   return (
     <>
       <Nav />
@@ -42,7 +52,7 @@ export default function Home() {
       >
         <AboutSection />
         <DispatchesSection posts={posts} />
-        <LineSection projects={projects} />
+        <LineSection projects={projects} workItems={workItems} workVariant={workVariant} />
         <Footer />
       </main>
     </>
