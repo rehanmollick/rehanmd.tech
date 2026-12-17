@@ -10,6 +10,10 @@ import DispatchCard from "./DispatchCard";
 
 const PER_WALL = 9;
 const NEW_DISPATCH_TILE = "__add__";
+const WALL_HEIGHT_BY_ROWS: Record<number, number> = { 1: 480, 2: 640, 3: 760 };
+// The coming-soon tile is a small pinned card, not a full-size dispatch.
+const TILE_W = 250;
+const TILE_H = 180;
 
 interface Props {
   posts: BlogPostMeta[];
@@ -29,10 +33,16 @@ export default function DispatchesSection({ posts }: Props) {
   const [currentWall, setCurrentWall] = useState(0);
   const total = walls.length;
 
+  // With one wall, size it to the rows it actually uses so a short wall
+  // doesn't read as an empty one. Paged walls keep the full 3-row height so
+  // the track doesn't jump as you slide between them.
+  const rows = total > 1 ? 3 : Math.max(1, Math.ceil(walls[0].length / 3));
+  const wallHeight = WALL_HEIGHT_BY_ROWS[rows];
+
   const layouts = useMemo(
-    () => walls.map((w) => organicLayout(w.length)),
+    () => walls.map((w) => organicLayout(w, rows)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [posts.length],
+    [posts.length, rows],
   );
 
   return (
@@ -84,6 +94,7 @@ export default function DispatchesSection({ posts }: Props) {
           </p>
         </div>
 
+        {total > 1 && (
         <div
           className="dispatches-controls font-mono"
           style={{
@@ -119,13 +130,14 @@ export default function DispatchesSection({ posts }: Props) {
             ▶
           </WallNavBtn>
         </div>
+        )}
       </header>
 
       <div
         className="wall-viewport"
         style={{
           position: "relative",
-          height: 760,
+          height: wallHeight,
           overflow: "hidden",
           background:
             "linear-gradient(to right, transparent 0 48%, var(--brick-mortar) 48% 52%, transparent 52% 100%), repeating-linear-gradient(to bottom, var(--brick-a) 0, var(--brick-a) 44px, var(--brick-mortar) 44px, var(--brick-mortar) 48px, var(--brick-b) 48px, var(--brick-b) 92px, var(--brick-mortar) 92px, var(--brick-mortar) 96px)",
@@ -242,7 +254,9 @@ export default function DispatchesSection({ posts }: Props) {
                     />
                   );
                 })}
-                {wi === 0 && <ReadThisCallout />}
+                {wi === 0 && layouts[0][0] && wallItems[0] !== NEW_DISPATCH_TILE && (
+                  <ReadThisCallout anchor={layouts[0][0]} />
+                )}
               </div>
             </div>
           ))}
@@ -293,11 +307,7 @@ function WallNavBtn({
 
 // Public-facing "end of stream" placeholder — same striped paper as the
 // prototype's admin tile but with no link and no plus glyph.
-function ComingSoonTile({
-  layout,
-}: {
-  layout: { x: number; y: number; w: number; h: number; tilt: number; z: number };
-}) {
+function ComingSoonTile({ layout }: { layout: Layout }) {
   return (
     <div
       aria-hidden
@@ -325,7 +335,7 @@ function ComingSoonTile({
         <div style={{ fontSize: 28, lineHeight: 1, color: "var(--accent-dim)" }}>
           ◉
         </div>
-        <div style={{ fontSize: 13, letterSpacing: "0.2em", marginTop: 10 }}>
+        <div style={{ fontSize: 12, letterSpacing: "0.2em", marginTop: 10, lineHeight: 1.7 }}>
           MORE COMING SOON
         </div>
       </div>
@@ -338,15 +348,16 @@ function ComingSoonTile({
 // Sticky-note annotation sitting at the lower-right of the first dispatch card.
 // Arrow points up-and-left from the placard back to the card. Sits inside the
 // first wall only.
-function ReadThisCallout() {
+function ReadThisCallout({ anchor }: { anchor: Layout }) {
   return (
     <div
       aria-hidden
       className="read-this-callout"
       style={{
         position: "absolute",
-        top: "38%",
-        left: "27%",
+        // Lower-right of the first card, whatever its size and position.
+        top: `calc(${anchor.y}% + ${Math.round(anchor.h * 0.86)}px)`,
+        left: `calc(${anchor.x}% + ${Math.round(anchor.w * 0.72)}px)`,
         zIndex: 20,
         pointerEvents: "none",
         display: "flex",
@@ -465,36 +476,49 @@ function WallMapDecoration() {
   );
 }
 
-// organicLayout — verbatim from the original prototype.
+interface Layout {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  tilt: number;
+  z: number;
+}
+
+// organicLayout: from the original prototype, plus two tweaks for short
+// walls. A wall with a single row centres its cards instead of leaving the
+// right two-thirds empty, and the coming-soon tile is sized as a small
+// pinned card sitting level with the middle of the row.
 // Deterministic seed via Math.sin(i * 73.13) gives reproducible jitter per index.
-function organicLayout(n: number) {
+function organicLayout(items: unknown[], rows: number): Layout[] {
+  const n = items.length;
   const cells: { r: number; c: number }[] = [];
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 3; c++) cells.push({ r, c });
   }
-  const positions: {
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-    tilt: number;
-    z: number;
-  }[] = [];
+  const positions: Layout[] = [];
   const seed = (i: number) => (Math.sin(i * 73.13) + 1) / 2;
+  const centred = rows === 1 && n < 3;
+  const rowPct = 96 / rows;
   for (let i = 0; i < n; i++) {
     const cell = cells[i % 9];
-    const baseX = 6 + cell.c * 30;
-    const baseY = 4 + cell.r * 32;
+    const isTile = items[i] === NEW_DISPATCH_TILE;
+    const startX = centred ? 50 - (n * 30) / 2 + 2 : 6;
+    const baseX = startX + cell.c * 30;
+    const baseY = 4 + cell.r * rowPct;
     const jx = (seed(i * 2) - 0.5) * 6;
     const jy = (seed(i * 2 + 1) - 0.5) * 5;
-    const w = 320 + Math.round(seed(i * 3) * 60);
-    const h = 250 + Math.round(seed(i * 4) * 55);
-    // Force every card to have a visible, distinct tilt — minimum 3° magnitude,
+    const w = isTile ? TILE_W : 320 + Math.round(seed(i * 3) * 60);
+    const h = isTile ? TILE_H : 250 + Math.round(seed(i * 4) * 55);
+    // Force every card to have a visible, distinct tilt: minimum 3° magnitude,
     // sign alternates by index so adjacent cards lean opposite ways.
     const raw = seed(i * 5 + 1) - 0.5;
     const sign = i % 2 === 0 ? 1 : -1;
     const tilt = sign * (3 + Math.abs(raw) * 12);
-    positions.push({ x: baseX + jx, y: baseY + jy, w, h, tilt, z: i + 1 });
+    // The tile sits a little lower so it lines up with the middle of the card
+    // beside it rather than its top edge.
+    const y = baseY + jy + (isTile ? 12 : 0);
+    positions.push({ x: baseX + jx, y, w, h, tilt, z: i + 1 });
   }
   return positions;
 }

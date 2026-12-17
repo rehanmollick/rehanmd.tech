@@ -8,7 +8,7 @@
 eyebrow: PASSENGER PROFILE
 titleLine1: Md Rehan
 titleLine2: Mollick
-tagline: Computer Science @ UT Austin. Hook 'em 🤘🤘🤘
+tagline: Software Engineer · CS @ UT Austin. Hook 'em 🤘🤘🤘
 
 bio: >-
   I'm fascinated by technology and its layers of abstraction: how something
@@ -47,12 +47,12 @@ tech:
     - A 3D portfolio (this site)
 
 
-# 4 sidebar widgets — each has a label + big text + optional small line.
+# 4 sidebar widgets: each has a label + big text + optional small line.
 widgets:
   currentProject:
     label: ◉ CURRENTLY WORKING ON
-    big: "Putting myself out there"
-    small: "New tech · New people · New things"
+    big: "Shipping at BetterCampus"
+    small: "Plus IEX Devs · Trevlyn · a freelance build"
   nowPlaying:
     label: ♫ NOW PLAYING
     big: "Fashion Killa · A$AP Rocky"
@@ -63,10 +63,10 @@ widgets:
     small: "There's so much out there"
   win:
     label: ▣ RECENT WIN
-    big: "Got into YC Startup School"
-    small: "Plus a Claude Builder Hackathon win"
+    big: "1st place, Hack the Waveform"
+    small: "Her Baseline · Sensor Bio x Silicon Hills Project"
 
-# Photo strip — exactly 4 tiles. Set `src` to a filename in this folder
+# Photo strip: exactly 4 tiles. Set `src` to a filename in this folder
 # (e.g. `photo-01.jpg`); leave null for striped placeholder.
 photos:
   - { src: one.webp, caption: PHOTO · 01 }
@@ -74,11 +74,16 @@ photos:
   - { src: 3.webp, caption: PHOTO · 03 }
   - { src: four.webp, caption: PHOTO · 04 }
 
-factsLabel: ""
-facts: []
+factsLabel: WINS
+facts:
+  - 1st place · Hack the Waveform
+  - Most Creative · Texas Claude Builder Club Hackathon
+  - MLH Solana grant
+  - Apple Swift Student Challenge
+  - Best Design · Texas Convergent Demo Day
 
 footer:
-  left: POSTED · MARCH 2026 · DO NOT REMOVE
+  left: POSTED · DECEMBER 2026 · DO NOT REMOVE
   stamp: |-
     VERIFIED
     STATIONMASTER
@@ -89,6 +94,6 @@ header:
   authority: ◉ ORANGE LINE TRANSIT AUTHORITY
   closeLabel: ✕ CLOSE [ESC]
 
-# THE LINKS row — leave [] for none.
+# THE LINKS row: leave [] for none.
 links: []
 ---
