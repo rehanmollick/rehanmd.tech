@@ -36,13 +36,14 @@ export type WorkVariant = "posters" | "pinboard" | "departures";
 /** The variant shown when there is no ?work= param. */
 export const DEFAULT_WORK_VARIANT: WorkVariant = "pinboard";
 
+// ?work=a|b|c (or the names) picks the design.
 const ALIASES: Record<string, WorkVariant> = {
-  posters: "posters",
+  a: "pinboard",
   b: "posters",
+  c: "departures",
   pinboard: "pinboard",
-  pins: "pinboard",
+  posters: "posters",
   departures: "departures",
-  board: "departures",
 };
 
 export function parseWorkVariant(v: string | string[] | undefined): WorkVariant {
