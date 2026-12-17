@@ -100,10 +100,13 @@ src/
       StationMarker.tsx              Node + sign on the line
       PlaqueMedia.tsx                Image / video slide
       Terminus.tsx                   End-of-line marker
-      next/
-        LightboxAd.tsx               CRT television at the top of the Line: "now showing" where I work (id="work")
-        copy.ts                      Its plain-English copy: the four work items + contact links
-        next.css                     Its scoped styles
+      work/                          Current work, top of the Line (id="work"), three variants
+        WorkSection.tsx              Picks the variant from ?work=a|b|c
+        WorkInterchange.tsx          a: four coloured lines branch off where the Orange Line ends
+        WorkPosters.tsx              b: wheatpasted posters, freelance as a tear-off flyer (default)
+        WorkTickets.tsx              c: ticket stubs, freelance as an open return
+        WorkShared.tsx               Image slot, logo slot, copy-email hook, line anchor
+        work.css                     Styles for all three
       Lightbox.tsx                   Click a plaque image → fullscreen
     three/                           3D scene (R3F + postprocessing)
       HeroScene.tsx                  Wraps the Canvas + scene
@@ -125,8 +128,12 @@ src/
       Footer.tsx                     Bouncing "LET'S DO IT." + contact links
     icons/
       GithubIcon.tsx                 Custom inline SVG (lucide not used)
+  archive/
+    crt-tv/                          Retired CRT television (not imported anywhere; see its README)
   lib/
     about.ts                         Loads + parses public/about/about.md
+    work.ts                          Current-work items + image lookup in public/work/ (server only: uses fs)
+    workShared.ts                    Client-safe half: WorkItem type, WORK_EMAIL, variant parsing + default
     mdx.ts                           Discovers + loads dispatches
     projects.ts                      Discovers + loads projects
   styles/
@@ -152,8 +159,8 @@ Order in `src/app/page.tsx`: hero, About (the poster), Dispatches, The Line, foo
 
 1. **Hero (R3F)**: fullscreen subway interior, dust particles, animated tunnel lights, LED ticker, and the name poster on the wall (clicking opens the welcome popup with contact info), scroll cue at the bottom. The poster is a canvas texture in `PosterFrame.tsx`: drawn at 2x with big type (name, "Software Engineer", three links) and anisotropic filtering, because it sits at an angle and only covers ~330px of a desktop screen. Keep any new text on it that big.
 2. **About**: the "WHO IS THIS GUY?" poster (`EnvelopePoster`) with an orange "TAP TO READ" placard. Clicking opens the `BulletinModal` (section 7).
-3. **Dispatches**: brick-wall corkboard. Up to 9 cards per wall, paginated. With a single wall, the wall sizes itself to the rows it uses (480 / 640 / 760 px for 1 / 2 / 3 rows), a short row is centred, and the WALL n/n pager is hidden. A small striped "MORE COMING SOON" card sits after the posts (the user wants it kept). The orange "Read this too!" tag anchors to the first card's lower-right corner. Each card opens a `NewspaperReader` modal with MDX content.
-4. **The Line**: vertical metro line with the projects as stations. Opens with an old CRT television (`next/LightboxAd`) showing "Where I work right now": BetterCampus, IEX Devs, Trevlyn, Freelance, in a 2x2 grid (one column on phones), each with a role chip and a link where there is one. Ticket buttons copy the email and open LinkedIn. The nav's WORK link scrolls here. The drawn line runs straight up into the panel's bottom edge (a zero-size `.line-anchor` inside the panel wrapper is the path's first point). Each project is a `StationPlaque` with the line node in the middle column. Ends with a `Terminus`.
+3. **Dispatches**: brick-wall corkboard. Up to 9 cards per wall, paginated. With a single wall, the wall sizes itself to the rows it uses (480 / 640 / 760 px for 1 / 2 / 3 rows), a short row is centred, and the WALL n/n pager is hidden. After the posts sits a small newsprint slip, "The Platform Gazette · Issue Nº 02 · At the printers" (the number is posts + 1), so a short wall reads as a paper between issues. The orange "Read this too!" tag only appears once there are two or more dispatches; it anchors to the first card's lower-right corner. Each card opens a `NewspaperReader` modal with MDX content.
+4. **The Line**: vertical metro line with the projects as stations. Opens with the current-work section (`line/work/`): BetterCampus, IEX Devs, Trevlyn, Freelance. Each item is a picture or logo slot, a link out, a role in a few words and at most one short line: GitHub and LinkedIn carry the long versions, so this section shows rather than restates. Freelance always reads as an invitation with a direct way to email (copy button + mailto). Three designs are built and switchable with `?work=a|b|c` (default `b`, set in `workShared.ts`): a = interchange, b = platform posters, c = ticket stubs. Phones: a stacks signs beside the rail, b becomes a swipe strip, c stacks tickets. The nav's WORK link scrolls here. Each variant renders the zero-size `.line-anchor` the drawn line starts from: the hub on the interchange, 8px inside the bottom edge on the others. Each project is a `StationPlaque` with the line node in the middle column. Ends with a `Terminus`.
 5. **Footer**: bouncing "LET'S DO IT." headline with staggered animation, contact links underneath (GitHub, LinkedIn, UT EMAIL, GMAIL: both emails copy to clipboard on click).
 
 **Station order**: `featured: true` projects first (newest first among them), then everything else newest first. Station numbers count down from the top. Currently featured: Her Baseline (12), Trevlyn (11), Karmen Playground (10). A new "newest" project needs `featured: true` to land on top.
@@ -165,7 +172,7 @@ This is the most-iterated section. Final shape:
 - **Header**: passenger-profile eyebrow, big pixel-font name, italic tagline
 - **Main column (left)**: `About` paragraph + `How I Build` philosophy paragraph + `AFK` thesis paragraph
 - **Sidebar (right)**: 4 stacked widget cards:
-  - `◉ CURRENTLY WORKING ON`: Shipping at BetterCampus, plus IEX Devs, Trevlyn and a freelance build
+  - (`◉ CURRENTLY WORKING ON` is off: the work section on the Line covers it. It still renders if about.md sets it.)
   - `♫ NOW PLAYING` (with animated equalizer bars). The user asked to keep the current song.
   - `▣ RECENT WIN`: 1st place, Hack the Waveform
   - (standalone below the win card) **YC Startup School 2026 ticket stub**: orange ticket image, tilted, pinned with amber tape
@@ -176,7 +183,7 @@ This is the most-iterated section. Final shape:
   - Each pin has a black dotted leader line to its compact L5-style label chip
   - Title: "All the places I've lived." Header meta: "≈ 13,500 MI / 3 COUNTRIES · 8 STOPS"
 - **Photo strip**: 4 polaroid tiles (one.webp, two.webp, 3.webp, four.webp) with random rotations
-- **WINS strip** (`BulletinFacts`, from `factsLabel` / `facts` in about.md): the five wins as a dark band
+- **WINS** (`BulletinFacts`, from `factsLabel` / `facts` in about.md): the five wins as rubber-stamp impressions on the paper. Write each as "Headline · issuer"; the part before the first " · " is stamped large.
 - **Modal footer**: posted date (bump it whenever the bulletin changes) + VERIFIED STATIONMASTER stamp + station
 
 ## 8. What's been built (status: shippable)
@@ -187,7 +194,7 @@ This is the most-iterated section. Final shape:
 | Wheatpaste poster + welcome modal | Done. Orange `TAP TO READ` placard. Emails copy to clipboard. |
 | The Line (projects) | Done. 12 stations, newest is Her Baseline. The TV on top is the work section. |
 | Dispatches | Done. 1 dispatch live (`building-rehanmd-tech`). Single-wall layout sizes to its content; `Read this too!` callout points at it. |
-| About modal | Done. `BulletinAtlas`, 4 portrait photos, YC ticket stub, WINS strip. Content current as of December 2026. |
+| About modal | Done. `BulletinAtlas`, 4 portrait photos, YC ticket stub, WINS stamps. Content current as of December 2026. |
 | Footer | Done. Bouncing title, 4 contact links, emails copy to clipboard. |
 
 ## 9. What still needs work (ship checklist)
@@ -196,9 +203,14 @@ This is the most-iterated section. Final shape:
 
 1. ~~Image optimization~~: done, everything in `public/about/` is WebP.
 
-2. **Add real images / videos to project cards.** FlightSense, HackRadar, Mp3 Player, QuantForge and SplitPay Escrow still have no slides. Drop real screenshots / videos into each project folder and update the frontmatter `slides:` array. See an existing project's frontmatter for the slide shape.
+2. ~~Add real images to project cards~~: every station has slides now. Each project.md has a comment saying how its pictures were captured (live site, local run, emulator).
 
-3. **Verify the one dispatch.** (Read during the December 2026 refresh; nothing stale.) `public/dispatches/building-rehanmd-tech/dispatch.mdx` is the only published dispatch. Read it end-to-end and confirm the date, sections list, and links are all current.
+3. **Work section images.** Drop files into `public/work/<id>/` and they're picked up automatically; until then each slot shows that folder's labeled `placeholder.svg`:
+   - `logo.svg` / `logo.png` / `logo.webp`: square mark, 512x512, transparent background
+   - `shot.webp` / `shot.jpg` / `shot.png`: screenshot or photo, 1600x1000 (16:10)
+   - Needed: bettercampus (logo + shot), iexdevs (logo + shot), trevlyn (logo; shot optional, falls back to its Line screenshot), freelance (shot; logo optional)
+
+4. **Verify the one dispatch.** (Read during the December 2026 refresh; nothing stale.) `public/dispatches/building-rehanmd-tech/dispatch.mdx` is the only published dispatch. Read it end-to-end and confirm the date, sections list, and links are all current.
 
 4. ~~Deploy to Vercel~~ and ~~hook up the domain~~: done. Pushing `main` deploys; https://rehanmd.tech serves it.
 
@@ -279,3 +291,11 @@ If you're picking the project up after a long pause, run `npx tsc --noEmit` firs
 - Dispatches wall tightened (section 6).
 - Hero poster rewritten for legibility; title and metadata say Software Engineer; share image retaken.
 - Audit: colour utilities fixed (welcome popup and wordmark), nav glyphs no longer clipped, desktop nav scrim, WORK nav link, bulletin stamp fits its ring, em dashes out of all visible copy.
+
+### Follow-up on the same branch
+
+- The TV was retired and archived in `src/archive/crt-tv/` (with a README). Reason: it restated the GitHub README. Reuse it by importing `LightboxAd` from there and swapping its copy.
+- Replaced by the current-work section at the top of the Line, in three switchable variants (section 6).
+- Every station on the Line has pictures (QuantForge live run, SplitPay live on Sepolia, HackRadar on a real scan DB, FlightSense on its demo data, Mp3 Player on an emulator).
+- Redundancy pass: the bulletin tagline went back to the user's original line (no title), CURRENTLY WORKING ON was dropped, wins became stamps, the footer credit lost its stack list, and Trevlyn's station dropped its role chip.
+- Dispatches: next-issue slip instead of "more coming soon", and "Read this too!" only appears once there are two posts.
