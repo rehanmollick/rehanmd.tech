@@ -56,7 +56,7 @@ terminal:
     - "[00:34] engines: SCS-CN · LP3 · Froehlich"
     - "[00:41] composite 7/10 · tier HIGH"
     - "[00:41] ! levee-protected parcel flagged"
-    - "$ trevlyn brief --generate  # 11-page PE brief"
+    - "$ trevlyn brief --generate  # Pre-Engineering Brief, PDF"
 # Order is deliberate: the landing shot is edge-to-edge and states the product
 # in one frame, so it reads at thumbnail size. The two cropped panels sit
 # behind it where the lightbox can do them justice.

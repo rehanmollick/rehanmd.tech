@@ -37,4 +37,10 @@ terminal:
     - "[06:05] ✓ delivered to inbox"
     - "[06:05] scraper health: 25/25 ok · 88 tests green"
     - "$ hackradar ask \"rerun with a focus on devtools\""
+# Captured from the V2 dashboard running locally against a real scan
+# database from April 2026 (scan #6: 1,377 items found, 641 scored).
+slides:
+  - { src: latest-scan.webp, alt: "HackRadar V2 dashboard, latest scan: 641 items scored from 1,377 raw across a two-month window, filterable by category, with the top find (microsoft/AgentRx) scored 10 out of 10 on use, innovation, niche and wow, and a plain-English breakdown of what the tech does." }
+  - { src: find.webp, alt: "A second high-conviction HackRadar find, a benchmark for adversarial attacks on multimodal LLM moderation, with its scores, source, what the tech does, key capabilities and brainstormed hackathon directions." }
+  - { src: source-health.webp, alt: "HackRadar source health: each of the 25 scrapers with its status, consecutive failures, total runs and last error, so a silently broken scraper shows up." }
 ---

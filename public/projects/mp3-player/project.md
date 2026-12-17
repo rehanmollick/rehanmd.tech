@@ -26,4 +26,8 @@ techStack:
     reason: Type-safe wrapper so JS never has to think about Java's calling conventions.
   - name: React Native Native Modules API
     reason: The actual JS ↔ Java bridge. @ReactMethod on Java, NativeModules on JS.
+# Built and run on an Android emulator (API 36), playing a test tone from
+# /sdcard/Download through the custom Java MediaPlayer module.
+slides:
+  - { src: player.webp, alt: "Mp3 Player on Android, two screens: ready to play test.mp3 from the Downloads folder, then playing it with the progress bar at 0:19 of 0:45 and the status reporting 'Started playing' back from the native Java module." }
 ---
