@@ -1,4 +1,4 @@
-# rehanmd.tech — Project Summary
+# rehanmd.tech: Project Summary
 
 The single source of truth for this codebase. Read this first if you're picking up the project (new AI assistant, new dev, future-you in six months). Replaces the old `summary.md` / `summary2.md` handoff docs.
 
@@ -6,7 +6,7 @@ The single source of truth for this codebase. Read this first if you're picking 
 
 ## 1. Who this site is for
 
-**Md Rehan Mollick** — 18-year-old CS student at UT Austin, turning 19 on 2026-05-31. Lived in a string of places before landing in Texas:
+**Md Rehan Mollick**, 19, Software Engineer, CS @ UT Austin. Never show a graduation date anywhere on the site. Lived in a string of places before landing in Texas:
 
 | # | Stop | Region |
 |---|---|---|
@@ -18,6 +18,19 @@ The single source of truth for this codebase. Read this first if you're picking 
 | 6 | Great Bend, Kansas | |
 | 7 | Dallas, Texas | |
 | 8 | Austin, Texas | Current home (78712, UT Austin CS) |
+
+### Current work (as of December 2026)
+
+The site states these facts and nothing beyond them. If something isn't listed here, ask instead of inventing it.
+
+| Where | Role | What the site may say |
+|---|---|---|
+| BetterCampus (bettercampus.com) | Software Engineer, since Oct 2026 | Chrome extension used by 2M+ students. 60 PRs merged so far, across the whole product. No internal details. |
+| IEX Devs (iexdevs.com) | Software Engineer | UT Austin student-run dev agency. Building a HIPAA-compliant mobile app for a health client. The client's name is confidential. |
+| Trevlyn (trevlyn.ai) | Co-founder and CTO, sole engineer | Flood-risk score for any U.S. address from 6 federal datasets. Was called Freshet; the rename is done everywhere. |
+| Freelance | Client work | Real-time Twitch chat-to-highlights tool: 1.5 s median latency, 1,000+ tests, an eval set that raised the LLM scorer's recall from 17% to 30%. No client name, no streamer names, no price, no link. |
+
+Wins: 1st place, Hack the Waveform (Sensor Bio x Silicon Hills Project, Dec 4 to 6, 2026, team of three, for Her Baseline); Most Creative, Texas Claude Builder Club Hackathon; MLH Solana grant; Apple Swift Student Challenge; Best Design, Texas Convergent Demo Day.
 
 Contact: `rehanmollick07@gmail.com` (main), `rehanmollick07@utexas.edu` (school), [github.com/rehanmollick](https://github.com/rehanmollick), [linkedin.com/in/rehanmollick](https://www.linkedin.com/in/rehanmollick/).
 
@@ -79,7 +92,7 @@ src/
       DispatchesSection.tsx          Brick wall of paginated dispatch cards
       DispatchCard.tsx               Single card
       NewspaperReader.tsx            Modal reader styled like a newspaper
-    line/                            "The Line" — projects as a metro line
+    line/                            "The Line": projects as a metro line
       LineSection.tsx                Outer section
       LineHeading.tsx                Title + chip
       MetroTrack.tsx                 The vertical line itself
@@ -88,8 +101,8 @@ src/
       PlaqueMedia.tsx                Image / video slide
       Terminus.tsx                   End-of-line marker
       next/
-        LightboxAd.tsx               CRT television at the top of the Line playing the what's-next ad
-        copy.ts                      Its plain-English copy + contact links
+        LightboxAd.tsx               CRT television at the top of the Line: "now showing" where I work (id="work")
+        copy.ts                      Its plain-English copy: the four work items + contact links
         next.css                     Its scoped styles
       Lightbox.tsx                   Click a plaque image → fullscreen
     three/                           3D scene (R3F + postprocessing)
@@ -119,28 +132,31 @@ src/
   styles/
     globals.css                      Design tokens + all custom CSS
 
-aboutEdit.md                         User's freeform draft pad, repo root — NOT in public/ (see workflow)
+aboutEdit.md                         User's freeform draft pad, repo root: NOT in public/ (see workflow)
 
 public/
   about/
     about.md                         Bulletin frontmatter (bio, widgets, etc.)
-    one.png two.png 3.png four.png   Portrait photos (referenced from about.md)
-    yc-ticket.png                    YC Startup School ticket stub
+    one.webp two.webp 3.webp four.webp   Portrait photos (referenced from about.md)
+    yc-ticket.webp                   YC Startup School ticket stub
   projects/<id>/project.md           Each project's frontmatter + slides
   dispatches/<slug>/dispatch.mdx     Each blog post
 
-YC.png                               (deleted; ticket lives in public/about/)
 README.md                            Project intro + quickstart
 Summary.md                           ← you are here
 ```
 
 ## 6. The page, top to bottom
 
-1. **Hero (R3F)** — fullscreen subway interior, dust particles, animated tunnel lights, LED ticker, wheatpaste poster on the wall (clicking opens the welcome modal with contact info), scroll cue at the bottom.
-2. **The Line** — vertical metro line laying out the projects as stations. Opens with an old CRT television (`next/LightboxAd`) playing an ad that says, in plain words, what's next: looking for a startup to join, freelance app work in progress, open to UGC video. Ticket buttons copy the email / open LinkedIn. The drawn line runs straight up into the panel's bottom edge (a zero-size `.line-anchor` inside the panel wrapper is the path's first point). Each project is a `StationPlaque` (card) with the line node in the middle column. Ends with a `Terminus`.
-3. **Dispatches** — brick-wall corkboard. Up to 9 cards per wall, paginated. Each card opens a `NewspaperReader` modal with MDX content. A small orange "Read this too!" sticky callout points at the first dispatch with a hand-drawn looped arrow.
-4. **About** — triggered from the wheatpaste poster (`EnvelopePoster`). An orange "TAP TO READ" placard sits on the poster. Clicking opens the `BulletinModal` — a vintage transit-authority bulletin laying out bio, philosophy, sidebar widgets, the atlas spread, photos, and a footer.
-5. **Footer** — bouncing "LET'S DO IT." headline with staggered animation, contact links underneath (GitHub, LinkedIn, UT EMAIL, GMAIL — both emails copy to clipboard on click).
+Order in `src/app/page.tsx`: hero, About (the poster), Dispatches, The Line, footer.
+
+1. **Hero (R3F)**: fullscreen subway interior, dust particles, animated tunnel lights, LED ticker, and the name poster on the wall (clicking opens the welcome popup with contact info), scroll cue at the bottom. The poster is a canvas texture in `PosterFrame.tsx`: drawn at 2x with big type (name, "Software Engineer", three links) and anisotropic filtering, because it sits at an angle and only covers ~330px of a desktop screen. Keep any new text on it that big.
+2. **About**: the "WHO IS THIS GUY?" poster (`EnvelopePoster`) with an orange "TAP TO READ" placard. Clicking opens the `BulletinModal` (section 7).
+3. **Dispatches**: brick-wall corkboard. Up to 9 cards per wall, paginated. With a single wall, the wall sizes itself to the rows it uses (480 / 640 / 760 px for 1 / 2 / 3 rows), a short row is centred, and the WALL n/n pager is hidden. A small striped "MORE COMING SOON" card sits after the posts (the user wants it kept). The orange "Read this too!" tag anchors to the first card's lower-right corner. Each card opens a `NewspaperReader` modal with MDX content.
+4. **The Line**: vertical metro line with the projects as stations. Opens with an old CRT television (`next/LightboxAd`) showing "Where I work right now": BetterCampus, IEX Devs, Trevlyn, Freelance, in a 2x2 grid (one column on phones), each with a role chip and a link where there is one. Ticket buttons copy the email and open LinkedIn. The nav's WORK link scrolls here. The drawn line runs straight up into the panel's bottom edge (a zero-size `.line-anchor` inside the panel wrapper is the path's first point). Each project is a `StationPlaque` with the line node in the middle column. Ends with a `Terminus`.
+5. **Footer**: bouncing "LET'S DO IT." headline with staggered animation, contact links underneath (GitHub, LinkedIn, UT EMAIL, GMAIL: both emails copy to clipboard on click).
+
+**Station order**: `featured: true` projects first (newest first among them), then everything else newest first. Station numbers count down from the top. Currently featured: Her Baseline (12), Trevlyn (11), Karmen Playground (10). A new "newest" project needs `featured: true` to land on top.
 
 ## 7. The about modal in detail
 
@@ -149,18 +165,19 @@ This is the most-iterated section. Final shape:
 - **Header**: passenger-profile eyebrow, big pixel-font name, italic tagline
 - **Main column (left)**: `About` paragraph + `How I Build` philosophy paragraph + `AFK` thesis paragraph
 - **Sidebar (right)**: 4 stacked widget cards:
-  - `◉ CURRENTLY WORKING ON`
-  - `♫ NOW PLAYING` (with animated equalizer bars)
-  - `▣ RECENT WIN`
-  - (standalone below the win card) **YC Startup School 2026 ticket stub** — orange ticket image, tilted, pinned with amber tape
+  - `◉ CURRENTLY WORKING ON`: Shipping at BetterCampus, plus IEX Devs, Trevlyn and a freelance build
+  - `♫ NOW PLAYING` (with animated equalizer bars). The user asked to keep the current song.
+  - `▣ RECENT WIN`: 1st place, Hack the Waveform
+  - (standalone below the win card) **YC Startup School 2026 ticket stub**: orange ticket image, tilted, pinned with amber tape
 - **`BulletinAtlas`** (full-width below): two-plate atlas spread
   - Plate I (left, narrow): East Asia. Shows Dhaka and Tokyo with real country borders for CHINA/JAPAN/KOREA/INDIA, sea labels, route arcing from Dhaka to Tokyo to off-the-edge (suggesting the great-circle flight to NYC)
   - Plate II (right, wide): Continental USA. All 48 states with internal borders, Great Lakes visible as cream gaps with italic labels, route from Queens → Midland MI → Tampa FL → Great Bend KS → Dallas TX → Austin TX. Austin is the rust-colored terminus
   - Each route segment has built-in chevron arrows showing direction of travel
   - Each pin has a black dotted leader line to its compact L5-style label chip
   - Title: "All the places I've lived." Header meta: "≈ 13,500 MI / 3 COUNTRIES · 8 STOPS"
-- **Photo strip**: 4 polaroid tiles (one.png, two.png, 3.png, four.png) with random rotations
-- **Modal footer**: posted date stamp + station
+- **Photo strip**: 4 polaroid tiles (one.webp, two.webp, 3.webp, four.webp) with random rotations
+- **WINS strip** (`BulletinFacts`, from `factsLabel` / `facts` in about.md): the five wins as a dark band
+- **Modal footer**: posted date (bump it whenever the bulletin changes) + VERIFIED STATIONMASTER stamp + station
 
 ## 8. What's been built (status: shippable)
 
@@ -168,27 +185,27 @@ This is the most-iterated section. Final shape:
 |---|---|
 | 3D hero | Done. Subway interior, dust, lights, ticker all render. Postprocessing applied. |
 | Wheatpaste poster + welcome modal | Done. Orange `TAP TO READ` placard. Emails copy to clipboard. |
-| The Line (projects) | Done. All projects render as stations. No date under markers. No `ORANGE LINE` chip on cards. No legend. |
-| Dispatches | Done. 1 dispatch live (`building-rehanmd-tech`). Brick wall + pagination + reader work. `Read this too!` callout points at it. |
-| About modal | Done. New `BulletinAtlas` (real coastline + state borders, route with chevrons), 4 portrait photos, YC ticket stub. Currently-obsessed / shipped / free-time chip rows removed. |
+| The Line (projects) | Done. 12 stations, newest is Her Baseline. The TV on top is the work section. |
+| Dispatches | Done. 1 dispatch live (`building-rehanmd-tech`). Single-wall layout sizes to its content; `Read this too!` callout points at it. |
+| About modal | Done. `BulletinAtlas`, 4 portrait photos, YC ticket stub, WINS strip. Content current as of December 2026. |
 | Footer | Done. Bouncing title, 4 contact links, emails copy to clipboard. |
 
 ## 9. What still needs work (ship checklist)
 
 **Must do before going live:**
 
-1. **Image optimization.** The 4 portrait photos + YC ticket in `public/about/` total ~26 MB raw PNG. Convert to WebP (and downsize the largest ones) — could cut to under 3 MB without visible loss. The about modal currently has a hard-load cost on slow connections. Easiest path: use `cwebp` (`brew install webp`) or a Node script with `sharp`.
+1. ~~Image optimization~~: done, everything in `public/about/` is WebP.
 
-2. **Add real images / videos to project cards.** Most `public/projects/<id>/project.md` files reference placeholder slides. Drop real screenshots / videos into each project folder and update the frontmatter `slides:` array. See an existing project's frontmatter for the slide shape.
+2. **Add real images / videos to project cards.** FlightSense, HackRadar, Mp3 Player, QuantForge and SplitPay Escrow still have no slides. Drop real screenshots / videos into each project folder and update the frontmatter `slides:` array. See an existing project's frontmatter for the slide shape.
 
-3. **Verify the one dispatch.** `public/dispatches/building-rehanmd-tech/dispatch.mdx` is the only published dispatch. Read it end-to-end and confirm the date, sections list, and links are all current.
+3. **Verify the one dispatch.** (Read during the December 2026 refresh; nothing stale.) `public/dispatches/building-rehanmd-tech/dispatch.mdx` is the only published dispatch. Read it end-to-end and confirm the date, sections list, and links are all current.
 
 4. ~~Deploy to Vercel~~ and ~~hook up the domain~~: done. Pushing `main` deploys; https://rehanmd.tech serves it.
 
 **Nice-to-haves (post-launch):**
 - Atlas pin labels were hand-tuned in the design handoff. If you add a 9th stop, you'll need to add a pin in `BulletinAtlas.tsx` + Q-Bezier control points + a label `left/top%` (hand-eye, not algorithmic).
 - The `BulletinAtlas` data (stops, routes, header copy) is hardcoded inside the component. To change the route's wording or add a stop, edit `BulletinAtlas.tsx` directly. No frontmatter pipeline for that data.
-- `aboutEdit.md` workflow: user edits `aboutEdit.md` as a freeform dump pad, then says "polish my about" — the assistant cleans it and overwrites `about.md`. There's no automated sync, this is a manual workflow.
+- `aboutEdit.md` workflow: user edits `aboutEdit.md` as a freeform dump pad, then says "polish my about": the assistant cleans it and overwrites `about.md`. There's no automated sync, this is a manual workflow.
 - Add more dispatches. The wall is built for 9 per page with pagination; you have 1.
 
 ## 10. Hard rules (apply to every AI assistant working here)
@@ -197,7 +214,7 @@ These are codified preferences. Treat them as non-negotiable.
 
 1. **No em dashes.** Anywhere. Use a colon, period, parentheses, or middot. Apply to copy, atlas labels, dispatch text, anything.
 2. **No `Co-Authored-By: Claude` trailers** on commits. The user's git history is his own.
-3. **Commits in user voice** — short, direct, what + why. No AI-isms.
+3. **Commits in user voice**: short, direct, what + why. No AI-isms.
 4. **Don't run `npm run build` while the dev server is running.** They share `.next/` and the build clobbers dev. Use `npx tsc --noEmit` for type checks.
 5. **Slow down on commits.** Don't ship per-edit. Batch logical groups, ship periodically.
 6. **Voice over correctness.** When polishing user copy, preserve "smth", "ykwim", "lowk", lowercase, typos that feel intentional. Don't make it sound like marketing.
@@ -207,10 +224,10 @@ These are codified preferences. Treat them as non-negotiable.
 ## 11. Common edit workflows
 
 **To change about-modal copy:**
-- Open `aboutEdit.md` (repo root — deliberately outside `public/` so it never ships), edit freely (typos, em dashes, run-ons all fine — it's a dump pad)
+- Open `aboutEdit.md` (repo root: deliberately outside `public/` so it never ships), edit freely (typos, em dashes, run-ons all fine: it's a dump pad)
 - Tell the assistant "polish my about"
 - The assistant cleans it (strips em dashes, tightens voice) and overwrites `public/about/about.md`
-- The site reads fresh from disk on each request — no rebuild needed in dev
+- The site reads fresh from disk on each request: no rebuild needed in dev
 
 **To add a project to the Line:**
 - Create `public/projects/<new-id>/project.md` with the same frontmatter shape as existing files
@@ -231,9 +248,13 @@ These are codified preferences. Treat them as non-negotiable.
 
 **Domain:** `rehanmd.tech` is on the project and serving. DNS is at the registrar's nameservers (`*.orderbox-dns.com`) with `A @ -> 76.76.21.21` and `CNAME www -> cname.vercel-dns.com`. Vercel would rather host the zone itself (`ns1/ns2.vercel-dns.com`); switching nameservers at the registrar is the fix if the domain ever shows intermittent NXDOMAIN.
 
+**Previews:** push any other branch and Vercel builds a preview deploy. Content refreshes go on a branch (the December 2026 one was `refresh-dec-2026`), never straight to `main`.
+
 **Local dev:** `npm install && npm run dev` -> http://localhost:3000.
 **Type-check:** `npx tsc --noEmit` (never `npm run build` while dev is up: they share `.next/`).
 **Gotcha:** the dev server does not pick up edits to `.css` files reliably. Restart it after stylesheet changes.
+**Gotcha:** Tailwind colour utilities (`text-accent`, `bg-bg-secondary/95`, `text-text-muted`, ...) only resolve because of the `@theme inline` block at the top of `globals.css`, which registers colours only. Fonts are deliberately left out of it (see the `.font-pixel` note in CLAUDE.md).
+**Gotcha:** when capturing the share image (`src/app/opengraph-image.jpg`, copied to `twitter-image.jpg`), hide `nextjs-portal` first or the dev badge ends up in it.
 
 ## 13. Recently completed cleanup pass
 
@@ -247,3 +268,14 @@ This summary itself replaced two older handoff docs (`summary.md`, `summary2.md`
 - Removed dead `TechItem` type alias and `BRANCHES` placeholder in `src/lib/projects.ts`
 
 If you're picking the project up after a long pause, run `npx tsc --noEmit` first to confirm nothing rotted while you were away.
+
+## 14. December 2026 refresh (branch `refresh-dec-2026`)
+
+- TV at the top of the Line is now the work section ("now showing"), not a looking-for-opportunities ad. UGC item dropped.
+- Her Baseline added as the newest station (repo, trimmed demo video, care console and phone screenshots from the repo's `docs/img`). No live link: the Render demo cold-starts in ~40 s.
+- Freshet renamed to Trevlyn everywhere: folder, copy, terminal, links, alt text. Screenshots retaken from trevlyn.ai.
+- QuantForge repo link points at `github.com/rehanmollick/quantforge`.
+- Bulletin: tagline, widgets, WINS strip, footer date.
+- Dispatches wall tightened (section 6).
+- Hero poster rewritten for legibility; title and metadata say Software Engineer; share image retaken.
+- Audit: colour utilities fixed (welcome popup and wordmark), nav glyphs no longer clipped, desktop nav scrim, WORK nav link, bulletin stamp fits its ring, em dashes out of all visible copy.
