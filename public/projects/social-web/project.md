@@ -28,6 +28,6 @@ techStack:
   - name: TypeScript + Tailwind v4
     reason: Type-safe extractor pipeline. Tailwind for the canvas overlay UI.
 slides:
-  - { src: graph-view.webp, alt: "Social Web graph view — d3-force visualization of people and clusters" }
-  - { src: thought-capture.webp, alt: "Thought capture input — drop a sentence, Claude extracts the people" }
+  - { src: graph-view.webp, alt: "Social Web graph view: d3-force visualization of people and clusters" }
+  - { src: thought-capture.webp, alt: "Thought capture input: drop a sentence, Claude extracts the people" }
 ---

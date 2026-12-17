@@ -3,7 +3,7 @@ title: Orbit
 date: 2025-10-22
 dateDisplay: October 2025
 stationName: Orbit Central
-context: Texas Convergent Demo Day 2025 — Best Design Award
+context: Texas Convergent Demo Day 2025 · Best Design Award
 liveUrl: null
 repoUrl: https://github.com/mek-github/iot-bt-orbit
 description: >-
@@ -32,6 +32,6 @@ techStack:
     reason: Simulates BLE behavior. Reliable in crowded venues without battery drain.
 slides:
   - { src: beacon.webp, alt: "ESP32 BLE beacon beside the Orbit app discovering a UT Austin networking event nearby", fit: contain }
-  - { src: welcome.webp, alt: "Orbit welcome screen — continue with LinkedIn or email", fit: contain }
+  - { src: welcome.webp, alt: "Orbit welcome screen: continue with LinkedIn or email", fit: contain }
   - { src: demo-day.webp, alt: "Presenting Orbit at Texas Convergent Demo Day 2025" }
 ---

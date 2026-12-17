@@ -28,7 +28,7 @@ techStack:
   - name: pytest suite (88 tests)
     reason: V1 had 10/25 scrapers fail silently. Tests catch that now.
 terminal:
-  title: "hackradar — daily cron"
+  title: "hackradar · daily cron"
   lines:
     - "$ hackradar run --daily"
     - "[06:00] cron fired · scraping 25 sources"

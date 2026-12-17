@@ -3,7 +3,7 @@ title: NeuroDesign
 date: 2026-04-04
 dateDisplay: April 2026
 stationName: NeuroDesign Lab
-context: Won 'Most Creative' Track — Claude Builder Club Hackathon at UT Austin
+context: Most Creative · Texas Claude Builder Club Hackathon
 liveUrl: https://neurodesign-v2.vercel.app/
 repoUrl: https://github.com/rehanmollick/NeuroDesignV2
 description: >-
@@ -31,7 +31,7 @@ techStack:
   - name: Next.js + FastAPI
     reason: Streams results in stages instead of one long block.
 slides:
-  - { src: hero.webp, alt: "NeuroDesign landing — interactive 3D brain, powered by Meta's TRIBE v2 fMRI model and Gemini 2.5 Flash" }
-  - { src: comparison.webp, alt: "Preset comparison — apple.com vs a cluttered store page, predicted fMRI heatmaps side by side" }
-  - { src: verdict.webp, alt: "Neural verdict — Apple.com wins the comparison, with emotional-impact and visual-attention analysis" }
+  - { src: hero.webp, alt: "NeuroDesign landing: interactive 3D brain, powered by Meta's TRIBE v2 fMRI model and Gemini 2.5 Flash" }
+  - { src: comparison.webp, alt: "Preset comparison: apple.com vs a cluttered store page, predicted fMRI heatmaps side by side" }
+  - { src: verdict.webp, alt: "Neural verdict: Apple.com wins the comparison, with emotional-impact and visual-attention analysis" }
 ---

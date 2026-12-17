@@ -1,10 +1,10 @@
 ---
-title: Freshet
+title: Trevlyn
 date: 2026-06-02
 dateDisplay: June 2026 · Ongoing
-stationName: Freshet HQ
-context: Startup · CTO · What I'm building right now
-liveUrl: https://freshet.ai
+stationName: Trevlyn HQ
+context: Startup · Co-founder and CTO · Sole engineer
+liveUrl: https://trevlyn.ai
 repoUrl: null
 featured: true
 description: >-
@@ -48,21 +48,20 @@ techStack:
 # The panel is a fixed 16:9 box with overflow hidden, so lines must stay
 # short enough not to wrap. ~7 lines is the ceiling.
 terminal:
-  title: "freshet · screening pipeline"
+  title: "trevlyn · screening pipeline"
   lines:
-    - "$ freshet screen \"1000 Singleton Blvd, Dallas\""
+    - "$ trevlyn screen \"1000 Singleton Blvd, Dallas\""
     - "[00:02] geocoded · watershed via USGS NLDI"
     - "[00:09] 6 federal sources · FEMA · NID · NLD"
     - "[00:34] engines: SCS-CN · LP3 · Froehlich"
     - "[00:41] composite 7/10 · tier HIGH"
     - "[00:41] ! levee-protected parcel flagged"
-    - "$ freshet brief --generate  # 11-page PE brief"
+    - "$ trevlyn brief --generate  # 11-page PE brief"
 # Order is deliberate: the landing shot is edge-to-edge and states the product
-# in one frame, so it reads at thumbnail size. The app screenshot is a centred
-# modal with page margin around it, which shrinks badly on the card, so it sits
-# second where the lightbox can do it justice.
+# in one frame, so it reads at thumbnail size. The two cropped panels sit
+# behind it where the lightbox can do them justice.
 slides:
-  - { src: landing.webp, alt: "Freshet landing page: 'Watch the water rise', with a sample reading card scoring a Houston address 7 out of 10 High, and the headline figures of six federal sources, six engineering methods, and a roughly 45 second median screening." }
-  - { src: screening-result.webp, alt: "Freshet screening result for 1000 Singleton Blvd, Dallas: composite 7 out of 10, High tier, PE escalation recommended. A levee-protected-property finding explains that FEMA maps the parcel Zone X only because of the Dallas Floodway Levees, alongside a FEMA-map-versus-Freshet comparison, the four weighted risk dimensions, and the co-pilot rail." }
-  - { src: readings-gauge.webp, alt: "Readings panel listing the six federal sources with the values pulled from each: FEMA NFHL Zone AE, USGS gauge Q100, NOAA Atlas 14, USGS 3DEP freeboard, USACE NID dam distance, and the NWIS gauge, resolving into the four weighted dimensions on a staff-gauge scale." }
+  - { src: landing.webp, alt: "Trevlyn landing page: 'Watch the water rise.' Type an address and Trevlyn pulls six federal datasets, runs standard civil-engineering methods and returns a sourced 1 to 10 screening score. A sample reading scores a Houston address 7 out of 10, High, PE escalation recommended." }
+  - { src: readings-gauge.webp, alt: "Trevlyn readings panel: six federal sources (FEMA NFHL, USGS gauge record, NOAA Atlas 14, USGS 3DEP, USACE NID, USGS NWIS) feed a staff gauge that settles at 7.0, flood stage, High, with terrain, floodplain, hydrologic and infrastructure scores beside it." }
+  - { src: score-breakdown.webp, alt: "Trevlyn score breakdown: a composite 7 out of 10 split into four weighted dimensions, next to key findings that each cite the federal source they came from." }
 ---

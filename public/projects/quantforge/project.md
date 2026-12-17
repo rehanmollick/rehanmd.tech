@@ -3,9 +3,9 @@ title: QuantForge
 date: 2026-04-11
 dateDisplay: April 2026
 stationName: QuantForge Exchange
-context: Momentum Genesis Yconic Buildathon — April 2026
+context: Momentum Genesis Yconic Buildathon · April 2026
 liveUrl: https://frontend-gamma-ten-23.vercel.app
-repoUrl: https://github.com/rehanmollick/mgyBuildathon
+repoUrl: https://github.com/rehanmollick/quantforge
 description: >-
   Trading strategy stress-tester. Describe a strategy in plain English; a
   six-agent AI pipeline parses it, imagines 200 synthetic market histories,

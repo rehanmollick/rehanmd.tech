@@ -3,7 +3,7 @@ title: GridPulse
 date: 2026-02-21
 dateDisplay: February 2026
 stationName: GridPulse Station
-context: TVG Hackathon Spring 2026 — Built for Base Power
+context: TVG Hackathon Spring 2026 · Built for Base Power
 liveUrl: null
 repoUrl: https://github.com/rehanmollick/gridpulse
 description: >-
@@ -26,7 +26,7 @@ techStack:
   - name: Python
     reason: Pipeline for ERCOT prices and the UT sports → demand-spike correlation.
 slides:
-  - { src: dashboard.webp, alt: "GridPulse dashboard — event analysis for a UT baseball game, Austin map with demand-surge heat, and operations overview" }
-  - { src: dispatch.webp, alt: "Dispatch command center — AI-generated dispatch brief sending 410 batteries across four Austin ZIP codes" }
-  - { src: log.webp, alt: "Dispatch log — confirmed command with battery count, revenue math, and live ERCOT pricing" }
+  - { src: dashboard.webp, alt: "GridPulse dashboard: event analysis for a UT baseball game, Austin map with demand-surge heat, and operations overview" }
+  - { src: dispatch.webp, alt: "Dispatch command center: AI-generated dispatch brief sending 410 batteries across four Austin ZIP codes" }
+  - { src: log.webp, alt: "Dispatch log: confirmed command with battery count, revenue math, and live ERCOT pricing" }
 ---
