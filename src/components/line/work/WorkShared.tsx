@@ -7,13 +7,21 @@ import { useState } from "react";
 import type { WorkItem } from "@/lib/workShared";
 
 /** The site's front page. Without a shot: the name and domain, typeset. */
-export function WorkShot({ item, className }: { item: WorkItem; className?: string }) {
+export function WorkShot({
+  item,
+  className,
+}: {
+  item: WorkItem;
+  className?: string;
+}) {
   const cls = `wk-shot${className ? ` ${className}` : ""}`;
   if (!item.shot) {
     return (
       <span className={`${cls} is-typeset`} aria-hidden>
         <span className="wk-shot-name">{item.name}</span>
-        {item.hrefLabel && !item.open && <span className="wk-shot-domain">{item.hrefLabel}</span>}
+        {item.hrefLabel && !item.open && (
+          <span className="wk-shot-domain">{item.hrefLabel}</span>
+        )}
       </span>
     );
   }
@@ -30,12 +38,23 @@ export function WorkShot({ item, className }: { item: WorkItem; className?: stri
 }
 
 /** Square mark. Without a logo file: a monogram, so a new folder still renders. */
-export function WorkLogo({ item, className }: { item: WorkItem; className?: string }) {
+export function WorkLogo({
+  item,
+  className,
+}: {
+  item: WorkItem;
+  className?: string;
+}) {
   const cls = `wk-logo${className ? ` ${className}` : ""}`;
   if (item.logo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img className={cls} src={item.logo} alt={`${item.name} logo`} loading="lazy" />
+      <img
+        className={cls}
+        src={item.logo}
+        alt={`${item.name} logo`}
+        loading="lazy"
+      />
     );
   }
   const initials = item.name
@@ -78,7 +97,10 @@ export function linkProps(item: WorkItem) {
 /** Invisible point the metro line is drawn from (see MetroTrack). */
 export function LineAnchor({ className }: { className?: string }) {
   return (
-    <span className={`terminus line-anchor${className ? ` ${className}` : ""}`} aria-hidden>
+    <span
+      className={`terminus line-anchor${className ? ` ${className}` : ""}`}
+      aria-hidden
+    >
       <span className="tn-icon" />
     </span>
   );

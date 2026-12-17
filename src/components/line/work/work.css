@@ -1,8 +1,7 @@
 /* ============================================================
-   Top of the Line: work now and before, three designs
-   (?work=posters|pinboard|departures, see WorkSection.tsx).
-   Shared slots first, then posters, pinboard, departures, then the
-   tablet and phone rules for all three.
+   Top of the Line: work now and before. Shared slots, posters (b) and
+   departures (c), then their tablet and phone rules. The three
+   pinboards (a1..a3) live in pinboards.css.
    ============================================================ */
 
 .work {
@@ -30,7 +29,11 @@
   padding: 12px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(191, 87, 0, 0.22), transparent 70%),
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(191, 87, 0, 0.22),
+      transparent 70%
+    ),
     #1a0f05;
   color: #f4e8c8;
 }
@@ -66,7 +69,7 @@
 }
 
 /* ============================================================
-   Posters (?work=posters)
+   Posters (?work=b)
    ============================================================ */
 .wk-b-wall {
   max-width: 1180px;
@@ -74,9 +77,21 @@
   padding: 26px 30px 44px;
   /* Glazed station tile, dark, with grout lines and a lamp wash on top. */
   background:
-    radial-gradient(ellipse 70% 120px at 50% 0%, rgba(255, 180, 90, 0.16), transparent 80%),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0 2px, transparent 2px 46px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0 2px, transparent 2px 92px),
+    radial-gradient(
+      ellipse 70% 120px at 50% 0%,
+      rgba(255, 180, 90, 0.16),
+      transparent 80%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.55) 0 2px,
+      transparent 2px 46px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.55) 0 2px,
+      transparent 2px 92px
+    ),
     linear-gradient(180deg, #2a2017, #1b140e);
   border: 1px solid #3a2a1a;
   box-shadow:
@@ -119,7 +134,11 @@
   /* Wheatpaste: a sheen up top, a little glue darkening, paper underneath. */
   background:
     linear-gradient(172deg, rgba(255, 255, 255, 0.22), transparent 28%),
-    radial-gradient(ellipse at 70% 100%, rgba(120, 70, 20, 0.16), transparent 60%),
+    radial-gradient(
+      ellipse at 70% 100%,
+      rgba(120, 70, 20, 0.16),
+      transparent 60%
+    ),
     var(--paper);
   box-shadow: 0 12px 22px rgba(0, 0, 0, 0.5);
   transition: transform 0.2s;
@@ -135,8 +154,14 @@ a.wk-b-poster:hover {
   background: rgba(255, 216, 102, 0.55);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
-.wk-b-tape.l { left: 12px; transform: rotate(-7deg); }
-.wk-b-tape.r { right: 12px; transform: rotate(6deg); }
+.wk-b-tape.l {
+  left: 12px;
+  transform: rotate(-7deg);
+}
+.wk-b-tape.r {
+  right: 12px;
+  transform: rotate(6deg);
+}
 .wk-b-role {
   font-family: var(--mono);
   font-size: 10px;
@@ -214,8 +239,10 @@ a.wk-b-poster .wk-b-link {
 .wk-b-flyer {
   --tabs-h: 128px;
   background:
-    linear-gradient(172deg, rgba(255, 255, 255, 0.14), transparent 28%) top / 100% calc(100% - var(--tabs-h)) no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top / 100% calc(100% - var(--tabs-h)) no-repeat;
+    linear-gradient(172deg, rgba(255, 255, 255, 0.14), transparent 28%) top /
+      100% calc(100% - var(--tabs-h)) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top / 100%
+      calc(100% - var(--tabs-h)) no-repeat;
   color: #fff5e0;
   padding-bottom: 0;
   box-shadow: none;
@@ -225,8 +252,12 @@ a.wk-b-poster .wk-b-link {
   color: #ffe6c4;
   border-bottom-color: #fff5e0;
 }
-.wk-b-flyer .wk-b-name { color: #fff5e0; }
-.wk-b-flyer .wk-b-line { color: #ffe6c4; }
+.wk-b-flyer .wk-b-name {
+  color: #fff5e0;
+}
+.wk-b-flyer .wk-b-line {
+  color: #ffe6c4;
+}
 .wk-b-flyer .wk-b-link {
   color: #fff5e0;
   border-bottom: 1px dashed currentColor;
@@ -250,7 +281,9 @@ a.wk-b-poster .wk-b-link {
   background: var(--accent);
   color: #fff5e0;
   cursor: pointer;
-  transition: transform 0.15s, background 0.15s;
+  transition:
+    transform 0.15s,
+    background 0.15s;
 }
 .wk-b-tab:last-child {
   border-right: 0;
@@ -272,7 +305,6 @@ a.wk-b-poster .wk-b-link {
   border-right: 1px dashed rgba(255, 245, 224, 0.25);
   cursor: default;
 }
-
 
 /* Freelance flyer without a picture: the ask, set big. */
 .wk-b-flyer-head {
@@ -313,7 +345,11 @@ a.wk-b-poster .wk-b-link {
   padding: 10px 10px 12px;
   background:
     linear-gradient(172deg, rgba(255, 255, 255, 0.18), transparent 28%),
-    radial-gradient(ellipse at 20% 0%, rgba(120, 70, 20, 0.22), transparent 55%),
+    radial-gradient(
+      ellipse at 20% 0%,
+      rgba(120, 70, 20, 0.22),
+      transparent 55%
+    ),
     #e4d3a6;
   /* A corner torn away by the next bill pasted over it. */
   clip-path: polygon(0 0, 100% 0, 100% 84%, 93% 88%, 88% 100%, 0 100%);
@@ -374,337 +410,7 @@ a.wk-b-old:hover {
 }
 
 /* ============================================================
-   Pinboard (?work=pinboard)
-   ============================================================ */
-.wk-p {
-  /* Room for the name plate that sits on the frame. */
-  padding-top: 18px;
-}
-.wk-p-board {
-  position: relative;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 46px 34px 40px;
-  /* Cork: warm base, two layers of irregular granules (SVG noise), a lamp
-     wash on top. */
-  background:
-    radial-gradient(ellipse 70% 140px at 50% 0%, rgba(255, 210, 150, 0.22), transparent 80%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.11 0 0 0 0 0.03 1.7 0 0 0 -0.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.88 0 0 0 0 0.7 0 1.8 0 0 -0.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #a87a4c, #8f6239);
-  /* Station frame: dark enamel with a brass lip. */
-  border: 12px solid #2a2119;
-  outline: 2px solid #8a6a3a;
-  outline-offset: -14px;
-  box-shadow:
-    inset 0 0 50px rgba(40, 20, 5, 0.55),
-    0 20px 40px rgba(0, 0, 0, 0.55);
-}
-.wk-p-plate {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding: 7px 16px;
-  background: linear-gradient(180deg, #d8b46a, #a98340);
-  border: 1px solid #5c4320;
-  box-shadow: 0 2px 0 #5c4320, 0 4px 10px rgba(0, 0, 0, 0.5);
-  font-family: var(--font-pixel), monospace;
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  color: #2a1a08;
-  white-space: nowrap;
-}
-.wk-p-section + .wk-p-section {
-  margin-top: 34px;
-}
-/* Row label: a strip of label-maker tape stuck to the cork. */
-.wk-p-label {
-  display: inline-block;
-  margin: 0 0 6px 4px;
-  padding: 3px 8px;
-  background: #151515;
-  color: #f2f2f2;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  transform: rotate(-1.5deg);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
-}
-.wk-p-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px 26px;
-  padding: 18px 4px 4px;
-  align-items: start;
-}
-.wk-p-section.is-past .wk-p-row {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.wk-p-rope {
-  position: absolute;
-  left: 0;
-  top: 0;
-  /* Global svg rules cap width at 100%; the rope spans the whole scroll width. */
-  max-width: none;
-  z-index: 2;
-  overflow: visible;
-  pointer-events: none;
-}
-.wk-p-rope path {
-  fill: none;
-  stroke-linecap: round;
-}
-.wk-p-rope-shadow {
-  stroke: rgba(30, 10, 0, 0.35);
-  stroke-width: 3;
-  transform: translate(1px, 3px);
-}
-.wk-p-rope-base {
-  stroke: #a51d17;
-  stroke-width: 3;
-}
-/* The twist of the yarn. */
-.wk-p-rope-twist {
-  stroke: #e2554a;
-  stroke-width: 1.4;
-  stroke-dasharray: 2 4;
-}
-
-.wk-p-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  transform: rotate(var(--tilt, 0deg));
-  color: var(--paper-text);
-  text-decoration: none;
-  box-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.15),
-    0 10px 18px rgba(30, 12, 0, 0.45);
-  transition: transform 0.2s;
-}
-a.wk-p-card:hover {
-  transform: rotate(0deg) translateY(-4px);
-}
-/* Pushpin: a domed plastic head over the rope, pressed in at the top. */
-.wk-p-pin {
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  z-index: 3;
-  width: 18px;
-  height: 18px;
-  margin-left: -9px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3.5px),
-    radial-gradient(circle at 50% 50%, var(--pin) 55%, color-mix(in srgb, var(--pin) 55%, #000) 100%);
-  box-shadow:
-    1px 3px 3px rgba(0, 0, 0, 0.45),
-    inset -2px -2px 3px rgba(0, 0, 0, 0.25);
-}
-
-.wk-p-polaroid {
-  padding: 12px 12px 12px;
-  background: #fbf8f1;
-}
-.wk-p-photo {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #1a0f05;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-}
-.wk-p-caption {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-}
-.wk-p-logo {
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
-  border-radius: 6px;
-  overflow: hidden;
-}
-.wk-p-logo.is-monogram {
-  font-size: 14px;
-}
-.wk-p-who {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.wk-p-name {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: 21px;
-  line-height: 1.05;
-  color: #1a0f05;
-}
-.wk-p-role {
-  margin-top: 3px;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--paper-eyebrow);
-}
-.wk-p-line {
-  margin-top: 9px;
-  font-family: var(--body-serif);
-  font-style: italic;
-  font-size: 14px;
-  line-height: 1.35;
-  color: #4a3518;
-}
-.wk-p-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(80, 50, 20, 0.3);
-  flex-wrap: wrap;
-  row-gap: 4px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-}
-.wk-p-date {
-  color: #8a6a44;
-  white-space: nowrap;
-}
-.wk-p-link {
-  color: var(--accent);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Before: smaller prints, a little faded, the date written on in ink. */
-.wk-p-polaroid.is-past {
-  padding: 9px 9px 10px;
-  background: #f1ead9;
-}
-.wk-p-polaroid.is-past .wk-shot {
-  filter: sepia(0.35) saturate(0.75);
-}
-.wk-p-polaroid.is-past .wk-p-name {
-  font-size: 17px;
-}
-.wk-p-polaroid.is-past .wk-p-logo {
-  flex-basis: 30px;
-  width: 30px;
-  height: 30px;
-}
-.wk-p-polaroid.is-past .wk-p-line {
-  font-size: 12.5px;
-}
-.wk-p-polaroid.is-past .wk-p-date {
-  font-family: var(--font-type), var(--mono);
-  font-size: 12px;
-  letter-spacing: 0;
-  color: #1f3f8a;
-}
-
-/* After the past roles: a sticky note pointing at the full list. */
-.wk-p-sticky {
-  align-self: start;
-  justify-content: space-between;
-  gap: 14px;
-  width: 100%;
-  max-width: 170px;
-  aspect-ratio: 1;
-  padding: 22px 14px 14px;
-  background: linear-gradient(170deg, #ffe680, #f7d54a);
-  font-family: var(--font-type), var(--mono);
-  font-size: 15px;
-  line-height: 1.3;
-  color: #3a2a08;
-  --tilt: 2.4deg;
-}
-.wk-p-sticky-link {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Freelance: a ruled index card, the email typed on. */
-.wk-p-note {
-  padding: 22px 16px 16px;
-  background:
-    linear-gradient(#d9473b, #d9473b) 0 40px / 100% 1.5px no-repeat,
-    repeating-linear-gradient(180deg, transparent 0 23px, rgba(60, 110, 170, 0.28) 23px 24px) 0 41px / 100% calc(100% - 41px) no-repeat,
-    #fffdf6;
-}
-.wk-p-note-kicker {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.wk-p-note-head {
-  margin-top: 16px;
-  font-family: var(--serif);
-  font-weight: 900;
-  font-style: italic;
-  font-size: 26px;
-  line-height: 1.05;
-  color: #1a0f05;
-}
-.wk-p-note-body {
-  margin-top: 8px;
-  font-family: var(--body-serif);
-  font-size: 15px;
-  line-height: 1.5;
-  color: #3a2810;
-}
-.wk-p-note-email {
-  margin-top: 12px;
-  font-family: var(--font-type), var(--mono);
-  font-size: 14px;
-  color: #1f3f8a;
-  word-break: break-all;
-}
-.wk-p-note-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-.wk-p-note-btn {
-  padding: 8px 10px;
-  border: 1.5px solid var(--accent);
-  background: var(--accent);
-  color: #fff5e0;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-decoration: none;
-  cursor: pointer;
-}
-.wk-p-note-btn.is-ghost {
-  background: transparent;
-  color: var(--accent);
-}
-.wk-p-note-btn:hover {
-  background: #a64b00;
-  border-color: #a64b00;
-  color: #fff5e0;
-}
-
-/* ============================================================
-   Departures (?work=departures)
+   Departures (?work=c)
    ============================================================ */
 .wk-d-frame {
   display: grid;
@@ -912,8 +618,12 @@ a.wk-p-card:hover {
   height: 58px;
   background: linear-gradient(90deg, #3a3a3a, #6a6a6a, #3a3a3a);
 }
-.wk-d-hanger.l { left: 22%; }
-.wk-d-hanger.r { right: 22%; }
+.wk-d-hanger.l {
+  left: 22%;
+}
+.wk-d-hanger.r {
+  right: 22%;
+}
 .wk-d-screen {
   position: relative;
   overflow: hidden;
@@ -1088,17 +798,6 @@ a.wk-p-card:hover {
     gap: 30px 20px;
   }
 
-  /* Pinboard: two a row (three for before), a rope per line. */
-  .wk-p-board {
-    padding: 40px 20px 30px;
-  }
-  .wk-p-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .wk-p-section.is-past .wk-p-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   /* Departures: screen on top, board under it. */
   .wk-d-frame {
     grid-template-columns: minmax(0, 1fr);
@@ -1155,39 +854,6 @@ a.wk-p-card:hover {
   }
   .wk-b-old .wk-b-line {
     display: none;
-  }
-
-  /* Pinboard, phones: each rope is a swipe strip and the rope scrolls with
-     the cards. */
-  .wk-p-board {
-    padding: 36px 0 24px;
-    border-width: 8px;
-    outline-offset: -10px;
-  }
-  .wk-p-label {
-    margin-left: 18px;
-  }
-  .wk-p-row,
-  .wk-p-section.is-past .wk-p-row {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 18px 22px 12px;
-    scrollbar-width: none;
-  }
-  .wk-p-row::-webkit-scrollbar {
-    display: none;
-  }
-  .wk-p-row > .wk-p-card {
-    flex: 0 0 76%;
-    scroll-snap-align: center;
-  }
-  .wk-p-section.is-past .wk-p-row > .wk-p-card {
-    flex-basis: 58%;
-  }
-  .wk-p-section.is-past .wk-p-row > .wk-p-sticky {
-    flex-basis: 40%;
   }
 
   /* Departures, phones: smaller flaps, status under the name. */

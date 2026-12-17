@@ -7,7 +7,13 @@
 
 import type { WorkData, WorkItem } from "@/lib/workShared";
 import { LINKEDIN_URL, WORK_EMAIL } from "@/lib/workShared";
-import { LineAnchor, WorkLogo, WorkShot, linkProps, useCopyEmail } from "./WorkShared";
+import {
+  LineAnchor,
+  WorkLogo,
+  WorkShot,
+  linkProps,
+  useCopyEmail,
+} from "./WorkShared";
 
 const TILTS = [-1.4, 0.9, -0.7, 1.3];
 const OLD_TILTS = [1.6, -1.2, 0.8, -1.8];
@@ -23,7 +29,11 @@ export default function WorkPosters({ work }: { work: WorkData }) {
         <div className="wk-b-sign">NOW SERVING</div>
         <ul className="wk-b-row">
           {current.map((it, i) => (
-            <li key={it.id} className="wk-b-slot" style={{ ["--tilt" as string]: `${TILTS[i % TILTS.length]}deg` }}>
+            <li
+              key={it.id}
+              className="wk-b-slot"
+              style={{ ["--tilt" as string]: `${TILTS[i % TILTS.length]}deg` }}
+            >
               {it.open ? <Flyer item={it} /> : <Poster item={it} />}
             </li>
           ))}
@@ -40,13 +50,20 @@ export default function WorkPosters({ work }: { work: WorkData }) {
                 <li
                   key={it.id}
                   className="wk-b-slot"
-                  style={{ ["--tilt" as string]: `${OLD_TILTS[i % OLD_TILTS.length]}deg` }}
+                  style={{
+                    ["--tilt" as string]: `${OLD_TILTS[i % OLD_TILTS.length]}deg`,
+                  }}
                 >
                   <OldBill item={it} />
                 </li>
               ))}
               <li className="wk-b-slot wk-b-sticker-slot">
-                <a className="wk-b-sticker" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="wk-b-sticker"
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   FULL LIST ON LINKEDIN ↗
                 </a>
               </li>
@@ -116,12 +133,22 @@ function Flyer({ item }: { item: WorkItem }) {
       <a className="wk-b-link" href={item.href ?? `mailto:${WORK_EMAIL}`}>
         Email me ↗
       </a>
-      <div className="wk-b-tabs" role="group" aria-label="Tear off a tab to copy my email">
+      <div
+        className="wk-b-tabs"
+        role="group"
+        aria-label="Tear off a tab to copy my email"
+      >
         {Array.from({ length: TABS }).map((_, i) =>
           i === TORN ? (
             <span key={i} className="wk-b-tab torn" aria-hidden />
           ) : (
-            <button key={i} type="button" className="wk-b-tab" onClick={copy} aria-label={`Copy ${WORK_EMAIL}`}>
+            <button
+              key={i}
+              type="button"
+              className="wk-b-tab"
+              onClick={copy}
+              aria-label={`Copy ${WORK_EMAIL}`}
+            >
               <span>{copied ? "COPIED ✓" : WORK_EMAIL}</span>
             </button>
           ),

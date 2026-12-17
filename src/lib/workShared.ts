@@ -31,23 +31,30 @@ export interface WorkData {
   past: WorkItem[];
 }
 
-export type WorkVariant = "posters" | "pinboard" | "departures";
+export type WorkVariant = "case" | "route" | "hung" | "posters" | "departures";
 
-/** The variant shown when there is no ?work= param. */
-export const DEFAULT_WORK_VARIANT: WorkVariant = "pinboard";
+/** The variant shown for ?work=a and when there is no ?work= param. */
+export const DEFAULT_WORK_VARIANT: WorkVariant = "route";
 
-// ?work=a|b|c (or the names) picks the design.
+// ?work=a1|a2|a3 are the three pinboards, a is the pick among them,
+// b posters, c departures. The names work too.
 const ALIASES: Record<string, WorkVariant> = {
-  a: "pinboard",
+  a: DEFAULT_WORK_VARIANT,
+  a1: "case",
+  a2: "route",
+  a3: "hung",
   b: "posters",
   c: "departures",
-  pinboard: "pinboard",
+  case: "case",
+  route: "route",
+  hung: "hung",
   posters: "posters",
   departures: "departures",
 };
 
-export function parseWorkVariant(v: string | string[] | undefined): WorkVariant {
+export function parseWorkVariant(
+  v: string | string[] | undefined,
+): WorkVariant {
   const s = (Array.isArray(v) ? v[0] : v)?.toLowerCase();
   return (s && ALIASES[s]) || DEFAULT_WORK_VARIANT;
 }
-

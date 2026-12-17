@@ -18,9 +18,9 @@ import { getWork, parseWorkVariant } from "@/lib/work";
 //
 // Sections inside <main> get appended in Phase B (about, dispatches, line, footer).
 
-// ?work=a|b|c (a pinboard, b posters, c departures) picks the work design at
-// the top of the Line, so the variants can be compared on a preview. No param: the default
-// in lib/workShared.
+// ?work=a1|a2|a3|b|c picks the work design at the top of the Line so the
+// variants can be compared on a preview; a is the pick among the pinboards.
+// No param: the default in lib/workShared.
 export default async function Home({
   searchParams,
 }: {
