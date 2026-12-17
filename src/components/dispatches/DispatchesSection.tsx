@@ -11,7 +11,7 @@ import DispatchCard from "./DispatchCard";
 const PER_WALL = 9;
 const NEW_DISPATCH_TILE = "__add__";
 const WALL_HEIGHT_BY_ROWS: Record<number, number> = { 1: 480, 2: 640, 3: 760 };
-// The coming-soon tile is a small pinned card, not a full-size dispatch.
+// The next-issue slip is a small pinned card, not a full-size dispatch.
 const TILE_W = 250;
 const TILE_H = 180;
 
@@ -243,7 +243,7 @@ export default function DispatchesSection({ posts }: Props) {
                 {wallItems.map((item, i) => {
                   const layout = layouts[wi][i];
                   if (item === NEW_DISPATCH_TILE) {
-                    return <ComingSoonTile key="more" layout={layout} />;
+                    return <NextIssueSlip key="more" layout={layout} issue={posts.length + 1} />;
                   }
                   return (
                     <DispatchCard
@@ -254,7 +254,9 @@ export default function DispatchesSection({ posts }: Props) {
                     />
                   );
                 })}
-                {wi === 0 && layouts[0][0] && wallItems[0] !== NEW_DISPATCH_TILE && (
+                {/* "Read this too!" only means something once there's more than
+                    one dispatch to choose between. */}
+                {wi === 0 && posts.length > 1 && layouts[0][0] && (
                   <ReadThisCallout anchor={layouts[0][0]} />
                 )}
               </div>
@@ -305,13 +307,14 @@ function WallNavBtn({
   );
 }
 
-// Public-facing "end of stream" placeholder — same striped paper as the
-// prototype's admin tile but with no link and no plus glyph.
-function ComingSoonTile({ layout }: { layout: Layout }) {
+// End of the stream: a newsprint slip saying the next issue is at the
+// printers, so a short wall reads as a paper between issues, not an empty slot.
+function NextIssueSlip({ layout, issue }: { layout: Layout; issue: number }) {
   return (
     <div
-      aria-hidden
-      className="dispatch coming-soon-tile font-pixel"
+      aria-label={`Issue ${issue} is at the printers`}
+      role="note"
+      className="dispatch coming-soon-tile"
       style={{
         position: "absolute",
         left: `${layout.x}%`,
@@ -321,24 +324,65 @@ function ComingSoonTile({ layout }: { layout: Layout }) {
         transform: `rotate(${layout.tilt}deg)`,
         zIndex: layout.z,
         background:
-          "repeating-linear-gradient(45deg, #1a1208 0 8px, #2a1c0f 8px 16px)",
-        color: "var(--text-muted)",
-        border: "2px dashed var(--accent-dim)",
+          "linear-gradient(175deg, rgba(255,255,255,.35), transparent 40%), var(--news-paper)",
+        color: "var(--news-text)",
+        boxShadow: "0 10px 18px rgba(0,0,0,.5)",
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         textAlign: "center",
-        fontSize: 18,
+        gap: 6,
+        padding: "18px 16px",
+        borderTop: "4px double var(--news-rule)",
+        borderBottom: "4px double var(--news-rule)",
       }}
     >
-      <div style={{ padding: 20 }}>
-        <div style={{ fontSize: 28, lineHeight: 1, color: "var(--accent-dim)" }}>
-          ◉
-        </div>
-        <div style={{ fontSize: 12, letterSpacing: "0.2em", marginTop: 10, lineHeight: 1.7 }}>
-          MORE COMING SOON
-        </div>
-      </div>
+      {/* push pin */}
+      <span
+        aria-hidden
+        style={{
+          position: "absolute",
+          top: -7,
+          left: "50%",
+          width: 16,
+          height: 16,
+          marginLeft: -8,
+          borderRadius: "50%",
+          background: "radial-gradient(circle at 35% 35%, #e85a4a, #9a1a1a 70%)",
+          boxShadow: "0 3px 4px rgba(0,0,0,.5)",
+        }}
+      />
+      <span
+        className="font-mono"
+        style={{ fontSize: 9, letterSpacing: "0.26em", color: "var(--news-rule)" }}
+      >
+        THE PLATFORM GAZETTE
+      </span>
+      <span
+        style={{
+          fontFamily: "var(--serif)",
+          fontWeight: 900,
+          fontSize: 30,
+          lineHeight: 1,
+        }}
+      >
+        Issue Nº {String(issue).padStart(2, "0")}
+      </span>
+      <span
+        className="font-mono"
+        style={{
+          marginTop: 4,
+          padding: "4px 10px",
+          fontSize: 10,
+          letterSpacing: "0.24em",
+          color: "#9a1a1a",
+          border: "2px solid #9a1a1a",
+          transform: "rotate(-4deg)",
+        }}
+      >
+        AT THE PRINTERS
+      </span>
     </div>
   );
 }

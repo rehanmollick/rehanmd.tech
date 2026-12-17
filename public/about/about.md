@@ -8,7 +8,7 @@
 eyebrow: PASSENGER PROFILE
 titleLine1: Md Rehan
 titleLine2: Mollick
-tagline: Software Engineer · CS @ UT Austin. Hook 'em 🤘🤘🤘
+tagline: Computer Science @ UT Austin. Hook 'em 🤘🤘🤘
 
 bio: >-
   I'm fascinated by technology and its layers of abstraction: how something
@@ -47,12 +47,9 @@ tech:
     - A 3D portfolio (this site)
 
 
-# 4 sidebar widgets: each has a label + big text + optional small line.
+# Sidebar widgets: each has a label + big text + optional small line.
+# No CURRENTLY WORKING ON: the work section at the top of the Line covers it.
 widgets:
-  currentProject:
-    label: ◉ CURRENTLY WORKING ON
-    big: "Shipping at BetterCampus"
-    small: "Plus IEX Devs · Trevlyn · a freelance build"
   nowPlaying:
     label: ♫ NOW PLAYING
     big: "Fashion Killa · A$AP Rocky"
@@ -78,8 +75,8 @@ factsLabel: WINS
 facts:
   - 1st place · Hack the Waveform
   - Most Creative · Texas Claude Builder Club Hackathon
-  - MLH Solana grant
-  - Apple Swift Student Challenge
+  - Solana grant · MLH
+  - Swift Student Challenge · Apple
   - Best Design · Texas Convergent Demo Day
 
 footer:

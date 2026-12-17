@@ -1,6 +1,8 @@
 "use client";
 
-// Sidebar of 4 widgets: CURRENTLY WORKING ON, NOW PLAYING, OBSESSED, RECENT WIN.
+// Sidebar widgets: NOW PLAYING and RECENT WIN, plus the YC ticket stub.
+// CURRENTLY WORKING ON still renders if about.md sets it, but it is off: the
+// work section at the top of the Line shows current work.
 // Verbatim layout + copy from the original prototype
 
 import type { AboutConfig } from "@/lib/about";
@@ -13,11 +15,13 @@ export default function BulletinSidebar({ widgets }: { widgets: Widgets }) {
       className="ap-side"
       style={{ display: "flex", flexDirection: "column", gap: 24 }}
     >
-      <Widget
-        label={widgets.currentProject.label}
-        big={widgets.currentProject.big}
-        small={widgets.currentProject.small}
-      />
+      {widgets.currentProject?.big && (
+        <Widget
+          label={widgets.currentProject.label}
+          big={widgets.currentProject.big}
+          small={widgets.currentProject.small}
+        />
+      )}
       <Widget label={widgets.nowPlaying.label} big={widgets.nowPlaying.big}>
         <Equalizer bars={widgets.nowPlaying.equalizerBars ?? 7} />
       </Widget>

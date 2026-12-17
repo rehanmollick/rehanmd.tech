@@ -57,7 +57,8 @@ export interface AboutConfig {
   tech: AboutTech;
   afk: AboutAfk;
   widgets: {
-    currentProject: AboutWidget;
+    /** Optional: the work section on the Line covers current work now. */
+    currentProject?: AboutWidget;
     nowPlaying: AboutWidget;
     obsessed: AboutWidget;
     win: AboutWidget;
@@ -126,7 +127,6 @@ function buildConfig(): AboutConfig {
     tech: parseTech(fm.tech),
     afk: parseAfk(fm.afk),
     widgets: (fm.widgets as AboutConfig["widgets"]) || {
-      currentProject: { label: "◉ CURRENTLY WORKING ON", big: "" },
       nowPlaying: { label: "♫ NOW PLAYING", big: "", equalizerBars: 7 },
       obsessed: { label: "★ CURRENTLY OBSESSED WITH", big: "" },
       win: { label: "▣ RECENT WIN", big: "" },

@@ -197,8 +197,7 @@ export default function Footer() {
           letterSpacing: "0.15em",
         }}
       >
-        © 2026 MD REHAN MOLLICK · BUILT WITH NEXT.JS, REACT THREE FIBER,
-        TYPESCRIPT
+        © 2026 MD REHAN MOLLICK
       </div>
     </footer>
   );
