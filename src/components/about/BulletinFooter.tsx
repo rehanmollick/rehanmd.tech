@@ -29,19 +29,20 @@ export default function BulletinFooter({ footer }: { footer: AboutFooter }) {
       <div
         className="stamp-circle font-pixel"
         style={{
-          width: 60,
-          height: 60,
+          // Sized so STATIONMASTER (the longest line) stays inside the ring.
+          width: 68,
+          height: 68,
           border: "2px solid #bf5700",
           borderRadius: "50%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: 9,
+          fontSize: 7.5,
           color: "#bf5700",
           textAlign: "center",
           lineHeight: 1.1,
           transform: "rotate(-12deg)",
-          letterSpacing: "0.05em",
+          letterSpacing: "0.02em",
           flexShrink: 0,
           whiteSpace: "pre-line",
         }}

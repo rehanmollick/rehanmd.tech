@@ -10,6 +10,7 @@ import Link from "next/link";
 // back-link, but the nav scrolls to where the wall already lives on /.
 const navLinks = [
   { href: "/#about", label: "About" },
+  { href: "/#work", label: "Work" },
   { href: "/#projects", label: "Projects" },
   { href: "/#contact", label: "Contact" },
   { href: "/#dispatches", label: "Blog" },
@@ -22,7 +23,9 @@ export default function Nav() {
     <nav
       className="site-nav fixed top-0 left-0 right-0 z-50 px-6"
       style={{
-        paddingTop: 0,
+        // Hugs the top edge, but Press Start 2P's ascenders overflow a
+        // line-height-1 box, so a few px keep h/d/t from being clipped.
+        paddingTop: 4,
         paddingBottom: 4,
         lineHeight: 1,
       }}

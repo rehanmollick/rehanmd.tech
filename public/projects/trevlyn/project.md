@@ -3,7 +3,7 @@ title: Trevlyn
 date: 2026-06-02
 dateDisplay: June 2026 · Ongoing
 stationName: Trevlyn HQ
-context: Startup · Co-founder and CTO · Sole engineer
+context: Co-founder and CTO · Sole engineer
 liveUrl: https://trevlyn.ai
 repoUrl: null
 featured: true

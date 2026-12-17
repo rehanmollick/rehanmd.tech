@@ -6,6 +6,23 @@
    Palette + tokens carried over verbatim from the original prototype.
    ============================================================ */
 
+/* Colour tokens for the Tailwind utilities the nav, the welcome popup and the
+   scene loader were written with (text-accent, bg-bg-secondary/95,
+   text-text-muted, ...). Without this they resolved to nothing and those
+   pieces rendered plain white on a see-through card. Colours only: fonts
+   stay out of @theme on purpose, see the .font-pixel note below. */
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dim: var(--accent-dim);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+}
+
 :root {
   /* Core palette (verbatim from prototype :root) */
   --bg-primary: #0a0a0a;

@@ -20,6 +20,8 @@
   position: relative;
   width: min(1040px, 100%);
   margin: 0 auto;
+  /* The nav's WORK link lands here; keep the cabinet clear of the fixed nav. */
+  scroll-margin-top: 72px;
 }
 
 /* Walnut cabinet with a grain running across it */
