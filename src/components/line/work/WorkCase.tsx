@@ -105,16 +105,16 @@ function wide(past: number): Board {
     ],
     side: { x: 848, y: 134, w: 226, r: 2.6, pin: [870, 147] },
     past: pastSpots,
-    gig: { x: 494, y: 726, w: 274, r: -1.4, pin: [734, 739] },
+    gig: { x: 494, y: 750, w: 274, r: -1.4, pin: [734, 763] },
     flyer: { x: 846, y: 520, w: 230, r: 1.2, pin: [864, 533] },
     more,
     spool: { x: 992, y: 942, size: 222 },
     bare: ring,
     tape: [
-      { text: "currently working for", x: 44, y: 18, r: -2.5 },
-      { text: "on the side", x: 902, y: 430, r: -2.5 },
+      { text: "currently working for", x: 44, y: 25, r: -2.5 },
+      { text: "on the side", x: 902, y: 436, r: -2.5 },
       three ? { text: "before", x: 92, y: 574, r: -3 } : { text: "before", x: 66, y: 600, r: -4 },
-      { text: "freelance", x: 512, y: 680, r: 2 },
+      { text: "freelance", x: 512, y: 704, r: 2 },
     ],
     strings: [
       { id: "now", group: "now", width: 5.4, knots: lasso([468, 554], ring) },
@@ -163,7 +163,7 @@ function wide(past: number): Board {
         width: 5,
         knots: [
           { at: [702, 549], wrap: -1 },
-          { at: [734, 739], sag: 3, wrap: 2 },
+          { at: [734, 763], sag: 3, wrap: 2 },
           { at: [864, 533], sag: 9, wrap: 1 },
           { at: [1058, 537], sag: 7, wrap: 1 },
           {
@@ -217,7 +217,7 @@ function narrow(past: number): Board {
     spool: { x: 300, y: 2244 + d, size: 166 },
     bare: ring,
     tape: [
-      { text: "currently working for", x: 8, y: 152, r: -2.5 },
+      { text: "currently working for", x: 8, y: 157, r: -2.5 },
       { text: "on the side", x: 186, y: 852, r: 2 },
       { text: "before", x: 22, y: 1190, r: -3 },
       { text: "freelance", x: 30, y: 1564 + d, r: -2 },

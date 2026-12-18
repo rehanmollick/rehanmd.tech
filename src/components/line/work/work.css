@@ -568,10 +568,10 @@ a.wk-k-print:hover .wk-k-link {
    the cork, so these read before the cards do. */
 .wk-k-tape {
   z-index: 3;
-  padding: 8px 22px 5px;
+  padding: 5px 26px 2px;
   font-family: var(--marker);
-  font-size: 37px;
-  line-height: 1;
+  font-size: 35px;
+  line-height: 0.88;
   white-space: nowrap;
   color: #120b07;
   -webkit-text-stroke: 0.5px #120b07;
@@ -626,8 +626,8 @@ a.wk-k-print:hover .wk-k-link {
     font-size: 10.5px;
   }
   .wk-k-tape {
-    padding: 6px 15px 4px;
-    font-size: 29px;
+    padding: 4px 18px 2px;
+    font-size: 27px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
