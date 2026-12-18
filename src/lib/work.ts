@@ -27,8 +27,8 @@ import matter from "gray-matter";
 
 import { WORK_EMAIL, type WorkData, type WorkGig, type WorkItem } from "./workShared";
 
-export { WORK_EMAIL, DEFAULT_WORK_VARIANT, parseWorkVariant } from "./workShared";
-export type { WorkData, WorkItem, WorkVariant } from "./workShared";
+export { WORK_EMAIL } from "./workShared";
+export type { WorkData, WorkItem } from "./workShared";
 
 const WORK_DIR = path.join(process.cwd(), "public", "work");
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];

@@ -10,8 +10,7 @@ import { ProjectsSign } from "./LineHeading";
 import StationMarker from "./StationMarker";
 import StationPlaque from "./StationPlaque";
 import Terminus from "./Terminus";
-import type { WorkData, WorkVariant } from "@/lib/workShared";
-import type { LineTopVariant } from "@/lib/lineTop";
+import type { WorkData } from "@/lib/workShared";
 import WorkSection from "./work/WorkSection";
 
 // Layout — every station has its own horizontal shift, alternating sides.
@@ -41,11 +40,9 @@ function layoutFor(index: number): { shift: number; side: "left" | "right" } {
 interface Props {
   projects: Project[];
   work: WorkData;
-  workVariant: WorkVariant;
-  topVariant: LineTopVariant;
 }
 
-export default function MetroTrack({ projects, work, workVariant, topVariant }: Props) {
+export default function MetroTrack({ projects, work }: Props) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState("");
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -214,7 +211,7 @@ export default function MetroTrack({ projects, work, workVariant, topVariant }: 
       window.removeEventListener("resize", onResize);
       if (ro) ro.disconnect();
     };
-  }, [projects.length, workVariant]);
+  }, [projects.length]);
 
   const totalProjects = projects.length;
 
@@ -274,11 +271,11 @@ export default function MetroTrack({ projects, work, workVariant, topVariant }: 
       </svg>
 
       {/* Top of the line: what I'm working on now, then what came before.
-          Each variant renders the invisible anchor the drawn line starts
+          The board renders the invisible anchor the drawn line starts
           from, just inside its bottom edge. */}
       <div className="line-top" style={{ position: "relative", zIndex: 3 }}>
-        <WorkSection work={work} variant={workVariant} />
-        <ProjectsSign variant={topVariant} first={projects[0]} />
+        <WorkSection work={work} />
+        <ProjectsSign first={projects[0]} />
       </div>
 
       {/* Stations container */}

@@ -5,21 +5,16 @@
 // Layout extracted from the original prototype.
 
 import type { Project } from "@/lib/projects";
-import type { WorkData, WorkVariant } from "@/lib/workShared";
-import type { LineTopVariant } from "@/lib/lineTop";
+import type { WorkData } from "@/lib/workShared";
 import LineHeading from "./LineHeading";
 import MetroTrack from "./MetroTrack";
 
 export default function LineSection({
   projects,
   work,
-  workVariant,
-  topVariant,
 }: {
   projects: Project[];
   work: WorkData;
-  workVariant: WorkVariant;
-  topVariant: LineTopVariant;
 }) {
   return (
     <section
@@ -47,8 +42,8 @@ export default function LineSection({
       <Steam top="60%" right="15%" delay="3s" />
       <Steam top="40%" left="45%" delay="5s" />
 
-      <LineHeading variant={topVariant} projects={projects} />
-      <MetroTrack projects={projects} work={work} workVariant={workVariant} topVariant={topVariant} />
+      <LineHeading projects={projects} />
+      <MetroTrack projects={projects} work={work} />
     </section>
   );
 }

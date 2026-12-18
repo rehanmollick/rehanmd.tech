@@ -1,6 +1,6 @@
 "use client";
 
-// Pieces every work variant shares: the front-page picture, the logo, the
+// Pieces the two boards share: the front-page picture, the logo, the
 // freelance email button and the anchor the metro line is drawn from.
 
 import { useState } from "react";

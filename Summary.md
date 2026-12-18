@@ -94,27 +94,23 @@ src/
       NewspaperReader.tsx            Modal reader styled like a newspaper
     line/                            "The Line": projects as a metro line
       LineSection.tsx                Outer section
-      LineHeading.tsx                The heading, five ways (?top=1..5) + the matching ProjectsSign under the board
-      top.css                        Styles for all five; materials are renders in public/line/
-      swing.ts                       Pendulum physics for the hung headings
-      fonts.ts                       Marker pen and rollsign gothic
+      LineHeading.tsx                The cardboard heading (swings, flips to the list of stops) + the scrap under the board
+      top.css                        Styles for both; materials are renders in public/line/
+      swing.ts                       Pendulum physics for the hung cardboard
+      fonts.ts                       Marker pen
       MetroTrack.tsx                 The vertical line itself
       StationPlaque.tsx              Project card (station)
       StationMarker.tsx              Node + sign on the line
       PlaqueMedia.tsx                Image / video slide
       Terminus.tsx                   End-of-line marker
-      work/                          Work now and before, top of the Line (id="work"), five variants
-        WorkSection.tsx              Picks the variant from ?work=a1|a2|a3|b|c (a = the pick, a1)
-        WorkCase.tsx                 a1 case board (default): hand-placed wide + phone boards, groups told apart by what the string does
-        twine.tsx                    a1's string: canvas-drawn three-ply twine with loops, pin wraps, fraying, run-out and twang
-        WorkRoute.tsx                a2 route map: orange yarn as a metro route, Line station nodes + signs
-        WorkHung.tsx                 a3 hung line: big prints on brass clips, swagged string, glass notice case, OPEN sign
-        WorkPosters.tsx              b posters: wheatpasted bills, freelance as a tear-off flyer, past as old bills
-        WorkDepartures.tsx           c departures: split-flap board + platform screen showing the selected front page
+      work/                          Work now and before, top of the Line (id="work")
+        WorkSection.tsx              The section frame
+        WorkCase.tsx                 The cork board: hand-placed wide + phone boards, groups told apart by what the string does
+        twine.tsx                    Its string: canvas-drawn three-ply twine with loops, pin wraps, fraying, run-out and twang
+        WorkRoute.tsx                Route map, only used when the board is full (over two main current roles or one side one)
+        yarn.tsx                     The route map's string
         WorkShared.tsx               Front-page slot, logo slot (monogram fallback), copy-email hook, line anchor
-        yarn.tsx                     String engine for a2 and a3: measures [data-pin]/[data-card], sag + octilinear paths, yarn SVG, fit-to-column scaling
-        work.css                     Shared slots, posters, departures
-        pinboards.css                a1-a3
+        work.css                     All of the above
       Lightbox.tsx                   Click a plaque image → fullscreen
     three/                           3D scene (R3F + postprocessing)
       HeroScene.tsx                  Wraps the Canvas + scene
@@ -141,7 +137,7 @@ src/
   lib/
     about.ts                         Loads + parses public/about/about.md
     work.ts                          Reads public/work/<id>/work.md + logo/shot, splits current and past (server only: uses fs)
-    workShared.ts                    Client-safe half: WorkItem type, WORK_EMAIL, LINKEDIN_URL, variant parsing + default
+    workShared.ts                    Client-safe half: WorkItem type, WORK_EMAIL, LINKEDIN_URL
     mdx.ts                           Discovers + loads dispatches
     projects.ts                      Discovers + loads projects
   styles/
@@ -168,7 +164,7 @@ Order in `src/app/page.tsx`: hero, About (the poster), Dispatches, The Line, foo
 1. **Hero (R3F)**: fullscreen subway interior, dust particles, animated tunnel lights, LED ticker, and the name poster on the wall (clicking opens the welcome popup with contact info), scroll cue at the bottom. The poster is a canvas texture in `PosterFrame.tsx`: drawn at 2x with big type (name, "Software Engineer", three links) and anisotropic filtering, because it sits at an angle and only covers ~330px of a desktop screen. Keep any new text on it that big.
 2. **About**: the "WHO IS THIS GUY?" poster (`EnvelopePoster`) with an orange "TAP TO READ" placard. Clicking opens the `BulletinModal` (section 7).
 3. **Dispatches**: brick-wall corkboard. Up to 9 cards per wall, paginated. With a single wall, the wall sizes itself to the rows it uses (480 / 640 / 760 px for 1 / 2 / 3 rows), a short row is centred, and the WALL n/n pager is hidden. After the posts sits a small newsprint slip, "The Platform Gazette · Issue Nº 02 · At the printers" (the number is posts + 1), so a short wall reads as a paper between issues. The orange "Read this too!" tag only appears once there are two or more dispatches; it anchors to the first card's lower-right corner. Each card opens a `NewspaperReader` modal with MDX content.
-4. **The Line**: vertical metro line with the projects as stations. Opens with the work section (`line/work/`): now (BetterCampus, IEX Devs, Trevlyn, Freelance), then before (Perplexity, Texas Convergent), then a link to the full list on LinkedIn. Every role shows its site's front page and its logo, a link out, a role in a few words and at most one short line: LinkedIn carries the long versions. Freelance always reads as an invitation with a direct way to email (copy button + mailto) and has no picture. Five designs, switchable with `?work=`: a1 case board, a2 route map, a3 hung line (the three pinboards), b posters, c departures; `a` and no param give the default, a1 (`DEFAULT_WORK_VARIANT` in `workShared.ts`). a1 is two hand-placed boards (1120px, and 360px under 820px) scaled to the column; it shows up to three past roles, and falls back to a2 if there are ever more than two main current roles or two side ones. a2 and a3 measure their strings from the DOM (`yarn.tsx`). Phones: a1 stacks its groups down one string, a2 runs its route down the left edge newest first, a3 becomes swipe strips, posters a swipe strip, departures puts the screen above the board. The nav's WORK link scrolls here. Each variant renders the zero-size `.line-anchor` the drawn line starts from, 8px inside its bottom edge. Each project is a `StationPlaque` with the line node in the middle column. Ends with a `Terminus`.
+4. **The Line**: vertical metro line with the projects as stations. Opens with the work section (`line/work/`): now (BetterCampus, IEX Devs, Trevlyn, Freelance), then before (Perplexity, Texas Convergent), then a link to the full list on LinkedIn. Every role shows its site's front page and its logo, a link out, a role in a few words and at most one short line: LinkedIn carries the long versions. Freelance always reads as an invitation with a direct way to email (copy button + mailto) and has no picture. The board (`WorkCase.tsx`) is two hand-placed layouts (1120px, and 360px under 820px) scaled to the column; tape labels name the groups ("currently working for", "on the side", "before", "freelance"). It shows up to three past roles, and hands over to the route map (`WorkRoute.tsx`) if there are ever more than two main current roles or two side ones. On phones the groups stack down one string. The nav's WORK link scrolls here. The board renders the zero-size `.line-anchor` the drawn line starts from, 8px inside its bottom edge. Each project is a `StationPlaque` with the line node in the middle column. Ends with a `Terminus`.
 5. **Footer**: bouncing "LET'S DO IT." headline with staggered animation, contact links underneath (GitHub, LinkedIn, UT EMAIL, GMAIL: both emails copy to clipboard on click).
 
 **Station order**: `featured: true` projects first (newest first among them), then everything else newest first. Station numbers count down from the top. Currently featured: Her Baseline (12), Trevlyn (11), Karmen Playground (10). A new "newest" project needs `featured: true` to land on top.
@@ -325,8 +321,10 @@ If you're picking the project up after a long pause, run `npx tsc --noEmit` firs
 ### Fifth follow-up: the signs around the board
 
 - The LIVE badge went, then a flat black strip-map sign was tried and rejected as terrible: next to the board, anything that looks like a flat vector graphic looks cheap. Headings here have to look like real objects.
-- Five real ones to pick from, `?top=1..5` (`lib/lineTop.ts`, default 3): 1 tile mosaic, 2 folded paper map with linked stops, 3 cardboard and marker on the red string, 4 rollsign in a stainless train side with a crank, 5 grab straps on a pole with a letter on each. The user leans to 3: small things hanging in the black fit, panels that fill it do not. 3 swings when grabbed and flips to a linked list of stops; 5 sways on scroll, brush and drag. Both run on `swing.ts` (damped pendulums, one shared frame loop, asleep when still). Each has a matching marker under the board (`ProjectsSign`). Once one is picked, delete the others and their files in `public/line/`.
-- Stations have `#stop-<project id>` anchors. The work board itself is final: do not change it.
+- Five real ones to pick from, `?top=1..5` (`lib/lineTop.ts`, default 3): 1 tile mosaic, 2 folded paper map with linked stops, 3 cardboard and marker on the red string, 4 rollsign in a stainless train side with a crank, 5 grab straps on a pole with a letter on each. The user leans to 3: small things hanging in the black fit, panels that fill it do not. 3 swings when grabbed and flips to a linked list of stops; 5 sways on scroll, brush and drag. Both run on `swing.ts` (damped pendulums, one shared frame loop, asleep when still). Each has a matching marker under the board (`ProjectsSign`). 
+- Picked: 3, the cardboard. The other four headings, `?top=`, the other work designs (hung line, posters, departures) and `?work=` are deleted; git history has them (last in bad6d4d). The route map stays only as the board's overflow.
+- Stations have `#stop-<project id>` anchors. The work board's design is final: only change what the user asks for.
+- The "Issue Nº 02" slip uses the first dispatch card's paper (`VARIANTS[0]` in DispatchCard.tsx).
 - No glowing or flashing circles in this section: the LIVE dot, the bulbs along the orange line and the terminus pulse are gone. Do not add them back.
 
 **Adding a past role:** make `public/work/<id>/` with a `work.md` (name, role, line, href, start, end as YYYY-MM), plus `logo.png` (512x512) and `shot.webp` (front page, 1440x900). With `end` set it lands in the before row, newest first. Without images it still renders: a monogram for the logo, the name typeset for the shot.

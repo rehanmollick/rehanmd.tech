@@ -1,6 +1,7 @@
 "use client";
 
-// a2 · Route map. The yarn is the Orange Line: pinned across the cork the
+// Route map, the fallback when there are more roles than the case board holds.
+// The yarn is the Orange Line: pinned across the cork the
 // way a metro map draws a route, level runs and 45 degree jogs, a small brass
 // pin at every bend. Each role is a stop. Its node is the Line's own station
 // marker, and the node is the pin holding the role's panel to the board. The

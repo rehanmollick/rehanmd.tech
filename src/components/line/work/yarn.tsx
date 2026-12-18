@@ -1,22 +1,18 @@
 "use client";
 
-// The string engine behind two pinboards (a2 route map, a3 hung line; a1 has
-// its own in twine.tsx). Strings are measured, never drawn by hand: each board marks
-// its pins with data-pin and its paper with data-card, this file finds them
-// after layout and the boards decide which pins to tie together.
+// The route map's yarn (the case board draws its own string in twine.tsx).
+// Strings are measured, never drawn by hand: the map marks its pins with
+// data-pin and this file finds them after layout.
 //
-//   useFitStage   scales a fixed-size desktop board down to the column it sits
-//                 in, so a hand-placed layout keeps its composition
-//   usePins       pin centres and card rects in board coordinates, re-measured
-//                 on resize, font load and image load
-//   sagPath       a string hung between two pins (cubic close to a catenary)
-//   Yarn          draws strings as yarn: cast shadow, core, two plies
+//   usePins    pin centres and card rects in board coordinates, re-measured
+//              on resize, font load and image load
+//   routePath  level runs and 45 degree jogs through a list of stops
+//   Yarn       draws strings as yarn: cast shadow, core, two plies
 
 import {
   useCallback,
   useEffect,
   useId,
-  useLayoutEffect,
   useState,
   type RefObject,
 } from "react";
@@ -32,52 +28,7 @@ export interface Rect {
   h: number;
 }
 
-const useIsoLayoutEffect =
-  typeof window === "undefined" ? useEffect : useLayoutEffect;
-
-/** How far a string between a and b hangs at its middle. */
-export function naturalSag(a: Pt, b: Pt, slack = 0.07, max = 46): number {
-  const dx = Math.abs(b.x - a.x);
-  const len = Math.hypot(b.x - a.x, b.y - a.y);
-  // A steep string barely bows; a level one hangs most.
-  return Math.min(max, Math.max(3, len * slack * Math.sqrt(dx / (len || 1))));
-}
-
-/** Cubic through a and b whose middle sits `sag` px below the chord. */
-export function sagPath(a: Pt, b: Pt, sag: number): string {
-  const h = (4 / 3) * sag;
-  return `M ${r(a.x)} ${r(a.y)} C ${r(a.x + (b.x - a.x) / 3)} ${r(a.y + (b.y - a.y) / 3 + h)} ${r(
-    a.x + (2 * (b.x - a.x)) / 3,
-  )} ${r(a.y + (2 * (b.y - a.y)) / 3 + h)} ${r(b.x)} ${r(b.y)}`;
-}
-
-/** The point at t (0..1) on sagPath(a, b, sag). */
-export function sagPoint(a: Pt, b: Pt, sag: number, t: number): Pt {
-  const h = (4 / 3) * sag;
-  return {
-    x: a.x + (b.x - a.x) * t,
-    y: a.y + (b.y - a.y) * t + 3 * h * t * (1 - t),
-  };
-}
-
-/** Several pinned points strung in order, a small hang between each. */
-export function chainPath(pts: Pt[], slack = 0.05, max = 18): string {
-  if (pts.length < 2) return "";
-  let d = "";
-  for (let i = 1; i < pts.length; i++) {
-    const seg = sagPath(
-      pts[i - 1],
-      pts[i],
-      naturalSag(pts[i - 1], pts[i], slack, max),
-    );
-    d += i === 1 ? seg : seg.replace(/^M [^C]+/, " ");
-  }
-  return d;
-}
-
-function r(n: number) {
-  return Math.round(n * 10) / 10;
-}
+const r = (n: number) => Math.round(n * 10) / 10;
 
 /**
  * An octilinear route through the points, the way a metro map draws a line:
@@ -136,49 +87,6 @@ export function routePath(
   const last = poly[poly.length - 1];
   d += ` L ${r(last.x)} ${r(last.y)}`;
   return { d, corners };
-}
-
-/**
- * Fit a fixed-size board into its column. At or above `minWidth` the stage
- * keeps its design size and is scaled down with a transform; below it the
- * stage is left to CSS (the phone layout).
- */
-export function useFitStage(
-  outer: RefObject<HTMLElement | null>,
-  stage: RefObject<HTMLElement | null>,
-  design: { w: number; h: number },
-  minWidth = 900,
-) {
-  const [scale, setScale] = useState<number | null>(null);
-  useIsoLayoutEffect(() => {
-    const o = outer.current;
-    const s = stage.current;
-    if (!o || !s) return;
-    const mq = window.matchMedia(`(min-width: ${minWidth}px)`);
-    const fit = () => {
-      if (!mq.matches) {
-        s.style.transform = "";
-        s.style.left = "";
-        o.style.height = "";
-        setScale(null);
-        return;
-      }
-      const k = Math.min(1, o.clientWidth / design.w);
-      s.style.transform = `scale(${k})`;
-      s.style.left = `${Math.max(0, (o.clientWidth - design.w * k) / 2)}px`;
-      o.style.height = `${design.h * k}px`;
-      setScale(k);
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(o);
-    mq.addEventListener("change", fit);
-    return () => {
-      ro.disconnect();
-      mq.removeEventListener("change", fit);
-    };
-  }, [design.w, design.h, minWidth]);
-  return scale;
 }
 
 export interface PinGeo {

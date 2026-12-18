@@ -1,6 +1,6 @@
 "use client";
 
-// a1 · Case board. One length of red string, and what it does to each group
+// Case board. One length of red string, and what it does to each group
 // is the message:
 //   now      BetterCampus and IEX Devs overlap in the biggest spot, and the
 //            string is lassoed twice round the pair of them
@@ -72,70 +72,70 @@ function lasso(from: XY, pins: XY[], via?: XY[]): Knot[] {
 
 function wide(past: number): Board {
   const ring: XY[] = [
-    [342, 482],
-    [36, 436],
-    [42, 66],
-    [346, 40],
-    [652, 84],
-    [664, 446],
+    [342, 516],
+    [36, 470],
+    [42, 100],
+    [346, 74],
+    [652, 118],
+    [664, 480],
   ];
   const three = past > 2;
   // Two past roles make a Z with the LinkedIn slip as its last corner, so every
   // pin on the string is holding something. Three hang in a row.
   const pastSpots: Spot[] = three
     ? [
-        { x: 336, y: 640, w: 146, r: 1.4, pin: [408, 651] },
-        { x: 184, y: 630, w: 146, r: -1.2, pin: [256, 641] },
-        { x: 32, y: 642, w: 146, r: 1, pin: [104, 653] },
+        { x: 336, y: 674, w: 146, r: 1.4, pin: [408, 685] },
+        { x: 184, y: 664, w: 146, r: -1.2, pin: [256, 675] },
+        { x: 32, y: 676, w: 146, r: 1, pin: [104, 687] },
       ]
     : [
-        { x: 262, y: 556, w: 182, r: -1.5, pin: [278, 568] },
-        { x: 34, y: 640, w: 186, r: 1.6, pin: [205, 652] },
+        { x: 262, y: 590, w: 182, r: -1.5, pin: [278, 602] },
+        { x: 34, y: 674, w: 186, r: 1.6, pin: [205, 686] },
       ];
   const more: Spot = three
-    ? { x: 54, y: 926, w: 220, r: -1.2, pin: [70, 940] }
-    : { x: 240, y: 884, w: 220, r: 1.4, pin: [256, 898] };
+    ? { x: 54, y: 960, w: 220, r: -1.2, pin: [70, 974] }
+    : { x: 240, y: 918, w: 220, r: 1.4, pin: [256, 932] };
   return {
     w: 1120,
-    h: 985,
-    github: { x: 448, y: 508, w: 272, r: -1.2, pin: [468, 520] },
+    h: 1019,
+    github: { x: 448, y: 542, w: 272, r: -1.2, pin: [468, 554] },
     now: [
-      { x: 66, y: 88, w: 288, r: -2.8, pin: [210, 101] },
-      { x: 338, y: 110, w: 286, r: 2.2, pin: [482, 123] },
+      { x: 66, y: 122, w: 288, r: -2.8, pin: [210, 135] },
+      { x: 338, y: 144, w: 286, r: 2.2, pin: [482, 157] },
     ],
-    side: { x: 848, y: 100, w: 226, r: 2.6, pin: [870, 113] },
+    side: { x: 848, y: 134, w: 226, r: 2.6, pin: [870, 147] },
     past: pastSpots,
-    gig: { x: 494, y: 692, w: 274, r: -1.4, pin: [734, 705] },
-    flyer: { x: 846, y: 486, w: 230, r: 1.2, pin: [864, 499] },
+    gig: { x: 494, y: 726, w: 274, r: -1.4, pin: [734, 739] },
+    flyer: { x: 846, y: 520, w: 230, r: 1.2, pin: [864, 533] },
     more,
-    spool: { x: 992, y: 908, size: 222 },
+    spool: { x: 992, y: 942, size: 222 },
     bare: ring,
     tape: [
-      { text: "now", x: 30, y: 24, r: -5 },
-      { text: "on the side", x: 902, y: 396, r: -2.5 },
-      three ? { text: "before", x: 92, y: 540, r: -3 } : { text: "before", x: 66, y: 566, r: -4 },
-      { text: "freelance", x: 512, y: 660, r: 2 },
+      { text: "currently working for", x: 44, y: 18, r: -2.5 },
+      { text: "on the side", x: 902, y: 430, r: -2.5 },
+      three ? { text: "before", x: 92, y: 574, r: -3 } : { text: "before", x: 66, y: 600, r: -4 },
+      { text: "freelance", x: 512, y: 680, r: 2 },
     ],
     strings: [
-      { id: "now", group: "now", width: 5.4, knots: lasso([468, 520], ring) },
+      { id: "now", group: "now", width: 5.4, knots: lasso([468, 554], ring) },
       {
         id: "side",
         group: "side",
         width: 4.8,
         knots: [
-          { at: [702, 515], wrap: 1 },
+          { at: [702, 549], wrap: 1 },
           {
-            at: [870, 113],
+            at: [870, 147],
             via: [
-              [750, 484],
-              [792, 420],
-              [790, 344],
-              [740, 318],
-              [704, 356],
-              [728, 408],
-              [786, 398],
-              [826, 316],
-              [832, 206],
+              [750, 518],
+              [792, 454],
+              [790, 378],
+              [740, 352],
+              [704, 390],
+              [728, 442],
+              [786, 432],
+              [826, 350],
+              [832, 240],
             ],
             wrap: 2,
           },
@@ -148,13 +148,13 @@ function wide(past: number): Board {
         tone: "faded",
         frayed: true,
         knots: [
-          { at: [468, 520], wrap: -1 },
+          { at: [468, 554], wrap: -1 },
           ...pastSpots.map<Knot>((p) => ({ at: p.pin, sag: three ? 9 : 5, wrap: -1 })),
           // Round the last pin, then the end hangs loose.
           ...(three ? [] : [{ at: more.pin, sag: 2, wrap: -1 }]),
           three
-            ? { at: [34, 716], via: [[46, 668]] }
-            : { at: [216, 944], via: [[230, 908]] },
+            ? { at: [34, 750], via: [[46, 702]] }
+            : { at: [216, 978], via: [[230, 942]] },
         ],
       },
       {
@@ -162,17 +162,17 @@ function wide(past: number): Board {
         group: "gig",
         width: 5,
         knots: [
-          { at: [702, 515], wrap: -1 },
-          { at: [734, 705], sag: 3, wrap: 2 },
-          { at: [864, 499], sag: 9, wrap: 1 },
-          { at: [1058, 503], sag: 7, wrap: 1 },
+          { at: [702, 549], wrap: -1 },
+          { at: [734, 739], sag: 3, wrap: 2 },
+          { at: [864, 533], sag: 9, wrap: 1 },
+          { at: [1058, 537], sag: 7, wrap: 1 },
           {
-            at: [1034, 884],
+            at: [1034, 918],
             via: [
-              [1096, 580],
-              [1086, 690],
-              [1100, 790],
-              [1078, 858],
+              [1096, 614],
+              [1086, 724],
+              [1100, 824],
+              [1078, 892],
             ],
           },
         ],
@@ -183,44 +183,44 @@ function wide(past: number): Board {
 
 function narrow(past: number): Board {
   const ring: XY[] = [
-    [348, 204],
-    [346, 782],
-    [180, 800],
-    [14, 776],
-    [12, 200],
-    [180, 176],
+    [348, 238],
+    [346, 816],
+    [180, 834],
+    [14, 810],
+    [12, 234],
+    [180, 210],
   ];
   const three = past > 2;
   const pastSpots: Spot[] = [
-    { x: 178, y: 1190, w: 158, r: -1.6, pin: [320, 1201] },
-    { x: 14, y: 1206, w: 158, r: 2, pin: [158, 1217] },
+    { x: 178, y: 1224, w: 158, r: -1.6, pin: [320, 1235] },
+    { x: 14, y: 1240, w: 158, r: 2, pin: [158, 1251] },
   ];
   // A third past role hangs on its own row; everything below moves down.
   const d = three ? 290 : 0;
-  if (three) pastSpots.push({ x: 158, y: 1490, w: 158, r: -1.6, pin: [172, 1502] });
+  if (three) pastSpots.push({ x: 158, y: 1524, w: 158, r: -1.6, pin: [172, 1536] });
   const more: Spot = three
-    ? { x: 134, y: 1778, w: 190, r: -1.4, pin: [150, 1792] }
-    : { x: 156, y: 1488, w: 190, r: -1.4, pin: [172, 1502] };
+    ? { x: 134, y: 1812, w: 190, r: -1.4, pin: [150, 1826] }
+    : { x: 156, y: 1522, w: 190, r: -1.4, pin: [172, 1536] };
   return {
     w: 360,
-    h: 2272 + d,
+    h: 2306 + d,
     github: { x: 44, y: 16, w: 272, r: -1, pin: [64, 28] },
     now: [
-      { x: 28, y: 218, w: 236, r: -2.4, pin: [146, 230] },
-      { x: 98, y: 494, w: 236, r: 2, pin: [216, 506] },
+      { x: 28, y: 252, w: 236, r: -2.4, pin: [146, 264] },
+      { x: 98, y: 528, w: 236, r: 2, pin: [216, 540] },
     ],
-    side: { x: 128, y: 858, w: 204, r: 2.2, pin: [148, 870] },
+    side: { x: 128, y: 892, w: 204, r: 2.2, pin: [148, 904] },
     past: pastSpots,
-    gig: { x: 22, y: 1572 + d, w: 300, r: -1.2, pin: [292, 1585 + d] },
-    flyer: { x: 22, y: 1850 + d, w: 250, r: 1, pin: [40, 1863 + d] },
+    gig: { x: 22, y: 1606 + d, w: 300, r: -1.2, pin: [292, 1619 + d] },
+    flyer: { x: 22, y: 1884 + d, w: 250, r: 1, pin: [40, 1897 + d] },
     more,
-    spool: { x: 300, y: 2210 + d, size: 166 },
+    spool: { x: 300, y: 2244 + d, size: 166 },
     bare: ring,
     tape: [
-      { text: "now", x: 8, y: 160, r: -5 },
-      { text: "on the side", x: 5, y: 1030, r: -4 },
-      { text: "before", x: 22, y: 1156, r: -3 },
-      { text: "freelance", x: 30, y: 1530 + d, r: -2 },
+      { text: "currently working for", x: 8, y: 152, r: -2.5 },
+      { text: "on the side", x: 186, y: 852, r: 2 },
+      { text: "before", x: 22, y: 1190, r: -3 },
+      { text: "freelance", x: 30, y: 1564 + d, r: -2 },
     ],
     strings: [
       { id: "now", group: "now", width: 4.8, knots: lasso([298, 24], ring, [[334, 52], [336, 124]]) },
@@ -229,17 +229,17 @@ function narrow(past: number): Board {
         group: "side",
         width: 4.4,
         knots: [
-          { at: [14, 776], wrap: -1 },
+          { at: [14, 810], wrap: -1 },
           {
-            at: [148, 870],
+            at: [148, 904],
             via: [
-              [20, 850],
-              [62, 932],
-              [72, 984],
-              [40, 996],
-              [26, 958],
-              [58, 912],
-              [104, 876],
+              [20, 884],
+              [62, 966],
+              [72, 1018],
+              [40, 1030],
+              [26, 992],
+              [58, 946],
+              [104, 910],
             ],
             wrap: 2,
           },
@@ -252,13 +252,13 @@ function narrow(past: number): Board {
         tone: "faded",
         frayed: true,
         knots: [
-          { at: [346, 782], wrap: 1 },
-          { at: pastSpots[0].pin, via: [[345, 900], [346, 1110]], wrap: 1 },
+          { at: [346, 816], wrap: 1 },
+          { at: pastSpots[0].pin, via: [[345, 934], [346, 1144]], wrap: 1 },
           ...pastSpots.slice(1).map<Knot>((p) => ({ at: p.pin, sag: 7, wrap: -1 })),
           { at: more.pin, sag: 1, wrap: -1 },
           three
-            ? { at: [186, 1842], via: [[168, 1812]] }
-            : { at: [206, 1550], via: [[190, 1522]] },
+            ? { at: [186, 1876], via: [[168, 1846]] }
+            : { at: [206, 1584], via: [[190, 1556]] },
         ],
       },
       {
@@ -266,10 +266,10 @@ function narrow(past: number): Board {
         group: "gig",
         width: 4.4,
         knots: [
-          { at: [346, 782], wrap: -1 },
-          { at: [292, 1585 + d], via: [[353, 960], [353, 1300], [351, 1490 + d], [336, 1566 + d]], wrap: 2 },
-          { at: [254, 1867 + d], via: [[338, 1660 + d], [344, 1776 + d], [312, 1848 + d]], wrap: 1 },
-          { at: [40, 1863 + d], sag: 7, wrap: 1 },
+          { at: [346, 816], wrap: -1 },
+          { at: [292, 1619 + d], via: [[353, 994], [353, 1334], [351, 1524 + d], [336, 1600 + d]], wrap: 2 },
+          { at: [254, 1901 + d], via: [[338, 1694 + d], [344, 1810 + d], [312, 1882 + d]], wrap: 1 },
+          { at: [40, 1897 + d], sag: 7, wrap: 1 },
         ],
       },
       {
@@ -277,8 +277,8 @@ function narrow(past: number): Board {
         group: "gig",
         width: 4.4,
         knots: [
-          { at: [254, 1867 + d], wrap: 1 },
-          { at: [318, 2186 + d], via: [[306, 1930 + d], [300, 2040 + d], [342, 2130 + d]] },
+          { at: [254, 1901 + d], wrap: 1 },
+          { at: [318, 2220 + d], via: [[306, 1964 + d], [300, 2074 + d], [342, 2164 + d]] },
         ],
       },
     ],
@@ -370,11 +370,11 @@ function CaseBoard({
   // Every pin on the board: one through each piece, plus the bare ones.
   const flyerRight: XY = fit?.phone
     ? [254, boards.narrow.flyer.pin[1] + 4]
-    : [1058, 503];
+    : [1058, 537];
   const pins: XY[] = [
     b.github.pin,
     b.more.pin,
-    fit?.phone ? [298, 24] : [702, 515],
+    fit?.phone ? [298, 24] : [702, 549],
     ...now.map((_, i) => b.now[i].pin),
     ...(side ? [b.side.pin] : []),
     ...past.map((_, i) => b.past[i].pin),

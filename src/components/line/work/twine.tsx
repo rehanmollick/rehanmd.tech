@@ -1,6 +1,6 @@
 "use client";
 
-// Red string for the case board (a1), drawn on canvas as twisted twine.
+// Red string for the case board, drawn on canvas as twisted twine.
 //
 // A string is a list of knots: the pins it goes to, in order. Between two
 // pins it is pulled tight (a small sag), or slack and free to wander through

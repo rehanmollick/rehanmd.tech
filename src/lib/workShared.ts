@@ -1,9 +1,9 @@
-// Client-safe half of the work data: types and constants the variants need in
+// Client-safe half of the work data: types and constants the board needs in
 // the browser. Reading public/work/ needs Node's fs, so that stays in work.ts.
 
 export const WORK_EMAIL = "rehanmollick07@gmail.com";
 export const GITHUB_URL = "https://github.com/rehanmollick";
-/** Where the full history lives; every variant links it after the past roles. */
+/** Where the full history lives; the board links it after the past roles. */
 export const LINKEDIN_URL = "https://www.linkedin.com/in/rehanmollick/";
 
 export interface WorkItem {
@@ -41,32 +41,4 @@ export interface WorkGig {
 export interface WorkData {
   current: WorkItem[];
   past: WorkItem[];
-}
-
-export type WorkVariant = "case" | "route" | "hung" | "posters" | "departures";
-
-/** The variant shown for ?work=a and when there is no ?work= param. */
-export const DEFAULT_WORK_VARIANT: WorkVariant = "case";
-
-// ?work=a1|a2|a3 are the three pinboards, a is the pick among them,
-// b posters, c departures. The names work too.
-const ALIASES: Record<string, WorkVariant> = {
-  a: DEFAULT_WORK_VARIANT,
-  a1: "case",
-  a2: "route",
-  a3: "hung",
-  b: "posters",
-  c: "departures",
-  case: "case",
-  route: "route",
-  hung: "hung",
-  posters: "posters",
-  departures: "departures",
-};
-
-export function parseWorkVariant(
-  v: string | string[] | undefined,
-): WorkVariant {
-  const s = (Array.isArray(v) ? v[0] : v)?.toLowerCase();
-  return (s && ALIASES[s]) || DEFAULT_WORK_VARIANT;
 }
