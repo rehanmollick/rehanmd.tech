@@ -147,6 +147,7 @@ export default function DispatchesSection({ posts }: Props) {
         {/* Spotlights from above + bottom darkening */}
         <span
           aria-hidden
+          className="wall-shade"
           style={{
             position: "absolute",
             inset: 0,

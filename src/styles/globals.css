@@ -588,6 +588,13 @@ button {
   .pinboard > .dispatch:nth-child(even) {
     transform: rotate(1.1deg) !important;
   }
+  /* Stacked cards: only the foot of the wall falls into shadow, or the last
+     card goes grey next to the first. */
+  .wall-shade {
+    background:
+      radial-gradient(ellipse 420px 300px at 50% -5%, rgba(255, 180, 90, 0.24), transparent 70%),
+      linear-gradient(to bottom, transparent calc(100% - 60px), rgba(0, 0, 0, 0.5) 100%) !important;
+  }
   .coming-soon-tile {
     min-height: 132px !important;
   }
