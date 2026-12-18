@@ -221,6 +221,25 @@
   height: 322px;
   transform-origin: 0 0;
 }
+.lt-card-swing {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  perspective: 1400px;
+  pointer-events: none;
+}
+.lt-card-swing:active {
+  cursor: grabbing;
+}
+.lt-card-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.3, 0.1, 0.25, 1.12);
+}
 .lt-card-board {
   position: absolute;
   top: 102px;
@@ -229,8 +248,86 @@
   height: 220px;
   background: url("/line/cardboard.webp") 0 0 / 100% 100%;
   filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.7));
-  transform: rotate(-0.8deg);
   color: #1b130d;
+  pointer-events: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.lt-card-board.is-back {
+  transform: rotateY(180deg);
+  filter: brightness(0.93) drop-shadow(0 14px 14px rgba(0, 0, 0, 0.7));
+}
+/* Where the string goes through. */
+.lt-card-board::before,
+.lt-card-board::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #100a06;
+  box-shadow: inset 0 2px 2px #000, 0 1px 0 rgba(255, 225, 180, 0.35);
+}
+.lt-card-board::before {
+  left: 81px;
+  top: 29px;
+}
+.lt-card-board::after {
+  left: 567px;
+  top: 25px;
+}
+.lt-card-board.is-back::before {
+  left: 80px;
+  top: 25px;
+}
+.lt-card-board.is-back::after {
+  left: 566px;
+  top: 29px;
+}
+.lt-card-flip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: #b7201a;
+  font-family: var(--font-marker), cursive;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transform: rotate(-4deg);
+}
+.lt-card-flip:hover {
+  text-decoration: underline;
+}
+.lt-card-board ul {
+  position: absolute;
+  top: 48px;
+  left: 108px;
+  right: 46px;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 1px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lt-card-board li a {
+  display: block;
+  padding: 2px 0;
+  color: #1b130d;
+  font-family: var(--font-marker), cursive;
+  font-size: 27px;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.lt-card-board li a:hover,
+.lt-card-board li a:focus-visible {
+  color: #b7201a;
+  text-decoration: underline;
 }
 .lt-card-board h2 {
   position: absolute;
@@ -256,9 +353,9 @@
 }
 .lt-card-board svg {
   position: absolute;
-  top: 66px;
-  right: 26px;
-  width: 74px;
+  top: 56px;
+  right: 44px;
+  width: 66px;
   mix-blend-mode: multiply;
   fill: none;
   stroke: #b7201a;
@@ -271,6 +368,110 @@
   z-index: 2;
   max-width: none;
   pointer-events: none;
+}
+
+/* ---------- 5 · straps ---------- */
+.lt-straps {
+  position: relative;
+  container-type: inline-size;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.lt-pole {
+  position: absolute;
+  top: 0;
+  left: -8%;
+  right: -8%;
+  height: max(11px, 2.5cqw);
+  background: url("/line/pole.webp") 50% 50% / 100% 180%;
+  mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+}
+.lt-strap-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 0.5cqw;
+}
+/* 299x736 render; the pole runs through it 5.6% down, which is the pivot. */
+.lt-strap {
+  position: relative;
+  width: 10.2cqw;
+  aspect-ratio: 299 / 736;
+  margin-top: calc(max(5.5px, 1.25cqw) - 1.41cqw);
+  background: url("/line/strap.webp") 0 0 / 100% 100%;
+  transform-origin: 50% 5.6%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lt-strap:active,
+.lt-strap-note:active {
+  cursor: grabbing;
+}
+.lt-strap span {
+  position: absolute;
+  top: 26.4%;
+  left: 0;
+  right: 0;
+  height: 29%;
+  display: grid;
+  place-items: center;
+  padding-top: 0.5cqw;
+  font-family: var(--font-gothic), Impact, sans-serif;
+  font-size: 7.6cqw;
+  line-height: 1;
+  color: #f7ecd2;
+  text-shadow: 0 1px 1px rgba(60, 20, 0, 0.45);
+}
+/* A cardboard note tied on between the words. */
+.lt-strap-note {
+  position: relative;
+  width: 15cqw;
+  height: 22cqw;
+  margin: 0 1cqw;
+  transform-origin: 50% 1.25cqw;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lt-strap-note::before,
+.lt-strap-note::after {
+  content: "";
+  position: absolute;
+  top: 0.4cqw;
+  left: 50%;
+  width: 3px;
+  height: 11cqw;
+  border-radius: 2px;
+  background: repeating-linear-gradient(160deg, #d63a30 0 2px, #7d0f0f 2px 4px);
+  transform-origin: 50% 0;
+}
+.lt-strap-note::before {
+  transform: rotate(25deg);
+}
+.lt-strap-note::after {
+  transform: rotate(-25deg);
+}
+.lt-strap-note p {
+  position: absolute;
+  top: 9.6cqw;
+  left: 0;
+  right: 0;
+  height: 11.4cqw;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 1.4cqw 1cqw;
+  background: url("/line/cardboard-scrap.webp") 0 0 / 100% 100%;
+  color: #1b130d;
+  font-family: var(--font-marker), cursive;
+  font-size: 2.65cqw;
+  line-height: 1.02;
+  text-align: center;
+  text-wrap: balance;
+  transform: rotate(-1.5deg);
 }
 
 /* ---------- 4 · rollsign ---------- */
@@ -517,6 +718,48 @@
   .lt-card {
     margin-top: -20px;
   }
+  /* The note moves under the letters and hangs from the rings. */
+  .lt-strap-row {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .lt-strap {
+    width: 13cqw;
+    margin-top: calc(5.5px - 1.8cqw);
+  }
+  .lt-strap:nth-child(3) {
+    margin-right: 6cqw;
+  }
+  .lt-strap span {
+    font-size: 9.6cqw;
+  }
+  .lt-strap-note {
+    order: 1;
+    width: 62cqw;
+    height: 27cqw;
+    margin: -5cqw 14cqw 0;
+    transform-origin: 50% 0;
+  }
+  .lt-strap-note::before,
+  .lt-strap-note::after {
+    top: 0;
+    width: 2.5px;
+    height: 12cqw;
+  }
+  .lt-strap-note::before {
+    left: 12cqw;
+    transform: rotate(0deg);
+  }
+  .lt-strap-note::after {
+    left: 50cqw;
+    transform: rotate(0deg);
+  }
+  .lt-strap-note p {
+    top: 9cqw;
+    height: 17cqw;
+    font-size: 5.6cqw;
+    padding: 0 3cqw 2cqw;
+  }
   .lt-car {
     aspect-ratio: 629 / 425;
     background-image: url("/line/steel-phone.webp");
@@ -554,6 +797,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .lt-card-spin,
   .lt-roll,
   .lt-crank img {
     transition: none;

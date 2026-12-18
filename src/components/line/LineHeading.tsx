@@ -1,19 +1,22 @@
 "use client";
 
-// The Line's heading, as four different real things to choose from
-// (?top=1..4, default in lib/lineTop.ts), and the matching small marker that
+// The Line's heading, as five different real things to choose from
+// (?top=1..5, default in lib/lineTop.ts), and the matching small marker that
 // hangs under the work board pointing on to the projects.
 //   mosaic     station name tablet set in tile, on a glazed subway wall
 //   map        folded paper map, pinned up, a pen circle round "you are here"
-//   cardboard  torn cardboard and marker pen, hung on the board's red string
+//   cardboard  torn cardboard and marker pen, hung on the board's red string;
+//              swing it, or flip it for the stops written on the back
 //   rollsign   destination window in the side of a stainless train; turn the
 //              crank and the cloth roll runs through every stop
+//   straps     grab straps on a pole, a letter on each; they sway with the train
 // Materials are renders in public/line/.
 
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";
 import type { LineTopVariant } from "@/lib/lineTop";
 import { gothic, marker } from "./fonts";
+import { useSwing } from "./swing";
 import { Twine, type TwineSpec } from "./work/twine";
 import "./top.css";
 
@@ -27,8 +30,9 @@ export default function LineHeading({ variant, projects }: Props) {
     <div className={`lt lt-${variant} ${marker.variable} ${gothic.variable}`}>
       {variant === "mosaic" && <Mosaic />}
       {variant === "map" && <PaperMap projects={projects} />}
-      {variant === "cardboard" && <Cardboard />}
+      {variant === "cardboard" && <Cardboard projects={projects} />}
       {variant === "rollsign" && <Rollsign projects={projects} />}
+      {variant === "straps" && <Straps />}
     </div>
   );
 }
@@ -197,19 +201,24 @@ function MapArt({ plan, projects, className }: { plan: MapPlan; projects: Projec
 
 /* ---------- 3 · cardboard ---------- */
 
+const NAIL: [number, number] = [324, 26];
 const HANG: TwineSpec = {
   id: "hang",
   width: 5,
   knots: [
     { at: [88, 138], wrap: 2 },
-    { at: [324, 26], sag: 2, wrap: 1 },
+    { at: NAIL, sag: 2, wrap: 1 },
     { at: [574, 134], sag: 2, wrap: 2 },
   ],
 };
 
-function Cardboard() {
+function Cardboard({ projects }: { projects: Project[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0);
+  // Half turns, always onward, so it spins the same way each time.
+  const [turns, setTurns] = useState(0);
+  const back = turns % 2 === 1;
+  const swing = useSwing({ period: 1.9, damping: 0.75, max: 22, brush: 0.18, jolt: 0.2, nudge: 26 });
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -217,22 +226,95 @@ function Cardboard() {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  const flip = () => setTurns((t) => t + 1);
   return (
     <div className="lt-card" ref={ref}>
       <div className="lt-card-stage" style={{ transform: `scale(${k || 1})` }}>
-        <div className="lt-card-board">
-          <h2>The Line</h2>
-          <p>where I work, then stuff I built</p>
-          <svg viewBox="0 0 90 120" aria-hidden>
-            <path d="M50 8c-6 26-12 58-7 98M12 72c10 12 21 24 32 36 8-15 18-29 33-41" />
-          </svg>
+        <div
+          className="lt-card-swing"
+          ref={swing.ref}
+          {...swing.handlers}
+          style={{ transformOrigin: `${NAIL[0]}px ${NAIL[1]}px` }}
+        >
+          <div
+            className="lt-card-spin"
+            style={{ transformOrigin: `${NAIL[0]}px 50%`, transform: `rotateY(${turns * 180}deg)` }}
+          >
+            <div className="lt-card-board is-front" onClick={flip} inert={back}>
+              <h2>The Line</h2>
+              <p>where I work, then stuff I built</p>
+              <svg viewBox="0 0 90 120" aria-hidden>
+                <path d="M50 8c-6 26-12 58-7 98M12 72c10 12 21 24 32 36 8-15 18-29 33-41" />
+              </svg>
+              <button type="button" className="lt-card-flip">
+                flip me
+              </button>
+            </div>
+            <div className="lt-card-board is-back" onClick={flip} inert={!back}>
+              <ul>
+                {projects.map((p) => (
+                  <li key={p.id}>
+                    <a href={`#stop-${p.id}`} onClick={(e) => e.stopPropagation()}>
+                      {p.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className="lt-card-flip">
+                flip back
+              </button>
+            </div>
+            {k > 0 && <Twine spec={HANG} scale={k} shown pluck={0} />}
+          </div>
         </div>
-        {k > 0 && <Twine spec={HANG} scale={k} shown pluck={0} />}
-        {[HANG.knots[0].at, HANG.knots[1].at, HANG.knots[2].at].map(([x, y], i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={i} className="lt-pin" src={`/work/board/pin-${i + 1}.webp`} alt="" style={{ left: x - 33, top: y - 33 }} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="lt-pin" src="/work/board/pin-2.webp" alt="" style={{ left: NAIL[0] - 33, top: NAIL[1] - 33 }} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 5 · straps ---------- */
+
+function Straps() {
+  return (
+    <div className="lt-straps">
+      <h2 className="sr-only">The Line</h2>
+      <span className="lt-pole" aria-hidden />
+      <div className="lt-strap-row">
+        {"THE".split("").map((c, i) => (
+          <Strap key={i} letter={c} i={i} />
+        ))}
+        <StrapNote />
+        {"LINE".split("").map((c, i) => (
+          <Strap key={i + 4} letter={c} i={i + 4} />
         ))}
       </div>
+    </div>
+  );
+}
+
+function Strap({ letter, i }: { letter: string; i: number }) {
+  // No two hang quite alike, so they drift out of step.
+  const swing = useSwing({
+    period: 1.15 + ((i * 37) % 11) * 0.022,
+    damping: 0.8 + (i % 3) * 0.1,
+    max: 64,
+    jolt: 1.05 + ((i * 5) % 4) * 0.12,
+    nudge: 46 + ((i * 13) % 5) * 6,
+  });
+  return (
+    <div className="lt-strap" ref={swing.ref} {...swing.handlers} aria-hidden>
+      <span>{letter}</span>
+    </div>
+  );
+}
+
+function StrapNote() {
+  const swing = useSwing({ period: 1.45, damping: 0.9, max: 50, jolt: 0.75, nudge: 34 });
+  return (
+    <div className="lt-strap-note" ref={swing.ref} {...swing.handlers}>
+      <p>where I work, then stuff I built</p>
     </div>
   );
 }
@@ -287,7 +369,7 @@ function Rollsign({ projects }: { projects: Project[] }) {
 export function ProjectsSign({ variant, first }: { variant: LineTopVariant; first?: Project }) {
   const href = first ? `#stop-${first.id}` : "#stations";
   return (
-    <a className={`lt-next is-${variant} ${marker.variable} ${gothic.variable}`} href={href}>
+    <a className={`lt-next is-${variant === "straps" ? "cardboard" : variant} ${marker.variable} ${gothic.variable}`} href={href}>
       {variant === "mosaic" && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src="/line/mosaic-plaque.webp" alt="Projects, below" width={520} height={168} />
@@ -298,7 +380,7 @@ export function ProjectsSign({ variant, first }: { variant: LineTopVariant; firs
           <span>next stop: {first?.title} ↓</span>
         </span>
       )}
-      {variant === "cardboard" && <span className="lt-next-in">stuff I built ↓</span>}
+      {(variant === "cardboard" || variant === "straps") && <span className="lt-next-in">stuff I built ↓</span>}
       {variant === "rollsign" && <span className="lt-next-in">Projects ↓</span>}
     </a>
   );

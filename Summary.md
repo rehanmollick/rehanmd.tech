@@ -94,8 +94,9 @@ src/
       NewspaperReader.tsx            Modal reader styled like a newspaper
     line/                            "The Line": projects as a metro line
       LineSection.tsx                Outer section
-      LineHeading.tsx                The heading, four ways (?top=1|2|3|4) + the matching ProjectsSign under the board
-      top.css                        Styles for all four; materials are renders in public/line/
+      LineHeading.tsx                The heading, five ways (?top=1..5) + the matching ProjectsSign under the board
+      top.css                        Styles for all five; materials are renders in public/line/
+      swing.ts                       Pendulum physics for the hung headings
       fonts.ts                       Marker pen and rollsign gothic
       MetroTrack.tsx                 The vertical line itself
       StationPlaque.tsx              Project card (station)
@@ -324,7 +325,7 @@ If you're picking the project up after a long pause, run `npx tsc --noEmit` firs
 ### Fifth follow-up: the signs around the board
 
 - The LIVE badge went, then a flat black strip-map sign was tried and rejected as terrible: next to the board, anything that looks like a flat vector graphic looks cheap. Headings here have to look like real objects.
-- Four real ones to pick from, `?top=1|2|3|4` (`lib/lineTop.ts`, default 1): tile mosaic on a subway wall, folded paper map with linked stops, cardboard and marker hung on the red string, rollsign in a stainless train side with a crank that runs through every project. Each has a matching marker under the board (`ProjectsSign`). Once one is picked, delete the others and their files in `public/line/`.
+- Five real ones to pick from, `?top=1..5` (`lib/lineTop.ts`, default 3): 1 tile mosaic, 2 folded paper map with linked stops, 3 cardboard and marker on the red string, 4 rollsign in a stainless train side with a crank, 5 grab straps on a pole with a letter on each. The user leans to 3: small things hanging in the black fit, panels that fill it do not. 3 swings when grabbed and flips to a linked list of stops; 5 sways on scroll, brush and drag. Both run on `swing.ts` (damped pendulums, one shared frame loop, asleep when still). Each has a matching marker under the board (`ProjectsSign`). Once one is picked, delete the others and their files in `public/line/`.
 - Stations have `#stop-<project id>` anchors. The work board itself is final: do not change it.
 - No glowing or flashing circles in this section: the LIVE dot, the bulbs along the orange line and the terminus pulse are gone. Do not add them back.
 
