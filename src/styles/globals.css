@@ -177,39 +177,6 @@ button {
    Keyframes — extracted verbatim from the original design spec
    ============================================================ */
 
-@keyframes flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  47% {
-    opacity: 0.4;
-  }
-  49% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.3;
-  }
-  52% {
-    opacity: 1;
-  }
-}
-
-@keyframes flick {
-  0%,
-  92%,
-  100% {
-    opacity: 0.45;
-  }
-  94% {
-    opacity: 0.1;
-  }
-  96% {
-    opacity: 0.5;
-  }
-}
-
 @keyframes eq {
   0%,
   100% {
@@ -249,18 +216,6 @@ button {
 
 /* Named stationPulse (not `pulse`) so it can't shadow Tailwind's
    animate-pulse keyframes used by SceneLoader. */
-@keyframes stationPulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(0.7);
-    opacity: 0.6;
-  }
-}
-
 @keyframes blink {
   50% {
     opacity: 0.35;
@@ -457,19 +412,6 @@ button {
   .line-section {
     padding: 56px 0 72px !important;
   }
-  .line-heading {
-    margin: 0 auto 28px !important;
-    padding: 0 16px !important;
-  }
-  .line-heading h2 {
-    font-size: clamp(30px, 10vw, 56px) !important;
-  }
-  .line-heading .badge {
-    font-size: 11px !important;
-    padding: 7px 12px !important;
-    letter-spacing: 0.14em !important;
-  }
-
   .line-body {
     padding: 0 10px !important;
   }
@@ -800,7 +742,11 @@ button {
    desktop, the left rail on phones). The interchange variant moves it to its
    hub instead. */
 .line-top {
-  padding-bottom: 130px;
+  padding-bottom: 138px;
+}
+/* The strip map links here; stop clear of the fixed nav. */
+.station {
+  scroll-margin-top: 60px;
 }
 .line-anchor {
   position: absolute;
@@ -817,7 +763,7 @@ button {
 }
 @media (max-width: 1024px) {
   .line-top {
-    padding-bottom: 52px;
+    padding-bottom: 116px;
   }
   .line-anchor {
     left: 20px;

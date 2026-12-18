@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";
+import { ProjectsSign } from "./LineHeading";
 import StationMarker from "./StationMarker";
 import StationPlaque from "./StationPlaque";
 import Terminus from "./Terminus";
@@ -45,7 +46,6 @@ interface Props {
 export default function MetroTrack({ projects, work, workVariant }: Props) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState("");
-  const [bulbs, setBulbs] = useState<{ x: number; y: number; dim: boolean }[]>([]);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
   useEffect(() => {
@@ -95,7 +95,6 @@ export default function MetroTrack({ projects, work, workVariant }: Props) {
       }
       if (points.length < 2) {
         setPath("");
-        setBulbs([]);
         return;
       }
 
@@ -188,24 +187,6 @@ export default function MetroTrack({ projects, work, workVariant }: Props) {
         d += ` L ${b.x} ${b.y}`;
       }
       setPath(d);
-
-      // Distribute bulbs along the path using a temporary SVG path measurer.
-      const ns = "http://www.w3.org/2000/svg";
-      const tmp = document.createElementNS(ns, "path");
-      tmp.setAttribute("d", d);
-      const L = (tmp as SVGPathElement).getTotalLength?.() ?? 0;
-      if (L > 0) {
-        const count = Math.max(8, Math.floor(L / 140));
-        const next: { x: number; y: number; dim: boolean }[] = [];
-        for (let i = 0; i < count; i++) {
-          const t = (i + 0.5) / count;
-          const pt = (tmp as SVGPathElement).getPointAtLength(L * t);
-          next.push({ x: pt.x, y: pt.y, dim: i % 5 === 3 });
-        }
-        setBulbs(next);
-      } else {
-        setBulbs([]);
-      }
     };
 
     let raf = 0;
@@ -290,45 +271,12 @@ export default function MetroTrack({ projects, work, workVariant }: Props) {
         )}
       </svg>
 
-      {/* Bulb-string overlay distributed along the path */}
-      <div
-        className="bulb-string"
-        aria-hidden
-        style={{
-          position: "absolute",
-          inset: 0,
-          pointerEvents: "none",
-          zIndex: 2,
-        }}
-      >
-        {bulbs.map((b, i) => (
-          <span
-            key={i}
-            className={`bulb${b.dim ? " dim" : ""}`}
-            style={{
-              position: "absolute",
-              width: 12,
-              height: 12,
-              borderRadius: "50%",
-              transform: "translate(-50%,-50%)",
-              left: b.x,
-              top: b.y,
-              background:
-                "radial-gradient(circle, var(--lamp), var(--accent) 60%, transparent 80%)",
-              boxShadow:
-                "0 0 14px var(--lamp), 0 0 28px rgba(255,180,80,.45)",
-              opacity: b.dim ? 0.35 : 1,
-              animation: b.dim ? "flick 4s ease-in-out infinite" : undefined,
-            }}
-          />
-        ))}
-      </div>
-
       {/* Top of the line: what I'm working on now, then what came before.
           Each variant renders the invisible anchor the drawn line starts
           from, just inside its bottom edge. */}
       <div className="line-top" style={{ position: "relative", zIndex: 3 }}>
         <WorkSection work={work} variant={workVariant} />
+        <ProjectsSign first={projects[0]} />
       </div>
 
       {/* Stations container */}
@@ -338,6 +286,7 @@ export default function MetroTrack({ projects, work, workVariant }: Props) {
           return (
             <div
               key={project.id}
+              id={`stop-${project.id}`}
               className={`station ${layout.side}`}
               data-station-idx={i}
               style={{

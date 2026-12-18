@@ -6,7 +6,7 @@
 //            string is lassoed twice round the pair of them
 //   side     Trevlyn hangs off to the right on slack string with a loop in it
 //   past     older, smaller, yellowed prints on faded string that zigzags
-//            back through them and ends cut and fraying
+//            back through them to the LinkedIn slip and ends cut and fraying
 //   freelance  the gig's card, then the string runs on to a tear-off flyer
 //            and into a spool with plenty left on it
 // My GitHub card sits where the strings meet. Cork, pins, wood and spool are
@@ -68,14 +68,14 @@ interface Board {
 }
 
 /** Twice round the outside of a set of pins, the second lap a hair off. */
-function lasso(from: XY, pins: XY[]): Knot[] {
+function lasso(from: XY, pins: XY[], via?: XY[]): Knot[] {
   const lap = (o: number) =>
     pins.map<Knot>(([x, y], i) => ({
       at: [x + o * (i % 2 ? 1 : -1), y + o * (i % 3 ? -1 : 1)],
       sag: 2 + o,
       wrap: 1,
     }));
-  return [{ at: from, wrap: 1 }, ...lap(0), ...lap(3.5), { at: pins[0], sag: 3, wrap: 1 }];
+  return [{ at: from, wrap: 1 }, ...lap(0).map((k, i) => (i === 0 && via ? { ...k, via } : k)), ...lap(3.5), { at: pins[0], sag: 3, wrap: 1 }];
 }
 
 function wide(past: number): Board {
@@ -88,30 +88,25 @@ function wide(past: number): Board {
     [664, 446],
   ];
   const three = past > 2;
+  // Two past roles make a Z with the LinkedIn slip as its last corner, so every
+  // pin on the string is holding something. Three hang in a row.
   const pastSpots: Spot[] = three
     ? [
-        { x: 336, y: 630, w: 146, r: 1.4, pin: [408, 641] },
-        { x: 184, y: 640, w: 146, r: -1.2, pin: [256, 651] },
-        { x: 32, y: 632, w: 146, r: 1, pin: [104, 643] },
+        { x: 336, y: 640, w: 146, r: 1.4, pin: [408, 651] },
+        { x: 184, y: 630, w: 146, r: -1.2, pin: [256, 641] },
+        { x: 32, y: 642, w: 146, r: 1, pin: [104, 653] },
       ]
     : [
-        { x: 258, y: 628, w: 186, r: 1.7, pin: [352, 640] },
-        { x: 50, y: 642, w: 186, r: -1.5, pin: [144, 654] },
+        { x: 262, y: 556, w: 182, r: -1.5, pin: [278, 568] },
+        { x: 34, y: 640, w: 186, r: 1.6, pin: [205, 652] },
       ];
-  const highs: XY[] = three
-    ? [
-        [332, 560],
-        [180, 566],
-        [36, 556],
-      ]
-    : [
-        [248, 556],
-        [46, 562],
-      ];
+  const more: Spot = three
+    ? { x: 54, y: 926, w: 220, r: -1.2, pin: [70, 940] }
+    : { x: 240, y: 884, w: 220, r: 1.4, pin: [256, 898] };
   return {
     w: 1120,
     h: 985,
-    github: { x: 446, y: 510, w: 256, r: -1.2, pin: [468, 522] },
+    github: { x: 448, y: 508, w: 272, r: -1.2, pin: [468, 520] },
     now: [
       { x: 66, y: 88, w: 288, r: -2.8, pin: [210, 101] },
       { x: 338, y: 110, w: 286, r: 2.2, pin: [482, 123] },
@@ -120,27 +115,27 @@ function wide(past: number): Board {
     past: pastSpots,
     gig: { x: 494, y: 692, w: 274, r: -1.4, pin: [734, 705] },
     flyer: { x: 846, y: 486, w: 230, r: 1.2, pin: [864, 499] },
-    more: { x: 54, y: 928, w: 214, r: -1.2, pin: [66, 939] },
+    more,
     spool: { x: 992, y: 908, size: 222 },
-    bare: [...ring, ...highs],
+    bare: ring,
     tape: [
       { text: "now", x: 30, y: 24, r: -5 },
       { text: "on the side", x: 902, y: 396, r: -2.5 },
-      { text: "before", x: 92, y: 520, r: -3 },
-      { text: "freelance", x: 520, y: 654, r: 2 },
+      three ? { text: "before", x: 92, y: 540, r: -3 } : { text: "before", x: 66, y: 566, r: -4 },
+      { text: "freelance", x: 512, y: 660, r: 2 },
     ],
     strings: [
-      { id: "now", group: "now", width: 5.4, knots: lasso([468, 522], ring) },
+      { id: "now", group: "now", width: 5.4, knots: lasso([468, 520], ring) },
       {
         id: "side",
         group: "side",
         width: 4.8,
         knots: [
-          { at: [686, 518], wrap: 1 },
+          { at: [702, 515], wrap: 1 },
           {
             at: [870, 113],
             via: [
-              [738, 486],
+              [750, 484],
               [792, 420],
               [790, 344],
               [740, 318],
@@ -161,12 +156,13 @@ function wide(past: number): Board {
         tone: "faded",
         frayed: true,
         knots: [
-          { at: [468, 522], wrap: -1 },
-          ...pastSpots.flatMap<Knot>((s, i) => [
-            { at: s.pin, sag: 4, wrap: -1 },
-            { at: highs[i], sag: 4, wrap: i % 2 ? -1 : 1 },
-          ]),
-          { at: [three ? 20 : 26, 634], via: [[three ? 18 : 22, 596]] },
+          { at: [468, 520], wrap: -1 },
+          ...pastSpots.map<Knot>((p) => ({ at: p.pin, sag: three ? 9 : 5, wrap: -1 })),
+          // Round the last pin, then the end hangs loose.
+          ...(three ? [] : [{ at: more.pin, sag: 2, wrap: -1 }]),
+          three
+            ? { at: [34, 716], via: [[46, 668]] }
+            : { at: [216, 944], via: [[230, 908]] },
         ],
       },
       {
@@ -174,7 +170,7 @@ function wide(past: number): Board {
         group: "gig",
         width: 5,
         knots: [
-          { at: [686, 518], wrap: -1 },
+          { at: [702, 515], wrap: -1 },
           { at: [734, 705], sag: 3, wrap: 2 },
           { at: [864, 499], sag: 9, wrap: 1 },
           { at: [1058, 503], sag: 7, wrap: 1 },
@@ -195,29 +191,28 @@ function wide(past: number): Board {
 
 function narrow(past: number): Board {
   const ring: XY[] = [
-    [180, 176],
     [348, 204],
     [346, 782],
     [180, 800],
     [14, 776],
     [12, 200],
+    [180, 176],
   ];
   const three = past > 2;
   const pastSpots: Spot[] = [
-    { x: 178, y: 1206, w: 158, r: -1.6, pin: [258, 1217] },
-    { x: 14, y: 1216, w: 158, r: 2, pin: [92, 1227] },
-  ];
-  const highs: XY[] = [
-    [176, 1150],
-    [16, 1156],
+    { x: 178, y: 1190, w: 158, r: -1.6, pin: [320, 1201] },
+    { x: 14, y: 1206, w: 158, r: 2, pin: [158, 1217] },
   ];
   // A third past role hangs on its own row; everything below moves down.
   const d = three ? 290 : 0;
-  if (three) pastSpots.push({ x: 92, y: 1490, w: 158, r: 1.6, pin: [172, 1501] });
+  if (three) pastSpots.push({ x: 158, y: 1490, w: 158, r: -1.6, pin: [172, 1502] });
+  const more: Spot = three
+    ? { x: 134, y: 1778, w: 190, r: -1.4, pin: [150, 1792] }
+    : { x: 156, y: 1488, w: 190, r: -1.4, pin: [172, 1502] };
   return {
     w: 360,
     h: 2272 + d,
-    github: { x: 52, y: 34, w: 256, r: -1, pin: [74, 46] },
+    github: { x: 44, y: 16, w: 272, r: -1, pin: [64, 28] },
     now: [
       { x: 28, y: 218, w: 236, r: -2.4, pin: [146, 230] },
       { x: 98, y: 494, w: 236, r: 2, pin: [216, 506] },
@@ -226,17 +221,17 @@ function narrow(past: number): Board {
     past: pastSpots,
     gig: { x: 22, y: 1572 + d, w: 300, r: -1.2, pin: [292, 1585 + d] },
     flyer: { x: 22, y: 1850 + d, w: 250, r: 1, pin: [40, 1863 + d] },
-    more: { x: 18, y: 1488 + d, w: 212, r: -1.4, pin: [30, 1496 + d] },
+    more,
     spool: { x: 300, y: 2210 + d, size: 166 },
-    bare: [...ring, ...highs, [346, 1146]],
+    bare: ring,
     tape: [
-      { text: "now", x: 16, y: 150, r: -5 },
+      { text: "now", x: 8, y: 160, r: -5 },
       { text: "on the side", x: 5, y: 1030, r: -4 },
-      { text: "before", x: 206, y: 1126, r: 2.5 },
+      { text: "before", x: 22, y: 1156, r: -3 },
       { text: "freelance", x: 30, y: 1530 + d, r: -2 },
     ],
     strings: [
-      { id: "now", group: "now", width: 4.8, knots: lasso([74, 46], ring) },
+      { id: "now", group: "now", width: 4.8, knots: lasso([298, 24], ring, [[334, 52], [336, 124]]) },
       {
         id: "side",
         group: "side",
@@ -266,15 +261,12 @@ function narrow(past: number): Board {
         frayed: true,
         knots: [
           { at: [346, 782], wrap: 1 },
-          { at: [346, 1146], sag: 1, wrap: 1 },
-          { at: pastSpots[0].pin, sag: 3, wrap: -1 },
-          { at: highs[0], sag: 3, wrap: 1 },
-          { at: pastSpots[1].pin, sag: 3, wrap: -1 },
-          { at: highs[1], sag: 3, wrap: 1 },
-          ...(three
-            ? [{ at: pastSpots[2].pin, via: [[6, 1300], [10, 1450], [80, 1488]] as XY[], wrap: 1 }]
-            : []),
-          three ? { at: [226, 1480], sag: 4 } : { at: [10, 1214], via: [[8, 1188]] },
+          { at: pastSpots[0].pin, via: [[345, 900], [346, 1110]], wrap: 1 },
+          ...pastSpots.slice(1).map<Knot>((p) => ({ at: p.pin, sag: 7, wrap: -1 })),
+          { at: more.pin, sag: 1, wrap: -1 },
+          three
+            ? { at: [186, 1842], via: [[168, 1812]] }
+            : { at: [206, 1550], via: [[190, 1522]] },
         ],
       },
       {
@@ -282,8 +274,8 @@ function narrow(past: number): Board {
         group: "gig",
         width: 4.4,
         knots: [
-          { at: [346, 1146], wrap: -1 },
-          { at: [292, 1585 + d], via: [[349, 1300], [351, 1490 + d], [336, 1566 + d]], wrap: 2 },
+          { at: [346, 782], wrap: -1 },
+          { at: [292, 1585 + d], via: [[353, 960], [353, 1300], [351, 1490 + d], [336, 1566 + d]], wrap: 2 },
           { at: [254, 1867 + d], via: [[338, 1660 + d], [344, 1776 + d], [312, 1848 + d]], wrap: 1 },
           { at: [40, 1863 + d], sag: 7, wrap: 1 },
         ],
@@ -389,7 +381,8 @@ function CaseBoard({
     : [1058, 503];
   const pins: XY[] = [
     b.github.pin,
-    fit?.phone ? [286, 42] : [686, 518],
+    b.more.pin,
+    fit?.phone ? [298, 24] : [702, 515],
     ...now.map((_, i) => b.now[i].pin),
     ...(side ? [b.side.pin] : []),
     ...past.map((_, i) => b.past[i].pin),
@@ -425,15 +418,17 @@ function CaseBoard({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/work/board/github-avatar.webp" alt="" width={62} height={62} />
+              <span className="wk-k-gh-face">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/work/board/github-avatar.webp" alt="Md Rehan Mollick" width={96} height={96} />
+              <svg viewBox="0 0 16 16" aria-hidden>
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                </svg>
+              </span>
               <span className="wk-k-gh-text">
                 <span className="wk-k-gh-name">Md Rehan Mollick</span>
-                <span className="wk-k-gh-user">github.com/rehanmollick ↗</span>
+                <span className="wk-k-gh-user">rehanmollick ↗</span>
               </span>
-              <svg viewBox="0 0 16 16" aria-hidden>
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-              </svg>
             </a>
 
             {now.map((it, i) => (

@@ -76,7 +76,6 @@ export default function Terminus({ variant, label, sub }: Props) {
               inset: 8,
               borderRadius: "50%",
               background: "var(--accent)",
-              animation: "stationPulse 2s infinite",
               display: "block",
             }}
           />

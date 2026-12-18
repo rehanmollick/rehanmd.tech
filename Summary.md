@@ -94,7 +94,8 @@ src/
       NewspaperReader.tsx            Modal reader styled like a newspaper
     line/                            "The Line": projects as a metro line
       LineSection.tsx                Outer section
-      LineHeading.tsx                Title + chip
+      LineHeading.tsx                Overhead sign with the strip map (links to every stop) + ProjectsSign under the board
+      guide.css                      Styles for both signs
       MetroTrack.tsx                 The vertical line itself
       StationPlaque.tsx              Project card (station)
       StationMarker.tsx              Node + sign on the line
@@ -315,8 +316,14 @@ If you're picking the project up after a long pause, run `npx tsc --noEmit` firs
 
 ### Fourth follow-up: a1 rebuilt around grouping (default)
 
-- One length of red string, and what it does is the message. Now: BetterCampus and IEX Devs overlap, lassoed twice. On the side: Trevlyn (`side: true` in its work.md) on slack string with a loop. Before: faded string zigzags back through yellowed prints and ends frayed. Freelance: the gig card (`gig:` in freelance/work.md, no client or streamer names), then a tear-off flyer (a tab tears off and copies the email), then a spool with string left on it. My GitHub card (real avatar) is where the strings meet; the subject photo is gone.
+- One length of red string, and what it does is the message. Now: BetterCampus and IEX Devs overlap, lassoed twice. On the side: Trevlyn (`side: true` in its work.md) on slack string with a loop. Before: faded string goes Perplexity, Texas Convergent, LinkedIn slip and ends frayed; every pin on it holds something. Freelance: the gig card (`gig:` in freelance/work.md, no client or streamer names), then a tear-off flyer (a tab tears off and copies the email), then a spool with string left on it. My GitHub card (real avatar) is where the strings meet; the subject photo is gone.
 - Cork, wood, pushpins, spool: rendered in Blender, saved in `public/work/board/`. That folder has no work.md, so the loader skips it.
 - Positions and string routes are the numbers in `wide()` and `narrow()` in WorkCase.tsx. Move a card and its `pin` together, then any string that goes to that pin.
+
+### Fifth follow-up: the signs around the board
+
+- The Line's heading (title, subtitle, flashing LIVE badge) became a hung station sign: a one-sentence explanation and a strip map, "you are here" at Work, then every project as a link (`#stop-<project id>`). New projects show up on it by themselves. Phones fold the map four stops to a row.
+- A small "Projects, next stop: ..." sign hangs under the board (`ProjectsSign`, rendered in MetroTrack).
+- No glowing or flashing circles in this section: the LIVE dot, the bulbs along the orange line and the terminus pulse are gone. Do not add them back.
 
 **Adding a past role:** make `public/work/<id>/` with a `work.md` (name, role, line, href, start, end as YYYY-MM), plus `logo.png` (512x512) and `shot.webp` (front page, 1440x900). With `end` set it lands in the before row, newest first. Without images it still renders: a monogram for the logo, the name typeset for the shot.

@@ -44,7 +44,7 @@ export default function LineSection({
       <Steam top="60%" right="15%" delay="3s" />
       <Steam top="40%" left="45%" delay="5s" />
 
-      <LineHeading stationCount={projects.length} />
+      <LineHeading projects={projects} />
       <MetroTrack projects={projects} work={work} workVariant={workVariant} />
     </section>
   );
