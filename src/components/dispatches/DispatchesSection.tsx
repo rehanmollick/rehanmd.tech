@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from "react";
 import type { BlogPostMeta } from "@/lib/mdx";
-import DispatchCard from "./DispatchCard";
+import DispatchCard, { VARIANTS } from "./DispatchCard";
 
 const PER_WALL = 9;
 const NEW_DISPATCH_TILE = "__add__";
@@ -323,10 +323,10 @@ function NextIssueSlip({ layout, issue }: { layout: Layout; issue: number }) {
         height: layout.h,
         transform: `rotate(${layout.tilt}deg)`,
         zIndex: layout.z,
-        background:
-          "linear-gradient(175deg, rgba(255,255,255,.35), transparent 40%), var(--news-paper)",
+        // The same paper as the first post.
+        background: VARIANTS[0].bg,
         color: "var(--news-text)",
-        boxShadow: "0 10px 18px rgba(0,0,0,.5)",
+        boxShadow: "0 10px 18px rgba(0,0,0,.5), inset 0 0 40px rgba(180,150,100,.2)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",

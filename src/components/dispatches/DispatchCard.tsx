@@ -8,7 +8,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { BlogPostMeta } from "@/lib/mdx";
 
-const VARIANTS = [
+export const VARIANTS = [
   // default
   {
     bg: "linear-gradient(135deg, #f2ebd7 0%, #e8dfc5 40%, #ded2b2 100%)",
