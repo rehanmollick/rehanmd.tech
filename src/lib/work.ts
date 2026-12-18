@@ -15,6 +15,8 @@
 //   end: 2025-12          leave out while it is still going (current)
 //   order: 1              current items sort by this, then newest first
 //   open: true            the freelance invitation (email, no picture)
+//   side: true            current, but on the side
+//   gig: {name, line, when, stats}  freelance only: the last gig, no client name
 //   hidden: true          keep the folder but leave it off the site
 //
 // Copy stays short on purpose: GitHub and LinkedIn carry the long versions.
@@ -23,7 +25,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
-import { WORK_EMAIL, type WorkData, type WorkItem } from "./workShared";
+import { WORK_EMAIL, type WorkData, type WorkGig, type WorkItem } from "./workShared";
 
 export { WORK_EMAIL, DEFAULT_WORK_VARIANT, parseWorkVariant } from "./workShared";
 export type { WorkData, WorkItem, WorkVariant } from "./workShared";
@@ -67,6 +69,18 @@ function bareDomain(href: string): string {
   }
 }
 
+function readGig(v: unknown): WorkGig | null {
+  if (!v || typeof v !== "object") return null;
+  const g = v as Record<string, unknown>;
+  if (!g.name) return null;
+  return {
+    name: String(g.name),
+    line: String(g.line ?? ""),
+    when: String(g.when ?? ""),
+    stats: Array.isArray(g.stats) ? g.stats.map(String) : [],
+  };
+}
+
 interface Read extends WorkItem {
   order: number;
 }
@@ -105,6 +119,8 @@ function readOne(id: string): Read | null {
     since: month(start),
     period: period(start, end),
     open,
+    side: fm.side === true,
+    gig: readGig(fm.gig),
     logo: firstExisting(id, "logo", ["svg", "png", "webp"]),
     shot: firstExisting(id, "shot", ["webp", "jpg", "png"]),
     order: typeof fm.order === "number" ? fm.order : 99,

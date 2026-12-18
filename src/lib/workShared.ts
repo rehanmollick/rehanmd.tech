@@ -2,6 +2,7 @@
 // the browser. Reading public/work/ needs Node's fs, so that stays in work.ts.
 
 export const WORK_EMAIL = "rehanmollick07@gmail.com";
+export const GITHUB_URL = "https://github.com/rehanmollick";
 /** Where the full history lives; every variant links it after the past roles. */
 export const LINKEDIN_URL = "https://www.linkedin.com/in/rehanmollick/";
 
@@ -22,8 +23,19 @@ export interface WorkItem {
   period: string;
   /** Freelance: an open invitation rather than a role. */
   open: boolean;
+  /** Current, but on the side rather than the day job. */
+  side: boolean;
+  /** Freelance: the last gig, described without naming the client. */
+  gig: WorkGig | null;
   logo: string | null;
   shot: string | null;
+}
+
+export interface WorkGig {
+  name: string;
+  line: string;
+  when: string;
+  stats: string[];
 }
 
 export interface WorkData {
@@ -34,7 +46,7 @@ export interface WorkData {
 export type WorkVariant = "case" | "route" | "hung" | "posters" | "departures";
 
 /** The variant shown for ?work=a and when there is no ?work= param. */
-export const DEFAULT_WORK_VARIANT: WorkVariant = "route";
+export const DEFAULT_WORK_VARIANT: WorkVariant = "case";
 
 // ?work=a1|a2|a3 are the three pinboards, a is the pick among them,
 // b posters, c departures. The names work too.

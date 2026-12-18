@@ -1,285 +1,519 @@
 "use client";
 
-// a1 · Case board. The detective's wall, about me: my photo pinned in the
-// middle as the subject, every role around it as a piece of evidence, red
-// yarn from the subject to each one. Each role's logo is a pinback button,
-// and that button is the pin holding the print up. A manila tag hangs off
-// every string with its dates. Past roles are smaller, faded, stamped FILED.
-// Freelance is the WANTED poster.
+// a1 · Case board. One length of red string, and what it does to each group
+// is the message:
+//   now      BetterCampus and IEX Devs overlap in the biggest spot, and the
+//            string is lassoed twice round the pair of them
+//   side     Trevlyn hangs off to the right on slack string with a loop in it
+//   past     older, smaller, yellowed prints on faded string that zigzags
+//            back through them and ends cut and fraying
+//   freelance  the gig's card, then the string runs on to a tear-off flyer
+//            and into a spool with plenty left on it
+// My GitHub card sits where the strings meet. Cork, pins, wood and spool are
+// Blender renders in public/work/board/; the string is drawn by twine.tsx.
 //
-// Desktop is a hand-placed 1120x920 board, scaled to fit the column. Hover a
-// piece and its string tightens while the rest go quiet. Phones: the pieces
-// go two to a row under the subject, still strung to it.
+// Everything is hand-placed on one of two boards, 1120 wide or 360 for
+// phones, and scaled to the column. Positions are fixed, so pins and string
+// always agree.
 
-import { useMemo, useRef, useState } from "react";
-import type { WorkData, WorkItem } from "@/lib/workShared";
-import { LINKEDIN_URL, WORK_EMAIL } from "@/lib/workShared";
-import { LineAnchor, WorkShot, linkProps, useCopyEmail } from "./WorkShared";
+import { Covered_By_Your_Grace } from "next/font/google";
 import {
-  Yarn,
-  naturalSag,
-  sagPath,
-  sagPoint,
-  useFitStage,
-  usePins,
-  tagSpot,
-  type Strand,
-} from "./yarn";
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import type { WorkData, WorkItem } from "@/lib/workShared";
+import { GITHUB_URL, LINKEDIN_URL, WORK_EMAIL } from "@/lib/workShared";
+import WorkRoute from "./WorkRoute";
+import { LineAnchor, WorkLogo, WorkShot, linkProps } from "./WorkShared";
+import { Twine, type Knot, type TwineSpec } from "./twine";
 
-const DESIGN = { w: 1120, h: 940 };
-const SUBJECT_PHOTO = "/work/subject.webp";
+// Marker pen on masking tape.
+const marker = Covered_By_Your_Grace({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-marker",
+  display: "swap",
+});
 
-interface Slot {
+type XY = [number, number];
+type Group = "now" | "side" | "past" | "gig";
+
+/** x, y, width, tilt, and where the pin goes through (board coordinates). */
+interface Spot {
   x: number;
   y: number;
   w: number;
   r: number;
+  pin: XY;
 }
-const NOW_SLOTS: Slot[] = [
-  { x: 44, y: 96, w: 262, r: -2.4 },
-  { x: 429, y: 30, w: 262, r: 1.3 },
-  { x: 818, y: 70, w: 262, r: 2.1 },
-];
-const SUBJECT_SLOT: Slot = { x: 462, y: 452, w: 196, r: -1.6 };
-const OPEN_SLOT: Slot = { x: 840, y: 492, w: 238, r: -2.2 };
-const PAST_SLOTS: Slot[] = [
-  { x: 60, y: 506, w: 198, r: 2.6 },
-  { x: 262, y: 612, w: 190, r: -2.3 },
-];
-const NOTE_SLOT: Slot = { x: 512, y: 812, w: 178, r: 1.8 };
+interface Board {
+  w: number;
+  h: number;
+  github: Spot;
+  now: Spot[];
+  side: Spot;
+  past: Spot[];
+  gig: Spot;
+  flyer: Spot;
+  more: Spot;
+  spool: { x: number; y: number; size: number };
+  /** Pins with no paper under them: they only hold string. */
+  bare: XY[];
+  tape: { text: string; x: number; y: number; r: number }[];
+  strings: (TwineSpec & { group: Group })[];
+}
 
-function slotStyle(s: Slot | undefined) {
-  if (!s) return undefined;
+/** Twice round the outside of a set of pins, the second lap a hair off. */
+function lasso(from: XY, pins: XY[]): Knot[] {
+  const lap = (o: number) =>
+    pins.map<Knot>(([x, y], i) => ({
+      at: [x + o * (i % 2 ? 1 : -1), y + o * (i % 3 ? -1 : 1)],
+      sag: 2 + o,
+      wrap: 1,
+    }));
+  return [{ at: from, wrap: 1 }, ...lap(0), ...lap(3.5), { at: pins[0], sag: 3, wrap: 1 }];
+}
+
+function wide(past: number): Board {
+  const ring: XY[] = [
+    [342, 482],
+    [36, 436],
+    [42, 66],
+    [346, 40],
+    [652, 84],
+    [664, 446],
+  ];
+  const three = past > 2;
+  const pastSpots: Spot[] = three
+    ? [
+        { x: 336, y: 630, w: 146, r: 1.4, pin: [408, 641] },
+        { x: 184, y: 640, w: 146, r: -1.2, pin: [256, 651] },
+        { x: 32, y: 632, w: 146, r: 1, pin: [104, 643] },
+      ]
+    : [
+        { x: 258, y: 628, w: 186, r: 1.7, pin: [352, 640] },
+        { x: 50, y: 642, w: 186, r: -1.5, pin: [144, 654] },
+      ];
+  const highs: XY[] = three
+    ? [
+        [332, 560],
+        [180, 566],
+        [36, 556],
+      ]
+    : [
+        [248, 556],
+        [46, 562],
+      ];
   return {
-    ["--x" as string]: `${s.x}px`,
-    ["--y" as string]: `${s.y}px`,
-    ["--w" as string]: `${s.w}px`,
-    ["--r" as string]: `${s.r}deg`,
+    w: 1120,
+    h: 985,
+    github: { x: 446, y: 510, w: 256, r: -1.2, pin: [468, 522] },
+    now: [
+      { x: 66, y: 88, w: 288, r: -2.8, pin: [210, 101] },
+      { x: 338, y: 110, w: 286, r: 2.2, pin: [482, 123] },
+    ],
+    side: { x: 848, y: 100, w: 226, r: 2.6, pin: [870, 113] },
+    past: pastSpots,
+    gig: { x: 494, y: 692, w: 274, r: -1.4, pin: [734, 705] },
+    flyer: { x: 846, y: 486, w: 230, r: 1.2, pin: [864, 499] },
+    more: { x: 54, y: 928, w: 214, r: -1.2, pin: [66, 939] },
+    spool: { x: 992, y: 908, size: 222 },
+    bare: [...ring, ...highs],
+    tape: [
+      { text: "now", x: 30, y: 24, r: -5 },
+      { text: "on the side", x: 902, y: 396, r: -2.5 },
+      { text: "before", x: 92, y: 520, r: -3 },
+      { text: "freelance", x: 520, y: 654, r: 2 },
+    ],
+    strings: [
+      { id: "now", group: "now", width: 5.4, knots: lasso([468, 522], ring) },
+      {
+        id: "side",
+        group: "side",
+        width: 4.8,
+        knots: [
+          { at: [686, 518], wrap: 1 },
+          {
+            at: [870, 113],
+            via: [
+              [738, 486],
+              [792, 420],
+              [790, 344],
+              [740, 318],
+              [704, 356],
+              [728, 408],
+              [786, 398],
+              [826, 316],
+              [832, 206],
+            ],
+            wrap: 2,
+          },
+        ],
+      },
+      {
+        id: "past",
+        group: "past",
+        width: 4.4,
+        tone: "faded",
+        frayed: true,
+        knots: [
+          { at: [468, 522], wrap: -1 },
+          ...pastSpots.flatMap<Knot>((s, i) => [
+            { at: s.pin, sag: 4, wrap: -1 },
+            { at: highs[i], sag: 4, wrap: i % 2 ? -1 : 1 },
+          ]),
+          { at: [three ? 20 : 26, 634], via: [[three ? 18 : 22, 596]] },
+        ],
+      },
+      {
+        id: "gig",
+        group: "gig",
+        width: 5,
+        knots: [
+          { at: [686, 518], wrap: -1 },
+          { at: [734, 705], sag: 3, wrap: 2 },
+          { at: [864, 499], sag: 9, wrap: 1 },
+          { at: [1058, 503], sag: 7, wrap: 1 },
+          {
+            at: [1034, 884],
+            via: [
+              [1096, 580],
+              [1086, 690],
+              [1100, 790],
+              [1078, 858],
+            ],
+          },
+        ],
+      },
+    ],
   };
 }
 
-export default function WorkCase({ work }: { work: WorkData }) {
-  const now = work.current.filter((x) => !x.open);
-  const open = work.current.find((x) => x.open);
-  const past = work.past;
-  // The hand-placed board has room for three roles now and two before; more
-  // than that and every width uses the stacked layout.
-  const fits =
-    now.length <= NOW_SLOTS.length && past.length <= PAST_SLOTS.length;
-
-  const outerRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const scale = useFitStage(outerRef, stageRef, DESIGN, fits ? 900 : 99999);
-  const geo = usePins(stageRef, [scale]);
-  const [active, setActive] = useState<string | null>(null);
-
-  const order = useMemo(
-    () => [
-      "subject",
-      ...now.map((x) => x.id),
-      ...(open ? [open.id] : []),
-      ...past.map((x) => x.id),
+function narrow(past: number): Board {
+  const ring: XY[] = [
+    [180, 176],
+    [348, 204],
+    [346, 782],
+    [180, 800],
+    [14, 776],
+    [12, 200],
+  ];
+  const three = past > 2;
+  const pastSpots: Spot[] = [
+    { x: 178, y: 1206, w: 158, r: -1.6, pin: [258, 1217] },
+    { x: 14, y: 1216, w: 158, r: 2, pin: [92, 1227] },
+  ];
+  const highs: XY[] = [
+    [176, 1150],
+    [16, 1156],
+  ];
+  // A third past role hangs on its own row; everything below moves down.
+  const d = three ? 290 : 0;
+  if (three) pastSpots.push({ x: 92, y: 1490, w: 158, r: 1.6, pin: [172, 1501] });
+  return {
+    w: 360,
+    h: 2272 + d,
+    github: { x: 52, y: 34, w: 256, r: -1, pin: [74, 46] },
+    now: [
+      { x: 28, y: 218, w: 236, r: -2.4, pin: [146, 230] },
+      { x: 98, y: 494, w: 236, r: 2, pin: [216, 506] },
     ],
-    [now, open, past],
+    side: { x: 128, y: 858, w: 204, r: 2.2, pin: [148, 870] },
+    past: pastSpots,
+    gig: { x: 22, y: 1572 + d, w: 300, r: -1.2, pin: [292, 1585 + d] },
+    flyer: { x: 22, y: 1850 + d, w: 250, r: 1, pin: [40, 1863 + d] },
+    more: { x: 18, y: 1488 + d, w: 212, r: -1.4, pin: [30, 1496 + d] },
+    spool: { x: 300, y: 2210 + d, size: 166 },
+    bare: [...ring, ...highs, [346, 1146]],
+    tape: [
+      { text: "now", x: 16, y: 150, r: -5 },
+      { text: "on the side", x: 5, y: 1030, r: -4 },
+      { text: "before", x: 206, y: 1126, r: 2.5 },
+      { text: "freelance", x: 30, y: 1530 + d, r: -2 },
+    ],
+    strings: [
+      { id: "now", group: "now", width: 4.8, knots: lasso([74, 46], ring) },
+      {
+        id: "side",
+        group: "side",
+        width: 4.4,
+        knots: [
+          { at: [14, 776], wrap: -1 },
+          {
+            at: [148, 870],
+            via: [
+              [20, 850],
+              [62, 932],
+              [72, 984],
+              [40, 996],
+              [26, 958],
+              [58, 912],
+              [104, 876],
+            ],
+            wrap: 2,
+          },
+        ],
+      },
+      {
+        id: "past",
+        group: "past",
+        width: 4,
+        tone: "faded",
+        frayed: true,
+        knots: [
+          { at: [346, 782], wrap: 1 },
+          { at: [346, 1146], sag: 1, wrap: 1 },
+          { at: pastSpots[0].pin, sag: 3, wrap: -1 },
+          { at: highs[0], sag: 3, wrap: 1 },
+          { at: pastSpots[1].pin, sag: 3, wrap: -1 },
+          { at: highs[1], sag: 3, wrap: 1 },
+          ...(three
+            ? [{ at: pastSpots[2].pin, via: [[6, 1300], [10, 1450], [80, 1488]] as XY[], wrap: 1 }]
+            : []),
+          three ? { at: [226, 1480], sag: 4 } : { at: [10, 1214], via: [[8, 1188]] },
+        ],
+      },
+      {
+        id: "gig",
+        group: "gig",
+        width: 4.4,
+        knots: [
+          { at: [346, 1146], wrap: -1 },
+          { at: [292, 1585 + d], via: [[349, 1300], [351, 1490 + d], [336, 1566 + d]], wrap: 2 },
+          { at: [254, 1867 + d], via: [[338, 1660 + d], [344, 1776 + d], [312, 1848 + d]], wrap: 1 },
+          { at: [40, 1863 + d], sag: 7, wrap: 1 },
+        ],
+      },
+      {
+        id: "spool",
+        group: "gig",
+        width: 4.4,
+        knots: [
+          { at: [254, 1867 + d], wrap: 1 },
+          { at: [318, 2186 + d], via: [[306, 1930 + d], [300, 2040 + d], [342, 2130 + d]] },
+        ],
+      },
+    ],
+  };
+}
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+export default function WorkCase({ work }: { work: WorkData }) {
+  const current = work.current.filter((x) => !x.open);
+  const now = current.filter((x) => !x.side);
+  const side = current.filter((x) => x.side);
+  // The board is composed for two roles now and one on the side. Past that,
+  // the route map takes any number.
+  if (now.length > 2 || side.length > 1) return <WorkRoute work={work} />;
+  return (
+    <CaseBoard
+      now={now}
+      side={side[0]}
+      past={work.past.slice(0, 3)}
+      open={work.current.find((x) => x.open)}
+    />
   );
-  const pastIds = useMemo(() => new Set(past.map((x) => x.id)), [past]);
-  const tagText = useMemo(() => {
-    const m: Record<string, string> = {};
-    for (const it of [...now, ...past]) m[it.id] = it.period;
-    if (open) m[open.id] = "OPEN NOW";
-    return m;
-  }, [now, open, past]);
+}
 
-  const { strands, tags } = useMemo(() => {
-    const strands: Strand[] = [];
-    const tags: {
-      id: string;
-      x: number;
-      y: number;
-      text: string;
-      past: boolean;
-    }[] = [];
-    if (!geo) return { strands, tags };
-    const hub = geo.pins.subject;
-    if (!hub) return { strands, tags };
-    const rects = Object.values(geo.cards);
-    const state = (id: string) =>
-      active === null || active === "subject"
-        ? undefined
-        : active === id
-          ? "lit"
-          : "dim";
+function CaseBoard({
+  now,
+  side,
+  past,
+  open,
+}: {
+  now: WorkItem[];
+  side?: WorkItem;
+  past: WorkItem[];
+  open?: WorkItem;
+}) {
+  const corkRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<{ k: number; phone: boolean } | null>(null);
+  const [shown, setShown] = useState(false);
+  const [active, setActive] = useState<Group | null>(null);
+  const [plucks, setPlucks] = useState<Record<Group, number>>({ now: 0, side: 0, past: 0, gig: 0 });
 
-    // One string from the subject out to each piece, on every layout. The
-    // tags with dates only hang on the full board; on phones the dates are
-    // printed on the pieces.
-    for (const id of order.slice(1)) {
-      const p = geo.pins[id];
-      if (!p) continue;
-      const sag = naturalSag(hub, p, 0.06, 34);
-      strands.push({
-        id,
-        d: sagPath(hub, p, sag),
-        tone: pastIds.has(id) ? "old" : "red",
-        state: state(id) as Strand["state"],
-      });
-      if (scale === null) continue;
-      const t0 = tagSpot(hub, p, sag, rects, 30, 10) ?? 0.5;
-      // The tag (about 132x32, hanging just under the string) must clear
-      // every piece and every tag already hung. Search out from the
-      // preferred spot in both directions along the string; if nowhere is
-      // clear, the piece prints its own dates instead.
-      const len = Math.hypot(p.x - hub.x, p.y - hub.y) || 1;
-      const step = 8 / len;
-      const clear = (t: number) => {
-        const at = sagPoint(hub, p, sag, t);
-        const box = { x: at.x - 66, y: at.y + 8, w: 132, h: 32 };
-        const hit = (q: { x: number; y: number; w: number; h: number }) =>
-          box.x < q.x + q.w &&
-          box.x + box.w > q.x &&
-          box.y < q.y + q.h &&
-          box.y + box.h > q.y;
-        return (
-          !rects.some(hit) &&
-          !tags.some((g) => hit({ x: g.x - 66, y: g.y + 8, w: 132, h: 32 }))
-        );
-      };
-      let found: number | null = null;
-      for (let k = 0; k < 120 && found === null; k++) {
-        for (const t of [t0 - k * step, t0 + k * step]) {
-          if (t > 0.05 && t < 0.95 && clear(t)) {
-            found = t;
-            break;
-          }
+  // Both boards are fixed for a given number of past roles.
+  const [boards] = useState(() => ({ wide: wide(past.length), narrow: narrow(past.length) }));
+
+  useIsoLayoutEffect(() => {
+    const el = corkRef.current;
+    if (!el) return;
+    const measure = () => {
+      const phone = window.matchMedia("(max-width: 819px)").matches;
+      const b = phone ? boards.narrow : boards.wide;
+      setFit({ k: Math.min(phone ? 1.5 : 1, el.clientWidth / b.w), phone });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [boards]);
+
+  useEffect(() => {
+    const el = corkRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true);
+          io.disconnect();
         }
-      }
-      if (found !== null) {
-        const q = sagPoint(hub, p, sag, found);
-        tags.push({
-          id,
-          x: q.x,
-          y: q.y,
-          text: tagText[id],
-          past: pastIds.has(id),
-        });
-      }
-    }
-    return { strands, tags };
-  }, [geo, scale, order, pastIds, tagText, active]);
+      },
+      { rootMargin: "0px 0px -18% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-  const tagged = new Set(tags.map((t) => t.id));
+  const b = fit?.phone ? boards.narrow : boards.wide;
+  const k = fit?.k ?? 1;
 
-  const focus = (id: string | null): FocusProps => ({
-    onMouseEnter: () => setActive(id),
-    onMouseLeave: () => setActive(null),
-    onFocus: () => setActive(id),
-    onBlur: () => setActive(null),
+  const hold = (g: Group) => ({
+    onPointerEnter: (e: React.PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      setActive(g);
+      setPlucks((p) => ({ ...p, [g]: p[g] + 1 }));
+    },
+    onPointerLeave: () => setActive(null),
   });
+  const cls = (g: Group) => (active && active !== g ? " is-dim" : "");
+
+  // Every pin on the board: one through each piece, plus the bare ones.
+  const flyerRight: XY = fit?.phone
+    ? [254, boards.narrow.flyer.pin[1] + 4]
+    : [1058, 503];
+  const pins: XY[] = [
+    b.github.pin,
+    fit?.phone ? [286, 42] : [686, 518],
+    ...now.map((_, i) => b.now[i].pin),
+    ...(side ? [b.side.pin] : []),
+    ...past.map((_, i) => b.past[i].pin),
+    ...(open ? [b.gig.pin, b.flyer.pin, flyerRight] : []),
+    ...b.bare,
+  ];
 
   return (
-    <div className="wk-k">
+    <div className={`wk-k ${marker.variable}`}>
       <div className="wk-k-frame">
+        <span className="wk-k-rail t" aria-hidden />
+        <span className="wk-k-rail b" aria-hidden />
+        <span className="wk-k-rail l" aria-hidden />
+        <span className="wk-k-rail r" aria-hidden />
         <div
-          className={`wk-k-board${fits ? "" : " is-flow"}${active ? " has-active" : ""}`}
-          ref={outerRef}
+          className="wk-k-cork"
+          ref={corkRef}
+          style={{ height: b.h * k, ["--k" as string]: k }}
         >
-          <div className="wk-k-stage" ref={stageRef}>
-            <span className="wk-k-lamp" aria-hidden />
-            <div className="wk-k-folder" aria-hidden>
-              <span>CASE FILE</span> Nº 07 · WORK
-            </div>
-
-            {geo && (
-              <Yarn
-                strands={strands}
-                w={geo.w}
-                h={geo.h}
-                className="wk-k-yarn"
-                lift={6}
-              />
-            )}
-
-            <figure
-              className="wk-k-card wk-k-subject"
-              data-card="subject"
-              style={slotStyle(SUBJECT_SLOT)}
-              {...focus("subject")}
+          <div
+            className={`wk-k-stage${fit ? " is-fit" : ""}`}
+            style={{
+              width: b.w,
+              height: b.h,
+              transform: `scale(${k})`,
+              marginLeft: `calc((100% - ${b.w * k}px) / 2)`,
+            }}
+          >
+            <a
+              className="wk-k-piece wk-k-gh"
+              style={place(b.github)}
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <span className="wk-k-pin" data-pin="subject" aria-hidden />
-              <span className="wk-k-photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={SUBJECT_PHOTO}
-                  alt="Md Rehan Mollick"
-                  loading="lazy"
-                />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/work/board/github-avatar.webp" alt="" width={62} height={62} />
+              <span className="wk-k-gh-text">
+                <span className="wk-k-gh-name">Md Rehan Mollick</span>
+                <span className="wk-k-gh-user">github.com/rehanmollick ↗</span>
               </span>
-              <figcaption>
-                <span className="wk-k-subject-k">SUBJECT</span>
-                <span className="wk-k-subject-name">Md Rehan Mollick</span>
-                <span className="wk-k-subject-seen">
-                  LAST SEEN · AUSTIN, TX
-                </span>
-              </figcaption>
-            </figure>
+              <svg viewBox="0 0 16 16" aria-hidden>
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+              </svg>
+            </a>
 
             {now.map((it, i) => (
-              <Evidence
-                key={it.id}
-                tagged={tagged.has(it.id)}
-                item={it}
-                slot={fits ? NOW_SLOTS[i] : undefined}
-                focus={focus(it.id)}
-                active={active}
-              />
+              <Print key={it.id} item={it} spot={b.now[i]} className={cls("now")} on={hold("now")} />
             ))}
-            {open && (
-              <Wanted
-                item={open}
-                slot={fits ? OPEN_SLOT : undefined}
-                focus={focus(open.id)}
-                active={active}
-              />
+            {side && (
+              <Print item={side} spot={b.side} className={` is-side${cls("side")}`} on={hold("side")} />
             )}
             {past.map((it, i) => (
-              <Evidence
-                key={it.id}
-                tagged={tagged.has(it.id)}
-                item={it}
-                slot={fits ? PAST_SLOTS[i] : undefined}
-                focus={focus(it.id)}
-                active={active}
-                past
-              />
+              <Print key={it.id} item={it} spot={b.past[i]} className={` is-past${cls("past")}`} on={hold("past")} />
             ))}
 
+            {open?.gig && (
+              <div className={`wk-k-piece wk-k-gig${cls("gig")}`} style={place(b.gig)} {...hold("gig")}>
+                <span className="wk-k-gig-k">Last gig · {open.gig.when}</span>
+                <span className="wk-k-gig-name">{open.gig.name}</span>
+                <ChatSketch />
+                <span className="wk-k-gig-line">{open.gig.line}</span>
+                <span className="wk-k-gig-stats">{open.gig.stats.join(" · ")}</span>
+              </div>
+            )}
+            {open && <Flyer spot={b.flyer} className={cls("gig")} on={hold("gig")} />}
+
             <a
-              className="wk-k-card wk-k-note"
-              data-card="note"
+              className="wk-k-piece wk-k-more"
+              style={place(b.more)}
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              style={slotStyle(fits ? NOTE_SLOT : undefined)}
             >
-              <span className="wk-k-pin is-blue" aria-hidden />
-              <span className="wk-k-note-k">MORE ON FILE</span>
-              <span className="wk-k-note-body">
-                Every role, start to finish, on LinkedIn.
-              </span>
-              <span className="wk-k-note-link">linkedin ↗</span>
+              Further back: LinkedIn ↗
             </a>
 
-            {tags.map((t) => (
+            {b.tape.map((t) => (
               <span
-                key={t.id}
-                className={`wk-k-tag${t.past ? " is-past" : ""}${active && active !== "subject" ? (active === t.id ? " is-lit" : " is-dim") : ""}`}
-                style={{ left: t.x, top: t.y }}
-                aria-hidden
+                key={t.text}
+                className="wk-k-tape"
+                style={{ left: t.x, top: t.y, transform: `rotate(${t.r}deg)` }}
               >
-                <span>{t.text}</span>
+                {t.text}
               </span>
             ))}
+
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="wk-k-spool"
+              src="/work/board/spool.webp"
+              alt=""
+              style={{
+                left: b.spool.x - b.spool.size / 2,
+                top: b.spool.y - b.spool.size / 2,
+                width: b.spool.size,
+                height: b.spool.size,
+              }}
+            />
+
+            {fit &&
+              b.strings.map((s) => (
+                <Twine
+                  key={`${fit.phone}-${s.id}`}
+                  spec={s}
+                  scale={k}
+                  shown={shown}
+                  pluck={plucks[s.group]}
+                  dim={active !== null && active !== s.group}
+                />
+              ))}
+
+            {pins.map(([x, y], i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={i}
+                className="wk-k-pin3d"
+                src={`/work/board/pin-${((i * 3) % 4) + 1}.webp`}
+                alt=""
+                style={{ left: x - 33, top: y - 33 }}
+              />
+            ))}
           </div>
+          <span className="wk-k-light" aria-hidden />
         </div>
       </div>
       <LineAnchor />
@@ -287,124 +521,118 @@ export default function WorkCase({ work }: { work: WorkData }) {
   );
 }
 
-interface FocusProps {
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
-  onFocus: () => void;
-  onBlur: () => void;
+/** Position a piece, tilted about its own pin. */
+function place(s: Spot): CSSProperties {
+  return {
+    left: s.x,
+    top: s.y,
+    width: s.w,
+    transform: `rotate(${s.r}deg)`,
+    transformOrigin: `${s.pin[0] - s.x}px ${s.pin[1] - s.y}px`,
+  };
 }
 
-function dimClass(id: string, active: string | null) {
-  if (!active || active === "subject") return "";
-  return active === id ? " is-lit" : " is-dim";
-}
-
-function Evidence({
+function Print({
   item,
-  tagged,
-  slot,
-  focus,
-  active,
-  past,
+  spot,
+  className,
+  on,
 }: {
   item: WorkItem;
-  /** A tag on its string carries the dates, so the print need not. */
-  tagged: boolean;
-  slot?: Slot;
-  focus: FocusProps;
-  active: string | null;
-  past?: boolean;
+  spot: Spot;
+  className: string;
+  on: object;
 }) {
   const Tag = item.href ? "a" : "div";
   return (
-    <Tag
-      className={`wk-k-card wk-k-evidence${past ? " is-past" : ""}${tagged ? " has-tag" : ""}${dimClass(item.id, active)}`}
-      data-card={item.id}
-      style={slotStyle(slot)}
-      {...linkProps(item)}
-      {...focus}
-    >
-      <Button item={item} />
+    <Tag className={`wk-k-piece wk-k-print${className}`} style={place(spot)} {...linkProps(item)} {...on}>
       <span className="wk-k-photo">
         <WorkShot item={item} />
-        {past && item.end && (
-          <span className="wk-k-filed" aria-hidden>
-            FILED
-            <small>{item.period}</small>
-          </span>
-        )}
       </span>
       <span className="wk-k-cap">
-        <span className="wk-k-name">{item.name}</span>
-        <span className="wk-k-role">{item.role}</span>
-        {item.line && <span className="wk-k-line">{item.line}</span>}
-        <span className="wk-k-foot">
-          <span className="wk-k-when">{item.period}</span>
-          {item.hrefLabel && (
-            <span className="wk-k-link">{item.hrefLabel} ↗</span>
-          )}
+        <WorkLogo item={item} className="wk-k-logo" />
+        <span className="wk-k-who">
+          <span className="wk-k-name">{item.name}</span>
+          <span className="wk-k-role">{item.role}</span>
         </span>
+      </span>
+      {item.line && <span className="wk-k-line">{item.line}</span>}
+      <span className="wk-k-foot">
+        <span>{item.period}</span>
+        {item.hrefLabel && <span className="wk-k-link">{item.hrefLabel} ↗</span>}
       </span>
     </Tag>
   );
 }
 
-/** The logo as a pinback button. It is the pin: the string ties on here. */
-function Button({ item }: { item: WorkItem }) {
+/** Pen sketch of the gig: a chat scrolling by, one stretch of it circled. */
+function ChatSketch() {
   return (
-    <span className="wk-k-button" data-pin={item.id} aria-hidden>
-      {item.logo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={item.logo} alt="" loading="lazy" />
-      ) : (
-        <span className="wk-k-button-mono">
-          {item.name
-            .split(/\s+/)
-            .map((w) => w[0])
-            .join("")
-            .slice(0, 2)}
-        </span>
-      )}
-    </span>
+    <svg className="wk-k-sketch" viewBox="0 0 240 52" aria-hidden>
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path
+          className="ink"
+          d="M4 12c9-2 17 1 27 0M4 24c14-2 26 1 41-1M4 36c8-1 13 1 21 0M4 47c12-1 22 1 34 0M58 44c8-1 12-3 17-4s9 3 14 2 8-5 12-4 6 4 10 3c5-2 6-29 11-30s5 24 9 27 7-3 11-2 8 4 12 3 8-2 14-2"
+        />
+        <path className="red" d="M124 4c-13 0-17 14-16 25s9 19 18 18 14-13 13-25-5-19-17-17" />
+        <path className="ink" d="M146 18c12-5 22-6 33-2M173 11l7 5-7 5" />
+        <path className="ink" d="M190 5c13-1 27-1 43 0 1 10 1 21 0 33-15 1-28 1-43 0-1-11-1-22 0-33Z" />
+        <path className="red" d="M206 14c5 2 10 5 15 8-5 3-10 5-15 8-1-5-1-11 0-16Z" />
+      </g>
+    </svg>
   );
 }
 
-function Wanted({
-  item,
-  slot,
-  focus,
-  active,
-}: {
-  item: WorkItem;
-  slot?: Slot;
-  focus: FocusProps;
-  active: string | null;
-}) {
-  const { copied, copy } = useCopyEmail(WORK_EMAIL);
+const TABS = 7;
+
+/** Tear-off flyer. Pull a tab: it comes away and my email is on your clipboard. */
+function Flyer({ spot, className, on }: { spot: Spot; className: string; on: object }): ReactNode {
+  // Someone already took one.
+  const [torn, setTorn] = useState<number[]>([4]);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 2600);
+    return () => window.clearTimeout(t);
+  }, [copied, torn]);
+
+  const tear = (i: number) => {
+    navigator.clipboard
+      ?.writeText(WORK_EMAIL)
+      .then(() => setCopied(true))
+      .catch(() => undefined);
+    setTorn((t) => [...t, i]);
+    // The last one gone: pin up a fresh strip.
+    if (torn.length >= TABS - 1) window.setTimeout(() => setTorn([]), 1600);
+  };
+
   return (
-    <div
-      className={`wk-k-card wk-k-wanted${dimClass(item.id, active)}`}
-      data-card={item.id}
-      style={slotStyle(slot)}
-      {...focus}
-    >
-      <span className="wk-k-pin" data-pin={item.id} aria-hidden />
-      <span className="wk-k-wanted-head">WANTED</span>
-      <span className="wk-k-wanted-sub">your next build</span>
-      <span className="wk-k-wanted-rule" aria-hidden />
-      <span className="wk-k-wanted-body">{item.line}</span>
-      <span className="wk-k-wanted-k">REPORT TO</span>
-      <span className="wk-k-wanted-email">
-        {WORK_EMAIL.split("@")[0]}@<wbr />
-        {WORK_EMAIL.split("@")[1]}
-      </span>
-      <span className="wk-k-wanted-actions">
-        <button type="button" className="wk-k-btn" onClick={copy}>
-          {copied ? "COPIED ✓" : "COPY EMAIL"}
-        </button>
-        <a className="wk-k-btn is-ghost" href={`mailto:${WORK_EMAIL}`}>
-          EMAIL ME ↗
+    <div className={`wk-k-piece wk-k-flyer${className}`} style={place(spot)} {...on}>
+      <div className="wk-k-flyer-sheet">
+        <span className="wk-k-flyer-head">Need something built?</span>
+        <span className="wk-k-flyer-line">I take on paid projects. Tear off my email.</span>
+        <a className="wk-k-flyer-mail" href={`mailto:${WORK_EMAIL}`}>
+          or just write to me ↗
         </a>
+      </div>
+      <div className="wk-k-tabs">
+        {Array.from({ length: TABS }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`wk-k-tab${torn.includes(i) ? " is-torn" : ""}`}
+            onClick={() => tear(i)}
+            disabled={torn.includes(i)}
+            aria-label={`Tear off a tab and copy ${WORK_EMAIL}`}
+            style={{ ["--lean" as string]: `${[-1.2, 0.8, -0.5, 1.6, -1, 0.6, 1.9][i]}deg` }}
+          >
+            <span>{WORK_EMAIL}</span>
+          </button>
+        ))}
+      </div>
+      <span className={`wk-k-copied${copied ? " is-on" : ""}`} role="status">
+        {copied ? "Email copied" : ""}
       </span>
     </div>
   );

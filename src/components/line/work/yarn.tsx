@@ -1,7 +1,7 @@
 "use client";
 
-// The string engine behind the three pinboards (a1 case board, a2 route map,
-// a3 hung line). Strings are measured, never drawn by hand: each board marks
+// The string engine behind two pinboards (a2 route map, a3 hung line; a1 has
+// its own in twine.tsx). Strings are measured, never drawn by hand: each board marks
 // its pins with data-pin and its paper with data-card, this file finds them
 // after layout and the boards decide which pins to tie together.
 //
@@ -136,78 +136,6 @@ export function routePath(
   const last = poly[poly.length - 1];
   d += ` L ${r(last.x)} ${r(last.y)}`;
   return { d, corners };
-}
-
-/**
- * The longest stretch of the chord a->b that is not under paper, as the t at
- * its middle. Strings run under the cards, so a tag hung on one has to sit
- * where the string shows.
- */
-export function visibleMid(
-  a: Pt,
-  b: Pt,
-  sag: number,
-  rects: Rect[],
-  pad = 6,
-): number | null {
-  const N = 60;
-  let best: [number, number] | null = null;
-  let run: number | null = null;
-  for (let i = 0; i <= N; i++) {
-    const t = i / N;
-    const p = sagPoint(a, b, sag, t);
-    const hidden = rects.some(
-      (q) =>
-        p.x > q.x - pad &&
-        p.x < q.x + q.w + pad &&
-        p.y > q.y - pad &&
-        p.y < q.y + q.h + pad,
-    );
-    if (!hidden && run === null) run = i;
-    if ((hidden || i === N) && run !== null) {
-      const end = hidden ? i - 1 : i;
-      if (!best || end - run > best[1] - best[0]) best = [run, end];
-      run = null;
-    }
-  }
-  if (!best || best[1] - best[0] < 6) return null;
-  return (best[0] + best[1]) / 2 / N;
-}
-
-/**
- * Where a tag should hang on the string a->b: just clear of the paper at the
- * b end, so each tag sits under the piece it labels instead of bunching up
- * at a shared hub. Falls back to the longest visible stretch.
- */
-export function tagSpot(
-  a: Pt,
-  b: Pt,
-  sag: number,
-  rects: Rect[],
-  back = 30,
-  pad = 8,
-): number | null {
-  const N = 120;
-  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-  const hidden = (t: number) => {
-    const p = sagPoint(a, b, sag, t);
-    return rects.some(
-      (q) =>
-        p.x > q.x - pad &&
-        p.x < q.x + q.w + pad &&
-        p.y > q.y - pad &&
-        p.y < q.y + q.h + pad,
-    );
-  };
-  for (let i = N; i >= 0; i--) {
-    const t = i / N;
-    if (!hidden(t)) {
-      const tt = t - back / len;
-      if (tt > 0.08 && !hidden(tt)) return tt;
-      break;
-    }
-  }
-  return visibleMid(a, b, sag, rects, pad);
 }
 
 /**

@@ -3,8 +3,9 @@
 // Top of the Line: what I'm working on now, then what came before. Five
 // designs, picked with ?work= (default in lib/workShared.ts) so they can be
 // compared live on the preview:
-//   a1  case board: my photo as the subject, red yarn out to every role,
-//       logos as pinback buttons, dates on tags hung off the strings
+//   a1  case board: one red string that lassos the two current jobs, loops
+//       out to Trevlyn, zigzags back through past roles and runs on past the
+//       freelance gig to a tear-off flyer
 //   a2  route map: the yarn pinned as an Orange Line route, roles as stops,
 //       dates on station signs, a dashed extension to the next stop
 //   a3  hung line: big front-page prints clipped to swagged red string in a
