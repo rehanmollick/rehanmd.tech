@@ -8,6 +8,7 @@ import LineSection from "@/components/line/LineSection";
 import Footer from "@/components/layout/Footer";
 import { getAllPosts } from "@/lib/mdx";
 import { getAllProjects } from "@/lib/projects";
+import { parseLineTop } from "@/lib/lineTop";
 import { getWork, parseWorkVariant } from "@/lib/work";
 
 // Page composition follows the original design spec:
@@ -20,13 +21,14 @@ import { getWork, parseWorkVariant } from "@/lib/work";
 
 // ?work=a1|a2|a3|b|c picks the work design at the top of the Line so the
 // variants can be compared on a preview; a is the pick among the pinboards.
-// No param: the default in lib/workShared.
+// No param: the default in lib/workShared. ?top=1|2|3|4 does the same for the
+// Line's heading (lib/lineTop).
 export default async function Home({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { work: workParam } = await searchParams;
+  const { work: workParam, top } = await searchParams;
   const posts = getAllPosts();
   const projects = getAllProjects();
   const work = getWork();
@@ -53,7 +55,7 @@ export default async function Home({
       >
         <AboutSection />
         <DispatchesSection posts={posts} />
-        <LineSection projects={projects} work={work} workVariant={workVariant} />
+        <LineSection projects={projects} work={work} workVariant={workVariant} topVariant={parseLineTop(top)} />
         <Footer />
       </main>
     </>

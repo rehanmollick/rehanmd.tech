@@ -16,7 +16,6 @@
 // phones, and scaled to the column. Positions are fixed, so pins and string
 // always agree.
 
-import { Covered_By_Your_Grace } from "next/font/google";
 import {
   useEffect,
   useLayoutEffect,
@@ -27,17 +26,10 @@ import {
 } from "react";
 import type { WorkData, WorkItem } from "@/lib/workShared";
 import { GITHUB_URL, LINKEDIN_URL, WORK_EMAIL } from "@/lib/workShared";
+import { marker } from "../fonts";
 import WorkRoute from "./WorkRoute";
 import { LineAnchor, WorkLogo, WorkShot, linkProps } from "./WorkShared";
 import { Twine, type Knot, type TwineSpec } from "./twine";
-
-// Marker pen on masking tape.
-const marker = Covered_By_Your_Grace({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-marker",
-  display: "swap",
-});
 
 type XY = [number, number];
 type Group = "now" | "side" | "past" | "gig";

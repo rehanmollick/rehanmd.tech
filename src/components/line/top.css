@@ -1,0 +1,561 @@
+/* ============================================================
+   The Line's heading, four ways (LineHeading.tsx), and the marker under the
+   work board that matches each. Materials are renders in public/line/.
+   ============================================================ */
+.lt {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  box-sizing: content-box;
+}
+.lt h2 {
+  margin: 0;
+}
+.lt-pin {
+  position: absolute;
+  z-index: 3;
+  width: 66px;
+  height: 66px;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* ---------- 1 · mosaic ---------- */
+.lt-mosaic {
+  margin-bottom: 22px;
+}
+.lt-mosaic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 2 · paper map ---------- */
+.lt-map {
+  margin-bottom: 52px;
+}
+.lt-map-sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 236px 1fr;
+  transform: rotate(-0.5deg);
+  background: #efe5cd;
+  /* Six folds never lie quite flat: the edges zigzag with them. */
+  clip-path: polygon(
+    0 1.6%, 16.6% 0, 33.3% 1.8%, 50% 0.2%, 66.6% 1.7%, 83.3% 0, 100% 1.5%,
+    100% 98.2%, 83.3% 100%, 66.6% 98.4%, 50% 100%, 33.3% 98.2%, 16.6% 99.8%, 0 98.3%
+  );
+}
+.lt-map::before {
+  /* The clip cuts the sheet's own shadow off, so it is cast from here. */
+  content: "";
+  position: absolute;
+  inset: 8px 24px -2px;
+  box-shadow: 0 20px 34px rgba(0, 0, 0, 0.75);
+  transform: rotate(-0.5deg);
+}
+.lt-map-cover {
+  display: flex;
+  flex-direction: column;
+  padding: 58px 24px 24px 28px;
+  background: linear-gradient(180deg, #cc5d10, #b44e09);
+  color: #fdf3dd;
+}
+.lt-map-cover h2 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 54px;
+  line-height: 0.92;
+}
+.lt-map-cover p {
+  margin: 14px 0 0;
+  font-family: var(--body-serif);
+  font-size: 18px;
+  line-height: 1.3;
+}
+.lt-map-fig {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 2px solid #fdf3dd;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.lt-map-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lt-map-art.is-phone {
+  display: none;
+}
+.lt-map-art .river {
+  fill: none;
+  stroke: #a9c6c9;
+  stroke-width: 30;
+}
+.lt-map-art .park {
+  fill: #c3cf9d;
+}
+.lt-map-art .ghost {
+  fill: none;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  opacity: 0.5;
+}
+.lt-map-art .g0 {
+  stroke: #8f9aa8;
+}
+.lt-map-art .g1 {
+  stroke: #7f9c7c;
+}
+.lt-map-art .g2 {
+  stroke: #b7a27c;
+}
+.lt-map-art .route,
+.lt-map-art .route-edge {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lt-map-art .route-edge {
+  stroke: #efe5cd;
+  stroke-width: 17;
+}
+.lt-map-art .route {
+  stroke: #c4570a;
+  stroke-width: 10;
+}
+.lt-map-art .stop {
+  fill: #fffaf0;
+  stroke: #23170c;
+  stroke-width: 2.6;
+}
+.lt-map-art .hit {
+  fill: transparent;
+}
+.lt-map-art a text {
+  font-family: var(--body-serif);
+  font-weight: 600;
+  font-size: 14.5px;
+  fill: #23170c;
+  paint-order: stroke;
+  stroke: #efe5cd;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.lt-map-art a text.is-work {
+  font-size: 20px;
+}
+.lt-map-art a:hover text,
+.lt-map-art a:focus-visible text {
+  fill: #a84300;
+  text-decoration: underline;
+}
+.lt-map-art a:hover .stop,
+.lt-map-art a:focus-visible .stop {
+  fill: #c4570a;
+}
+.lt-map-art a:focus {
+  outline: none;
+}
+.lt-map-art .pen path {
+  fill: none;
+  stroke: #c3231d;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.lt-map-art .pen text {
+  font-family: var(--font-marker), cursive;
+  font-size: 23px;
+  fill: #c3231d;
+}
+/* Paper grain, then light and shade panel by panel, creases between. */
+.lt-map-folds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    linear-gradient(180deg, transparent 49.6%, rgba(70, 45, 15, 0.34) 50%, rgba(70, 45, 15, 0.08) 50.5%, transparent 56%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(80, 50, 15, 0.02) 0,
+      rgba(80, 50, 15, 0.2) 16.45%,
+      rgba(50, 28, 5, 0.5) 16.66%,
+      rgba(80, 50, 15, 0.26) 16.9%,
+      rgba(80, 50, 15, 0.06) 25%,
+      rgba(80, 50, 15, 0.01) 33.1%,
+      rgba(80, 50, 15, 0.16) 33.33%
+    ),
+    radial-gradient(ellipse at 30% 0, transparent 40%, rgba(60, 35, 5, 0.3)),
+    url("/line/paper.webp") 0 0 / 350px;
+}
+.lt-map .lt-pin {
+  top: -14px;
+}
+.lt-map .lt-pin.l {
+  left: -4px;
+}
+.lt-map .lt-pin.r {
+  right: -4px;
+}
+
+/* ---------- 3 · cardboard ---------- */
+.lt-cardboard {
+  margin-bottom: 34px;
+}
+.lt-card {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  aspect-ratio: 660 / 322;
+  margin: -34px auto 0;
+}
+.lt-card-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 660px;
+  height: 322px;
+  transform-origin: 0 0;
+}
+.lt-card-board {
+  position: absolute;
+  top: 102px;
+  left: 0;
+  width: 660px;
+  height: 220px;
+  background: url("/line/cardboard.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.7));
+  transform: rotate(-0.8deg);
+  color: #1b130d;
+}
+.lt-card-board h2 {
+  position: absolute;
+  top: 44px;
+  left: 112px;
+  font-family: var(--font-marker), cursive;
+  font-weight: 400;
+  font-size: 112px;
+  line-height: 0.8;
+  letter-spacing: 0.01em;
+  mix-blend-mode: multiply;
+  transform: rotate(-1.2deg);
+}
+.lt-card-board p {
+  position: absolute;
+  top: 139px;
+  left: 108px;
+  margin: 0;
+  font-family: var(--font-marker), cursive;
+  font-size: 37px;
+  line-height: 1;
+  mix-blend-mode: multiply;
+}
+.lt-card-board svg {
+  position: absolute;
+  top: 66px;
+  right: 26px;
+  width: 74px;
+  mix-blend-mode: multiply;
+  fill: none;
+  stroke: #b7201a;
+  stroke-width: 8.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lt .wk-k-twine {
+  position: absolute;
+  z-index: 2;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* ---------- 4 · rollsign ---------- */
+.lt-car {
+  position: relative;
+  aspect-ratio: 2006 / 493;
+  background: url("/line/steel.webp") 0 0 / 100% 100%;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.6);
+  border-radius: 3px;
+  container-type: inline-size;
+}
+/* The opening in the render, a hair larger so the cloth tucks behind it. */
+.lt-window {
+  position: absolute;
+  z-index: 0;
+  left: 19.9%;
+  top: 27.6%;
+  width: 60.2%;
+  height: 44.8%;
+  overflow: hidden;
+  border-radius: 1.5cqw;
+  background: #0c0a09;
+}
+.lt-car::after {
+  /* The panel again on top, so its rubber seal overlaps the cloth. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 3px;
+  background: inherit;
+  pointer-events: none;
+}
+.lt-roll {
+  --h: 10.95cqw;
+  position: absolute;
+  inset: 0 0 auto;
+  transform: translateY(calc(var(--row) * -1 * var(--h)));
+  transition: transform 0.75s cubic-bezier(0.5, 0.05, 0.3, 1);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45), transparent 12% 88%, rgba(0, 0, 0, 0.45)),
+    url("/line/linen.webp") 0 0 / 512px,
+    #1b1815;
+  background-blend-mode: normal, multiply, normal;
+}
+.lt-roll a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4cqw;
+  height: var(--h);
+  padding: 0 3.6cqw 0 3.2cqw;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.05);
+  color: #efe6d0;
+  text-decoration: none;
+}
+.lt-roll .lt-roll-big {
+  font-family: var(--font-gothic), Impact, sans-serif;
+  font-weight: 400;
+  font-size: calc(8.4cqw * var(--fit));
+  line-height: 1;
+  padding-top: 0.06em;
+  text-transform: uppercase;
+  letter-spacing: 0.012em;
+  white-space: nowrap;
+}
+.lt-roll-small {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-gothic), Impact, sans-serif;
+  font-size: 2.75cqw;
+  line-height: 1.12;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: #f09a4c;
+}
+.lt-roll a:focus-visible .lt-roll-big {
+  text-decoration: underline;
+}
+.lt-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, rgba(255, 240, 215, 0.13) 0 18%, transparent 18.4% 60%, rgba(255, 240, 215, 0.06) 60.3% 69%, transparent 69.4%);
+  box-shadow:
+    inset 0 1.1cqw 1.4cqw rgba(0, 0, 0, 0.85),
+    inset 0 -0.5cqw 1cqw rgba(0, 0, 0, 0.6);
+}
+.lt-crank {
+  position: absolute;
+  z-index: 2;
+  right: 3.6%;
+  top: 50%;
+  width: 11.6cqw;
+  height: 11.6cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.lt-crank img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Let the rendered shadow die out before the edge of the picture. */
+  mask:
+    linear-gradient(90deg, transparent, #000 7%, #000 92%, transparent),
+    linear-gradient(transparent, #000 7%, #000 88%, transparent);
+  mask-composite: intersect;
+  transition: transform 0.75s cubic-bezier(0.5, 0.05, 0.3, 1);
+}
+.lt-crank:focus-visible {
+  outline: 2px solid #1a0f05;
+  border-radius: 50%;
+}
+
+/* ---------- the marker under the board ---------- */
+.lt-next {
+  position: absolute;
+  left: calc(50% + 100px);
+  bottom: 30px;
+  text-decoration: none;
+}
+.lt-next:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 4px;
+}
+.lt-next img {
+  display: block;
+  width: 236px;
+  height: auto;
+}
+.lt-next.is-map .lt-next-in {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 26px 14px 18px;
+  background:
+    linear-gradient(96deg, transparent 62%, rgba(70, 45, 15, 0.3) 62.6%, transparent 70%),
+    linear-gradient(#c4570a, #c4570a) 0 0 / 8px 100% no-repeat,
+    #efe5cd url("/line/paper.webp") 0 0 / 350px;
+  background-blend-mode: multiply;
+  clip-path: polygon(0 3%, 34% 0, 62% 4%, 100% 0, 97% 24%, 100% 46%, 96% 70%, 99% 100%, 58% 96%, 30% 100%, 0 96%);
+  color: #23170c;
+  font-family: var(--body-serif);
+  font-size: 14px;
+  transform: rotate(-1.6deg);
+}
+.lt-next.is-map b {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 23px;
+  line-height: 1.1;
+}
+.lt-next.is-cardboard .lt-next-in {
+  display: block;
+  width: 252px;
+  height: 88px;
+  background: url("/line/cardboard-scrap.webp") 0 0 / 100% 100%;
+  color: #1b130d;
+  font-family: var(--font-marker), cursive;
+  font-size: 37px;
+  line-height: 78px;
+  text-align: center;
+  transform: rotate(1.6deg);
+}
+.lt-next.is-rollsign .lt-next-in {
+  display: block;
+  padding: 10px 22px 6px;
+  background:
+    linear-gradient(112deg, rgba(255, 240, 215, 0.12) 0 24%, transparent 24.5%),
+    #1b1815 url("/line/linen.webp") 0 0 / 512px;
+  background-blend-mode: normal, multiply;
+  border: 7px solid #a89e90;
+  border-image: linear-gradient(180deg, #e6dccd, #8d8477 30%, #b9ae9f 70%, #6b6359) 1;
+  box-shadow:
+    inset 0 5px 8px rgba(0, 0, 0, 0.8),
+    0 8px 16px rgba(0, 0, 0, 0.6);
+  color: #efe6d0;
+  font-family: var(--font-gothic), Impact, sans-serif;
+  font-size: 37px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 1024px) {
+  .lt-map-art.is-wide a text {
+    font-size: 18px;
+  }
+  .lt-next {
+    left: 52px;
+    bottom: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .lt {
+    padding: 0 10px;
+    margin-bottom: 26px;
+  }
+  .lt-mosaic {
+    margin-bottom: 18px;
+  }
+  .lt-map-sheet {
+    grid-template-columns: 1fr;
+    clip-path: polygon(0 0.8%, 25% 0, 50% 0.9%, 75% 0, 100% 0.8%, 100% 99.2%, 75% 100%, 50% 99.1%, 25% 100%, 0 99.2%);
+  }
+  .lt-map-cover {
+    padding: 34px 22px 16px 44px;
+  }
+  .lt-map-cover h2 {
+    font-size: 44px;
+  }
+  .lt-map-cover p {
+    margin-top: 8px;
+    font-size: 16.5px;
+  }
+  .lt-map-fig {
+    display: none;
+  }
+  .lt-map-art.is-wide {
+    display: none;
+  }
+  .lt-map-art.is-phone {
+    display: block;
+  }
+  .lt-map-folds {
+    background:
+      linear-gradient(180deg, transparent 49.8%, rgba(70, 45, 15, 0.34) 50%, rgba(70, 45, 15, 0.08) 50.3%, transparent 54%),
+      repeating-linear-gradient(
+        90deg,
+        rgba(80, 50, 15, 0.02) 0,
+        rgba(80, 50, 15, 0.18) 24.7%,
+        rgba(50, 28, 5, 0.46) 25%,
+        rgba(80, 50, 15, 0.24) 25.4%,
+        rgba(80, 50, 15, 0.03) 49.6%,
+        rgba(80, 50, 15, 0.16) 50%
+      ),
+      url("/line/paper.webp") 0 0 / 350px;
+  }
+  .lt-card {
+    margin-top: -20px;
+  }
+  .lt-car {
+    aspect-ratio: 629 / 425;
+    background-image: url("/line/steel-phone.webp");
+  }
+  .lt-window {
+    left: 6.9%;
+    top: 29.4%;
+    width: 86.2%;
+    height: 41.2%;
+    border-radius: 4.5cqw;
+  }
+  .lt-roll {
+    --h: 27.84cqw;
+  }
+  .lt-roll a {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.6cqw;
+    padding: 1cqw 17cqw 0 5cqw;
+  }
+  .lt-roll .lt-roll-big {
+    font-size: calc(14.2cqw * var(--fit));
+  }
+  .lt-roll-small {
+    flex-direction: row;
+    gap: 1.6cqw;
+    font-size: 5.1cqw;
+  }
+  .lt-crank {
+    right: 2%;
+    top: 77%;
+    width: 25cqw;
+    height: 25cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-roll,
+  .lt-crank img {
+    transition: none;
+  }
+}

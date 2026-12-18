@@ -11,6 +11,7 @@ import StationMarker from "./StationMarker";
 import StationPlaque from "./StationPlaque";
 import Terminus from "./Terminus";
 import type { WorkData, WorkVariant } from "@/lib/workShared";
+import type { LineTopVariant } from "@/lib/lineTop";
 import WorkSection from "./work/WorkSection";
 
 // Layout — every station has its own horizontal shift, alternating sides.
@@ -41,9 +42,10 @@ interface Props {
   projects: Project[];
   work: WorkData;
   workVariant: WorkVariant;
+  topVariant: LineTopVariant;
 }
 
-export default function MetroTrack({ projects, work, workVariant }: Props) {
+export default function MetroTrack({ projects, work, workVariant, topVariant }: Props) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState("");
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -276,7 +278,7 @@ export default function MetroTrack({ projects, work, workVariant }: Props) {
           from, just inside its bottom edge. */}
       <div className="line-top" style={{ position: "relative", zIndex: 3 }}>
         <WorkSection work={work} variant={workVariant} />
-        <ProjectsSign first={projects[0]} />
+        <ProjectsSign variant={topVariant} first={projects[0]} />
       </div>
 
       {/* Stations container */}
