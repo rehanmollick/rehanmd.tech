@@ -2,7 +2,7 @@
 
 import { Suspense, useState, useEffect } from "react";
 
-function LoadingScreen() {
+export function LoadingScreen() {
   const [dots, setDots] = useState("");
 
   useEffect(() => {

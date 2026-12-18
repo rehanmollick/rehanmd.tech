@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
+import SceneGuard from "./SceneGuard";
 import SceneLoader from "./SceneLoader";
 import PosterLinksOverlay from "./PosterLinksOverlay";
 
@@ -19,9 +20,11 @@ export default function HeroScene() {
 
   return (
     <>
-      <SceneLoader>
-        <SubwayScene />
-      </SceneLoader>
+      <SceneGuard onPoster={() => setLinksOpen(true)}>
+        <SceneLoader>
+          <SubwayScene />
+        </SceneLoader>
+      </SceneGuard>
       <PosterLinksOverlay open={linksOpen} onClose={() => setLinksOpen(false)} />
     </>
   );

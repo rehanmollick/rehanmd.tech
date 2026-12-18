@@ -114,6 +114,7 @@ src/
       Lightbox.tsx                   Click a plaque image → fullscreen
     three/                           3D scene (R3F + postprocessing)
       HeroScene.tsx                  Wraps the Canvas + scene
+      SceneGuard.tsx                 Error boundary for the 3D train: shows public/hero/still-*.webp and retries when WebGL fails. Never mount the Canvas outside it (a lost context once took the whole live page down)
       SubwayScene.tsx                Composes all 3D pieces
       TrainInterior.tsx              The subway-car interior
       TunnelEnvironment.tsx          Tunnel walls + ceiling
